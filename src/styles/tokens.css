@@ -1,0 +1,40 @@
+:root {
+  /* Noche de Evernight */
+  --void-obsidian: #070a14;
+  --void-shield: #060913;
+  --void-deep: #05070e;
+  --veil-indigo: #0f1528;
+  --veil-silk: #141b33;
+
+  /* Lectura y filigrana */
+  --starlight-ivory: #eef2f9;
+  --silver-thread: #a9b4c8;
+  --silver-dim: #8b96ac;
+  --hairline-silver: rgba(203, 213, 225, 0.14);
+  --hairline-silver-strong: rgba(203, 213, 225, 0.28);
+  --burnished-silver: #cbd5e1;
+  --burnished-shade: #94a3b8;
+
+  /* Eclipse */
+  --eclipse-crimson: #c81e3a;
+  --eclipse-ember: #f4566f;
+  --halo-crimson: rgba(225, 29, 72, 0.24);
+
+  /* Night Vanilla */
+  --night-vanilla-glow: #bae6fd;
+  --night-vanilla-core: #e0f2fe;
+  --night-vanilla-deep: #38bdf8;
+  --vanilla-mist: #173b66;
+  --vanilla-abyss: #0c1930;
+
+  /* Tipografía */
+  --font-folio: "Cormorant Garamond", "Cormorant", Garamond, "Iowan Old Style", "Times New Roman", serif;
+  --font-reading: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Ritmo */
+  --rail-width: 208px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-breath: clamp(40px, 4.4vw, 56px);
+
+  color-scheme: dark;
+}
