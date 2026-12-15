@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Limina, desarrollador Full-Stack &amp; AI-Native Junior</title>
+<meta name="description" content="Portfolio de Matías Limina: desarrollador Full-Stack y AI-Native junior. Python/FastAPI, PostgreSQL, TypeScript/React y workflows multi-agente. App Calorías en producción.">
+<meta name="color-scheme" content="dark">
+<script>
+  /* Decide antes del primer pintado si corresponde el velo. Sin JS, nunca hay velo. */
+  (function () {
+    var d = document.documentElement;
+    var revealed = /[?&]revealed=1(?:&|$)/.test(location.search) || location.hash === '#revealed';
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add('js');
+    if (!revealed && !reduced) d.classList.add('is-concealing', 'is-first');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  @property --hole {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: -24%;
+  }
+
+  :root {
+    --veil: #07080F;
+    --slate: #0E1220;
+    --slate-deep: #0A0D18;
+    --starink: #ECECF4;
+    --silver: #9AA3BC;
+    --hush: #8A93AC;
+    --eclipse: #C9223B;
+    --eclipse-glow: #F05A6E;
+    --vanilla: #7AD8F7;
+    --vanilla-pale: #CCF2FF;
+    --thorn: #CEC9E4;
+    --hairline: rgba(154, 163, 188, 0.22);
+    --hairline-strong: rgba(154, 163, 188, 0.42);
+
+    --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    --code: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+    --folio: 1200px;
+    --margin: clamp(20px, 4vw, 48px);
+    --gutter: 24px;
+    --measure: 66ch;
+    --plate-radius: 20px;
+    --seal-size: min(64vmin, 400px);
+    --reveal: 1.6s;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* Cormorant trae cifras de estilo antiguo y cada shorthand `font:` las restablece: se fijan alineadas en todo. */
+  * { font-variant-numeric: lining-nums !important; }
+  html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--veil);
+    color: var(--starink);
+    font: 400 17px/1.65 var(--sans);
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg, canvas { display: block; }
+  a { color: inherit; }
+  p, h1, h2, h3, dl, dd, ul, ol, figure { margin: 0; }
+  ul, ol { padding: 0; }
+  code { font-family: var(--code); font-size: 0.84em; color: var(--vanilla-pale); background: rgba(122, 216, 247, 0.07); padding: 0.08em 0.36em; border-radius: 4px; overflow-wrap: anywhere; }
+  button { font: inherit; color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--vanilla-pale);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* #main solo recibe foco por script (enlace de salto o fin del velo): es un destino, no un control. */
+  #main:focus { outline: none; }
+
+  .nobr { white-space: nowrap; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .skiplink {
+    position: absolute; left: 12px; top: -60px; z-index: 200;
+    background: var(--starink); color: var(--veil); padding: 10px 16px; border-radius: 8px;
+    font-weight: 600; text-decoration: none;
+  }
+  .skiplink:focus { top: 12px; }
+
+  .folio {
+    width: 100%;
+    max-width: calc(var(--folio) + var(--margin) * 2);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  /* ---------- Running head ---------- */
+  .running-head {
+    position: relative;
+    z-index: 30;
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(7, 8, 15, 0.84);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  @media (min-width: 820px) {
+    .running-head { position: sticky; top: 0; }
+  }
+  .running-head .folio {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 64px;
+  }
+  .imprint {
+    font: italic 500 21px/1 var(--serif);
+    text-decoration: none;
+    color: var(--starink);
+    white-space: nowrap;
+    padding: 6px 2px;
+  }
+  .sections {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+  }
+  .sections a {
+    font-size: 14.5px;
+    color: var(--silver);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .sections a:hover { color: var(--starink); border-bottom-color: var(--hairline-strong); }
+  .head-controls { display: flex; align-items: center; gap: 10px; }
+  .lang {
+    display: inline-flex;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .lang button {
+    border: 0;
+    background: transparent;
+    min-width: 40px;
+    min-height: 32px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--silver);
+    cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--starink); color: var(--veil); }
+  .lang button:focus-visible { outline-offset: 1px; }
+  .replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px 0 10px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 13.5px;
+    color: var(--silver);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .replay:hover { color: var(--starink); border-color: var(--silver); }
+  .replay svg { width: 18px; height: 18px; flex: none; }
+  .replay-note { font-size: 13px; color: var(--vanilla-pale); min-height: 1em; }
+
+  @media (max-width: 819px) {
+    .running-head .folio { flex-wrap: wrap; gap: 6px 14px; padding-block: 10px; }
+    .head-controls { margin-left: auto; }
+    .sections { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 10px; }
+    .sections a { font-size: 14px; }
+    .head-controls .replay-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .head-controls .replay { padding: 0; width: 38px; justify-content: center; }
+  }
+
+  /* ---------- Hero / frontispiece ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding-top: clamp(24px, 2.6vw, 34px);
+    padding-bottom: 76px;
+    overflow: hidden;
+  }
+  /* El cielo vive solo en la columna del sello: nunca detrás de una línea de texto.
+     Escritorio: franja derecha que se enciende después del canal de lectura.
+     Bajo 1080 px: banda inferior que rodea el sello, debajo de la marginalia. */
+  .starfield {
+    position: absolute; z-index: -2;
+    /* SVG es un elemento reemplazado: sin ancho y alto explícitos toma su proporción intrínseca */
+    top: 0; left: 62%;
+    width: 38%; height: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 40%);
+    mask-image: linear-gradient(90deg, transparent 12%, #000 40%);
+  }
+  .hero::before {
+    /* escudo de lectura: oscurece todo el canal de texto y deja un rescoldo carmesí tras el sello */
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(7, 8, 15, 0.96) 0%, rgba(7, 8, 15, 0.9) 58%, rgba(7, 8, 15, 0) 74%),
+      radial-gradient(ellipse 34% 52% at 84% 42%, rgba(201, 34, 59, 0.08), rgba(201, 34, 59, 0) 70%);
+    pointer-events: none;
+  }
+  .horizon {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 124px;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+    mask-image: linear-gradient(to top, #000 40%, transparent);
+  }
+  .horizon canvas { width: 100%; height: 100%; }
+
+  .hero .grid { align-items: start; row-gap: 28px; }
+  .marginalia {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    gap: 15px;
+  }
+  .marginalia dt {
+    font: italic 500 16px/1.2 var(--serif);
+    color: var(--silver);
+  }
+  .marginalia dd {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--starink);
+    margin-top: 2px;
+  }
+  .title-block { grid-column: 3 / span 7; grid-row: 1; position: relative; z-index: 1; }
+  .name {
+    font: 500 clamp(50px, 6.7vw, 86px)/0.95 var(--serif);
+    letter-spacing: -0.012em;
+    color: var(--starink);
+  }
+  .role {
+    margin-top: 14px;
+    font: 600 clamp(23px, 2.15vw, 28px)/1.15 var(--serif);
+    color: var(--starink);
+    max-width: 42ch;
+  }
+  .stackline {
+    margin-top: 6px;
+    font-size: 17px;
+    color: var(--silver);
+    max-width: 62ch;
+  }
+  .proofline {
+    margin-top: 14px;
+    padding-left: 16px;
+    border-left: 1px solid var(--eclipse);
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--starink);
+    max-width: 58ch;
+  }
+  .actions { margin-top: 20px; }
+  .actions-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .act-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px 0 16px;
+    background: var(--eclipse);
+    color: #FFFFFF;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 0 0 1px rgba(240, 90, 110, 0.5), 0 10px 40px -12px rgba(201, 34, 59, 0.75);
+    transition: background-color .2s ease, box-shadow .2s ease;
+  }
+  .act-primary:hover { background: #B01C33; box-shadow: 0 0 0 1px var(--eclipse-glow), 0 12px 46px -10px rgba(240, 90, 110, 0.6); }
+  .act-primary .live {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+  }
+  .act-link {
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--starink);
+    padding: 8px 0;
+    background-image: linear-gradient(var(--hairline-strong), var(--hairline-strong));
+    background-size: 100% 1px;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+  }
+  .act-link:hover { background-image: linear-gradient(var(--eclipse-glow), var(--eclipse-glow)); }
+  .mailrow { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    background: rgba(14, 18, 32, 0.7);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--silver);
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .copy:hover { color: var(--starink); border-color: var(--silver); }
+  .copy svg { width: 15px; height: 15px; }
+  .copy-note {
+    font-size: 13.5px;
+    color: var(--vanilla-pale);
+    min-height: 1em;
+  }
+
+  .frontispiece {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    display: grid;
+    justify-items: end;
+    align-self: center;
+  }
+  .frontispiece .seal { width: 100%; max-width: 312px; aspect-ratio: 1; height: auto; }
+
+  /* ---------- Chapter heads ---------- */
+  .chapter { position: relative; padding-block: clamp(42px, 4.6vw, 62px); }
+  /* La cabecera sticky mide 65 px: el ancla deja 76 px para que nunca recorte el <h2>. */
+  @media (min-width: 820px) {
+    .chapter { scroll-margin-top: 76px; }
+  }
+  .chapter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: clamp(20px, 2.4vw, 30px);
+  }
+  .chapter-head h2 {
+    font: 500 clamp(36px, 4.3vw, 56px)/1 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .phase { width: 26px; height: 26px; flex: none; }
+  .phase .rim { fill: none; stroke: var(--silver); stroke-opacity: 0.55; stroke-width: 1; }
+  .phase .lit { fill: var(--eclipse-glow); }
+
+  /* ---------- App Calorías dossier ---------- */
+  #calorias {
+    background: linear-gradient(to bottom, var(--veil), var(--slate-deep) 90px, var(--slate-deep) calc(100% - 140px), var(--veil));
+    padding-top: 16px;
+  }
+  .status {
+    display: inline-flex; gap: 10px; align-items: baseline;
+    font: italic 500 19px/1.3 var(--serif);
+    color: var(--starink);
+    margin-left: 6px;
+  }
+  .status .dot {
+    flex: none;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--eclipse-glow);
+    box-shadow: 0 0 10px 2px rgba(240, 90, 110, 0.55);
+    transform: translateY(-2px);
+  }
+  .dossier { row-gap: 28px; align-items: start; }
+  .dossier-margin {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+    display: grid; gap: 18px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .dossier-margin dt { font: italic 500 16px/1.2 var(--serif); color: var(--silver); }
+  .dossier-margin dd { font-size: 14.5px; line-height: 1.5; margin-top: 3px; }
+  .figure-line { display: block; }
+  .figure-line + .figure-line { margin-top: 4px; }
+  .figure-line .num { font: 600 1.75em/1 var(--serif); color: var(--starink); padding-right: 0.12em; }
+
+  .dossier-intro { grid-column: 3 / span 7; grid-row: 1; }
+  .lead { font-size: 19px; line-height: 1.6; color: var(--starink); max-width: var(--measure); }
+  .dossier-actions {
+    grid-column: 10 / span 3; grid-row: 1;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    padding-top: 4px;
+  }
+
+  /* ---------- Plate (lámina) ---------- */
+  .plate { grid-column: 3 / span 10; grid-row: 2; position: relative; }
+  .plate-frame {
+    position: relative;
+    border-radius: var(--plate-radius);
+    padding: 12px;
+    background:
+      linear-gradient(160deg, rgba(122, 216, 247, 0.07), rgba(122, 216, 247, 0) 40%),
+      linear-gradient(to bottom, #121729, #0B0E1A);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(236, 236, 244, 0.06);
+  }
+  .plate-frame::before {
+    /* marcas de registro de lámina: cuatro esquinas finas */
+    content: "";
+    position: absolute; inset: -9px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--silver), var(--silver)) 0 0 / 14px 1px,
+      linear-gradient(var(--silver), var(--silver)) 0 0 / 1px 14px,
+      linear-gradient(var(--silver), var(--silver)) 100% 0 / 14px 1px,
+      linear-gradient(var(--silver), var(--silver)) 100% 0 / 1px 14px,
+      linear-gradient(var(--silver), var(--silver)) 0 100% / 14px 1px,
+      linear-gradient(var(--silver), var(--silver)) 0 100% / 1px 14px,
+      linear-gradient(var(--silver), var(--silver)) 100% 100% / 14px 1px,
+      linear-gradient(var(--silver), var(--silver)) 100% 100% / 1px 14px;
+    background-repeat: no-repeat;
+    opacity: 0.45;
+  }
+  .views {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(7, 8, 15, 0.7);
+    border: 1px solid var(--hairline);
+  }
+  .views [role="tab"] {
+    min-height: 42px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--silver);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .views [role="tab"]:hover { color: var(--starink); }
+  .views [role="tab"][aria-selected="true"] { background: var(--starink); color: var(--veil); }
+  .screen {
+    margin-top: 10px;
+    border-radius: 14px;
+    background: var(--veil);
+    border: 1px solid var(--hairline);
+    padding: 14px 20px 12px;
+    min-height: 540px;
+    position: relative;
+  }
+  .screen [role="tabpanel"] { animation: plate-in .3s ease both; }
+  .screen [role="tabpanel"][hidden], .js .screen .off { display: none; }
+  .screen [role="tabpanel"]:focus-visible { outline-offset: 6px; }
+  @keyframes plate-in { from { opacity: 0; } to { opacity: 1; } }
+  .app-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px;
+    margin-bottom: 10px;
+  }
+  .app-bar strong { font-size: 15px; font-weight: 600; }
+  .app-bar span { font-size: 13px; color: var(--hush); }
+
+  /* Pestaña 1: interfaz */
+  .ui {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 14px 30px;
+  }
+  .ui-intake { grid-column: 1 / -1; }
+  .today { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .ring { width: 116px; height: 116px; }
+  .ring-label { text-anchor: middle; }
+  .ring-big { font: 600 26px var(--sans); fill: var(--starink); }
+  .ring-small { font: 500 11.5px var(--sans); fill: var(--silver); }
+  .macro { display: grid; gap: 10px; }
+  .macro-row { font-size: 13.5px; }
+  .macro-row .mrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; color: var(--silver); }
+  .macro-row .mrow b { color: var(--starink); font-weight: 600; }
+  .bar { margin-top: 5px; height: 5px; border-radius: 3px; background: rgba(154, 163, 188, 0.16); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 3px; }
+  .meals { list-style: none; margin-top: 12px; border-top: 1px solid var(--hairline); }
+  .meals li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px;
+    padding: 5px 0; border-bottom: 1px solid var(--hairline);
+    font-size: 13.5px; line-height: 1.42;
+  }
+  .meals .meal { font-weight: 600; color: var(--starink); }
+  .meals .what { grid-column: 1; color: var(--silver); }
+  .meals .kcal { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--starink); font-variant-numeric: lining-nums tabular-nums !important; }
+  .meals .pending { color: var(--hush); font-style: italic; }
+  .complete {
+    margin-top: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px dashed rgba(122, 216, 247, 0.45);
+    font-size: 13px; line-height: 1.45; color: var(--silver);
+  }
+  .complete-why { flex: 1 1 200px; }
+  .complete-btn {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 32px;
+    color: var(--vanilla-pale); font-weight: 600; font-size: 13.5px; white-space: nowrap;
+    padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid rgba(122, 216, 247, 0.55);
+    background: rgba(122, 216, 247, 0.06);
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .complete-btn:hover { background: rgba(122, 216, 247, 0.14); border-color: var(--vanilla); }
+  .complete-btn svg { width: 12px; height: 12px; transition: transform .2s ease; }
+  .complete-btn[aria-expanded="true"] { background: rgba(122, 216, 247, 0.14); border-color: var(--vanilla); }
+  .complete-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .complete-preview { flex: 1 1 100%; display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--hairline); }
+  .complete-preview[hidden] { display: none; }
+  .cp-t { font: italic 500 14.5px/1.3 var(--serif); color: var(--silver); }
+  .cp-prompt {
+    margin: 0;
+    padding: 8px 10px;
+    border-left: 2px solid var(--vanilla);
+    background: rgba(122, 216, 247, 0.05);
+    font-size: 12.5px; line-height: 1.5; color: var(--starink);
+  }
+  .cp-json { display: block; padding: 8px 10px; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; border-radius: 6px; }
+  .cp-json .k { color: var(--thorn); }
+  .cp-steps { font-size: 12.5px; line-height: 1.5; color: var(--silver); }
+  .cp-note { font: italic 500 13.5px/1.35 var(--serif); color: var(--hush); }
+
+  .trend-svg { width: 100%; height: auto; overflow: visible; }
+  .trend-svg .axis { stroke: var(--hairline); }
+  .trend-svg .lbl { font: 500 11px var(--sans); fill: var(--hush); }
+  .trend-svg .area { fill: url(#g-trend); }
+  .trend-svg .line { fill: none; stroke: var(--vanilla); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .trend-svg .fit { stroke: var(--eclipse-glow); stroke-width: 1.4; stroke-dasharray: 4 5; }
+  .trend-svg .pt { fill: var(--veil); stroke: var(--vanilla); stroke-width: 1.6; pointer-events: none; transition: stroke-width .15s ease; }
+  .trend-svg .pt.on { fill: var(--vanilla-pale); stroke: var(--vanilla-pale); }
+  /* Área de clic transparente de 30 px por punto: la curva se elige con el dedo, no solo con los botones. */
+  .trend-svg .hit { fill: transparent; cursor: pointer; }
+  .trend-svg .pt-g:hover .pt { stroke-width: 3; stroke: var(--vanilla-pale); }
+  .trend-svg .guide { stroke: var(--vanilla-pale); stroke-opacity: .35; stroke-dasharray: 2 4; }
+  .readout {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px;
+    margin-top: 4px; font-size: 14px; color: var(--silver);
+  }
+  .readout b { font: 600 24px/1 var(--serif); color: var(--starink); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+  .days button {
+    min-height: 36px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--silver);
+    font-size: 12.5px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .days button:hover { color: var(--starink); border-color: var(--hairline-strong); }
+  .days button[aria-pressed="true"] { border-color: var(--vanilla); color: var(--vanilla-pale); background: rgba(122, 216, 247, 0.08); }
+  .legend { margin-top: 10px; font-size: 12.5px; color: var(--hush); }
+  .legend i { display: inline-block; width: 18px; height: 0; border-top: 1.4px dashed var(--eclipse-glow); vertical-align: middle; margin-right: 6px; }
+
+  .ui-intake { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+  .method { border: 1px solid var(--hairline); border-radius: 12px; padding: 10px 14px; min-width: 0; }
+  .method-t { font-size: 14px; font-weight: 600; color: var(--starink); margin-bottom: 4px; }
+  .method p { font-size: 13px; color: var(--silver); line-height: 1.5; }
+  .scan { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .barcode { position: relative; width: 76px; height: 48px; border-radius: 6px; background: #E9EEF6; overflow: hidden; }
+  .barcode svg { width: 100%; height: 100%; }
+  .barcode::after {
+    content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px;
+    background: var(--eclipse); box-shadow: 0 0 8px 1px rgba(240, 90, 110, 0.8);
+  }
+  .js [role="tabpanel"]:not([hidden]) .barcode::after { animation: scanline 2.4s ease-in-out infinite; }
+  @keyframes scanline { 0%, 100% { top: 18%; } 50% { top: 78%; } }
+  .method p.result { margin-top: 4px; color: var(--vanilla-pale); }
+  .utterance {
+    display: inline-block; margin: 2px 0 4px;
+    padding: 5px 10px; border-radius: 10px 10px 10px 2px;
+    background: rgba(154, 163, 188, 0.12);
+    font: italic 500 16px/1.3 var(--serif); color: var(--starink);
+  }
+  .bridge { list-style: none; counter-reset: step; display: grid; gap: 3px; }
+  .bridge li { counter-increment: step; font-size: 13px; line-height: 1.45; color: var(--silver); padding-left: 22px; position: relative; }
+  .bridge li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1px solid var(--hairline-strong);
+    font-size: 10.5px; line-height: 14px; text-align: center; color: var(--starink);
+  }
+  .sample-note {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hairline);
+    font: italic 500 15px/1.4 var(--serif);
+    color: var(--silver);
+  }
+  .sample-note::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 2px;
+    border: 1px solid var(--vanilla); border-radius: 50%;
+  }
+
+  /* Pestaña 2: arquitectura */
+  .arch svg { width: 100%; height: auto; }
+  .arch-tall { display: none; }
+  .arch .node { fill: #0E1220; stroke: rgba(154, 163, 188, 0.42); stroke-width: 1; }
+  .arch .node.core { fill: #101A2A; stroke: var(--vanilla); }
+  .arch .node.away { fill: #140B12; stroke: var(--eclipse-glow); }
+  .arch .boundary { fill: rgba(122, 216, 247, 0.025); stroke: var(--silver); stroke-opacity: .55; stroke-dasharray: 5 6; }
+  .arch .edge { fill: none; stroke: var(--silver); stroke-opacity: .7; stroke-width: 1.2; }
+  .arch .edge.soft { stroke-dasharray: 3 5; }
+  .arch .edge.cross { stroke: var(--eclipse-glow); stroke-opacity: 1; stroke-width: 1.5; }
+  .arch .nt { font: 600 14px var(--sans); fill: var(--starink); }
+  .arch .ns { font: 400 12.5px var(--sans); fill: var(--silver); }
+  .arch .zone { font: italic 500 16px var(--serif); fill: var(--silver); }
+  .arch .el { font: italic 500 14px var(--serif); fill: var(--vanilla-pale); }
+  .arch .el.cross { fill: #FF9AA8; }
+  .adrs { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; }
+  .adrs > div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--hairline); }
+  .adrs dt { font: 600 17px/1.3 var(--serif); color: var(--starink); white-space: nowrap; }
+  .adrs dt small { font: inherit; color: var(--silver); }
+  .adrs dd { font-size: 14px; line-height: 1.5; color: var(--silver); }
+  .adr-note { margin-top: 6px; font: italic 500 15px/1.4 var(--serif); color: var(--hush); }
+
+  /* Pestaña 3: pruebas */
+  .sky48 { width: 100%; height: auto; }
+  .proof-cap { margin-top: 2px; font: italic 500 15px/1.4 var(--serif); color: var(--hush); }
+  /* Libro de capas: qué cubre la verificación, sin cifras inventadas por capa. */
+  .layers { margin-top: 16px; }
+  .layers-t { font: italic 500 17px/1.3 var(--serif); color: var(--silver); margin-bottom: 4px; }
+  .layers dl > div {
+    display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr); gap: 2px 24px;
+    padding: 8px 0; border-top: 1px solid var(--hairline);
+  }
+  .layers dl > div:last-child { border-bottom: 1px solid var(--hairline); }
+  .layers dl > div.e2e { border-top-color: rgba(240, 90, 110, 0.55); }
+  .layers dt { font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--starink); }
+  .layers dd { font-size: 14px; line-height: 1.5; color: var(--silver); }
+  .proof { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 30px; align-items: start; }
+  .proof-big { font-size: 15px; line-height: 1.45; color: var(--starink); padding-top: 12px; border-top: 1px solid rgba(240, 90, 110, 0.55); }
+  .proof-big .num { font: 600 56px/0.9 var(--serif); display: block; margin-bottom: 6px; }
+  .proof-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .proof-list > div { padding-top: 12px; border-top: 1px solid var(--hairline); }
+  .proof-list dt { font: 600 20px/1.2 var(--serif); color: var(--starink); }
+  .proof-list dt .num { font-size: 1.3em; padding-right: 0.15em; }
+  .proof-list dt code { font-size: 15px; }
+  .proof-list dd { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--silver); }
+  .proof-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
+  .proof-links .act-primary { min-height: 42px; font-size: 15px; }
+
+  .plate figcaption {
+    margin-top: 14px;
+    font: italic 500 16px/1.4 var(--serif);
+    color: var(--silver);
+  }
+  .plate figcaption a { color: var(--starink); text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+
+  /* ---------- Index of works ---------- */
+  .works { border-top: 1px solid var(--hairline-strong); }
+  .work { padding-block: 26px 28px; border-bottom: 1px solid var(--hairline); row-gap: 12px; }
+  .work-title { grid-column: 1 / span 5; }
+  .work-title h3 { font: 500 32px/1.05 var(--serif); color: var(--starink); }
+  .work-title h3 a { text-decoration: none; }
+  .work-title h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--eclipse-glow); }
+  .work-meta { margin-top: 8px; font: italic 500 17px/1.3 var(--serif); color: var(--silver); }
+  .work-repo { margin-top: 6px; }
+  .work-repo .act-link { font-size: 15px; padding: 6px 0; background-position: 0 86%; }
+  .work-body { grid-column: 6 / span 7; min-width: 0; }
+  .work-body > p { color: var(--silver); font-size: 16.5px; max-width: var(--measure); }
+  .facts { margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .facts span { font-size: 15px; color: var(--silver); line-height: 1.2; }
+  .facts .num { display: block; font: 600 44px/1 var(--serif); color: var(--starink); margin-bottom: 2px; }
+  .work--lead { padding-block: 34px 36px; }
+  .work--lead .work-title h3 { font-size: clamp(56px, 7vw, 92px); line-height: 0.9; letter-spacing: -0.015em; }
+  .work--lead .work-body > p { font-size: 17.5px; color: var(--starink); }
+  .work--minor { padding-block: 20px 22px; }
+  .work--minor .work-title h3 { font-size: 26px; }
+  .work--minor .work-body > p { font-size: 16px; }
+
+  /* mstack: flujo y governance */
+  .flow { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+  .flow-cap { font: italic 500 16px/1.3 var(--serif); color: var(--silver); }
+  .stages { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 12px; position: relative; }
+  .stages::before {
+    content: ""; position: absolute; left: 10%; right: 10%; top: 15px; height: 1px;
+    background: linear-gradient(90deg, var(--hairline-strong), rgba(240, 90, 110, 0.8));
+  }
+  .stages li { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 15px; font-weight: 500; color: var(--starink); }
+  .stages svg { width: 31px; height: 31px; border-radius: 50%; background: var(--veil); }
+  .moon .rim { fill: var(--veil); stroke: var(--silver); stroke-opacity: .6; stroke-width: 1; }
+  .moon .lit { fill: var(--eclipse-glow); }
+  .gov { margin-top: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; align-items: center; }
+  .gov-label { font: italic 500 16px/1.3 var(--serif); color: var(--silver); }
+  .gov-scale { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .gov-scale li { display: grid; gap: 5px; }
+  .gov-scale svg { width: 100%; height: 6px; }
+  .gov-scale code { justify-self: start; font-size: 12px; }
+
+  .invariants { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; }
+  .invariants > div { border-top: 1px solid rgba(240, 90, 110, 0.45); padding-top: 10px; }
+  .invariants dt { font: italic 500 18px/1.2 var(--serif); color: var(--starink); }
+  .invariants dd { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--silver); }
+
+  .ledger { margin-top: 34px; row-gap: 10px; }
+  .ledger h3 { grid-column: 1 / span 5; font: italic 500 24px/1.2 var(--serif); color: var(--silver); }
+  .ledger ul { grid-column: 6 / span 7; list-style: none; }
+  .ledger li {
+    display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px solid var(--hairline);
+    font-size: 15px; color: var(--silver);
+  }
+  .ledger li:first-child { border-top: 1px solid var(--hairline); }
+  .ledger li a { color: var(--starink); font-weight: 500; text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+
+  /* ---------- Capacidades ---------- */
+  .axes { row-gap: 30px; }
+  .axis { grid-column: span 4; border-top: 1px solid var(--hairline-strong); padding-top: 16px; }
+  .axis h3 { font: 600 25px/1.15 var(--serif); }
+  .axis p { margin-top: 10px; color: var(--silver); font-size: 15.5px; }
+  .schooling { margin-top: 48px; row-gap: 14px; }
+  .schooling h3 { grid-column: 1 / span 5; font: 500 clamp(30px, 3.2vw, 40px)/1.05 var(--serif); }
+  .schooling dl { grid-column: 6 / span 7; }
+  .schooling .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
+  .schooling .entry:first-child { border-top: 1px solid var(--hairline); }
+  .schooling dt { font-weight: 500; color: var(--starink); }
+  .schooling .when { grid-column: 2; grid-row: 1; font: italic 500 17px/1.4 var(--serif); color: var(--silver); white-space: nowrap; }
+
+  /* ---------- Contacto / pradera ---------- */
+  #contacto {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(190px, 16.5vw, 214px);
+    overflow: hidden;
+  }
+  .meadow {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: clamp(280px, 30vw, 380px);
+    z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, #000 50%, transparent);
+    mask-image: linear-gradient(to top, #000 50%, transparent);
+  }
+  .meadow canvas { width: 100%; height: 100%; }
+  .contact { row-gap: 24px; }
+  .contact-text { grid-column: 3 / span 8; position: relative; }
+  .contact-text::before {
+    content: ""; position: absolute; inset: -40px -60px; z-index: -1;
+    background: radial-gradient(ellipse at 30% 50%, rgba(7, 8, 15, 0.92), rgba(7, 8, 15, 0) 72%);
+  }
+  .contact-lead { font-size: 19px; color: var(--silver); max-width: 52ch; }
+  .mail-big {
+    display: inline-block;
+    margin-top: 18px;
+    font: 500 clamp(30px, 6vw, 74px)/1.05 var(--serif);
+    color: var(--starink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--eclipse);
+    padding-bottom: 4px;
+  }
+  .mail-big:hover { color: #FFFFFF; border-bottom-color: var(--eclipse-glow); }
+  .contact-tools { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .elsewhere { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; }
+
+  /* El colofón continúa el mismo velo: sin filete ni fondo propio, la pradera se hunde en bruma. */
+  .colophon-foot {
+    position: relative;
+    padding-block: 6px 30px;
+    font-size: 14px;
+    color: var(--silver);
+  }
+  .colophon-foot .folio { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  .colophon-foot p { max-width: 64ch; font: italic 500 17px/1.4 var(--serif); color: var(--silver); }
+  .foot-tools { margin-left: auto; }
+  .foot-tools { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  /* ---------- Responsive ---------- */
+  @media (min-width: 1520px) {
+    .frontispiece .seal { max-width: 340px; }
+  }
+  @media (max-width: 1079px) {
+    .title-block { grid-column: 3 / span 10; }
+    .frontispiece { grid-column: 3 / span 10; grid-row: 2; justify-items: start; }
+    .frontispiece .seal { max-width: 260px; }
+    .marginalia { grid-row: 1 / span 2; }
+    /* El sello baja a la fila 2: el cielo pasa a ser una banda inferior que lo rodea. */
+    .starfield {
+      top: auto; left: 0; bottom: 0; width: 100%; height: 360px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 10%, #000 42%);
+      mask-image: linear-gradient(to bottom, transparent 10%, #000 42%);
+    }
+    .hero::before {
+      background:
+        linear-gradient(180deg, rgba(7, 8, 15, 0.96) 0%, rgba(7, 8, 15, 0.9) 62%, rgba(7, 8, 15, 0) 88%),
+        radial-gradient(ellipse 50% 30% at 30% 82%, rgba(201, 34, 59, 0.08), rgba(201, 34, 59, 0) 70%);
+    }
+    .dossier-intro, .dossier-actions, .plate, .dossier-margin { grid-column: 1 / -1; grid-row: auto; }
+    .dossier-intro { order: 1; }
+    .plate { order: 2; }
+    .dossier-actions { order: 3; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 0; }
+    .dossier-margin { order: 4; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dossier-margin > div { min-width: 0; }
+    .work-title { grid-column: 1 / span 12; }
+    .work-body { grid-column: 1 / span 12; }
+    .ledger h3, .ledger ul, .schooling h3, .schooling dl { grid-column: 1 / -1; }
+    .axis { grid-column: span 12; }
+    .contact-text { grid-column: 1 / -1; }
+  }
+  @media (max-width: 759px) {
+    :root { --gutter: 16px; }
+    body { font-size: 16.5px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+    .hero { padding-bottom: 64px; }
+    .hero .grid { row-gap: 24px; }
+    .title-block { order: 1; }
+    .marginalia { order: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+    .frontispiece { order: 3; justify-items: center; }
+    .frontispiece .seal { max-width: 184px; }
+    .starfield {
+      height: 280px; opacity: 0.6;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 46%);
+      mask-image: linear-gradient(to bottom, transparent 12%, #000 46%);
+    }
+    .hero::before {
+      background:
+        linear-gradient(180deg, rgba(7, 8, 15, 0.97) 0%, rgba(7, 8, 15, 0.92) 70%, rgba(7, 8, 15, 0) 92%),
+        radial-gradient(ellipse 60% 18% at 50% 86%, rgba(201, 34, 59, 0.08), rgba(201, 34, 59, 0) 70%);
+    }
+    .act-primary { width: 100%; justify-content: center; }
+    .actions-main { gap: 10px 22px; }
+    .status { margin-left: 0; font-size: 18px; }
+    .dossier { row-gap: 22px; }
+    .dossier-margin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dossier-margin > div:last-child { grid-column: 1 / -1; }
+    .lead { font-size: 17.5px; }
+    .dossier-actions .act-primary { width: auto; }
+    .plate-frame { padding: 8px; }
+    .plate-frame::before { inset: -6px; }
+    .views [role="tab"] { font-size: 13px; padding: 6px 4px; min-height: 46px; }
+    .screen { padding: 14px 12px 12px; min-height: 0; }
+    .ui { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .ui-intake { grid-template-columns: minmax(0, 1fr); }
+    .arch-wide { display: none; }
+    .arch-tall { display: block; max-width: 360px; margin-inline: auto; }
+    .adrs { grid-template-columns: minmax(0, 1fr); }
+    .adrs > div { grid-template-columns: 76px minmax(0, 1fr); }
+    .proof { grid-template-columns: minmax(0, 1fr); }
+    .proof-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .layers dl > div { grid-template-columns: minmax(0, 1fr); }
+    .work-title h3 { font-size: 30px; }
+    .work--minor .work-title h3 { font-size: 25px; }
+    .stages { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .stages::before { left: 15px; right: auto; top: 12px; bottom: 12px; width: 1px; height: auto; background: linear-gradient(180deg, var(--hairline-strong), rgba(240, 90, 110, 0.8)); }
+    .stages li { display: flex; align-items: center; gap: 14px; text-align: left; }
+    .gov { grid-template-columns: minmax(0, 1fr); }
+    .gov-scale { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+    .invariants { grid-template-columns: minmax(0, 1fr); }
+    .contact-text::before { inset: -30px -20px; }
+    .schooling { margin-top: 36px; }
+  }
+  @media (max-width: 419px) {
+    .chapter-head h2 { font-size: 32px; }
+    .today { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+    .ring { width: 92px; height: 92px; }
+    .dossier-margin { grid-template-columns: minmax(0, 1fr); }
+    .scan { grid-template-columns: 64px minmax(0, 1fr); }
+    .barcode { width: 64px; height: 42px; }
+  }
+
+  /* ---------- Concealment (velo) ---------- */
+  .concealment {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+  }
+  .is-concealing .concealment { display: block; }
+  .veil-layer {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(201, 34, 59, 0.14), rgba(201, 34, 59, 0) 32%),
+      radial-gradient(ellipse at 50% 120%, rgba(122, 216, 247, 0.08), rgba(122, 216, 247, 0) 60%),
+      var(--veil);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+    mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+  }
+  .veil-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .veil-seal {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: var(--seal-size); height: var(--seal-size);
+    margin: calc(var(--seal-size) / -2) 0 0 calc(var(--seal-size) / -2);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+  }
+  .veil-seal .seal { width: 100%; height: 100%; }
+  .skip {
+    position: absolute;
+    left: 50%; bottom: max(28px, 5vh);
+    transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 44px; padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(14, 18, 32, 0.86);
+    color: var(--starink);
+    font-size: 15px; font-weight: 500;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .skip kbd { font: 500 12px var(--sans); color: var(--silver); border: 1px solid var(--hairline-strong); border-radius: 5px; padding: 1px 6px; }
+
+  /* Línea de tiempo: 0–.6s se trazan el astrolabio y la corona, .35–.8s se enciende el
+     creciente, .8–1.6s el velo se abre desde el sello y el sello se posa en el frontispicio. */
+  .concealment.run { animation: guard var(--reveal) linear forwards; }
+  .concealment.run .veil-layer { animation: veil-open var(--reveal) cubic-bezier(.62, 0, .28, 1) forwards; }
+  .concealment.run .veil-seal { animation: seal-fade var(--reveal) cubic-bezier(.6, 0, .25, 1) forwards; }
+  .concealment.run.lands .veil-seal { animation-name: seal-land; }
+  .concealment.run .seal .draw { stroke-dasharray: 1; animation: draw .62s cubic-bezier(.4, 0, .2, 1) both; }
+  .concealment.run .seal .draw:nth-child(2) { animation-delay: .08s; }
+  .concealment.run .seal .draw:nth-child(3) { animation-delay: .16s; }
+  .concealment.run .seal .orbit { animation: fade-in .5s .2s ease both; }
+  .concealment.run .seal .wreath { animation: wreath-in .8s .08s cubic-bezier(.2, .7, .2, 1) both; transform-origin: 0 0; }
+  .concealment.run .seal .crescent { animation: ignite .55s .38s ease-out both; }
+  .concealment.run .seal .halo, .concealment.run .seal .glow { animation: halo .8s .4s ease-out both; transform-origin: 0 0; }
+  .concealment.run .seal .st { animation: twinkle .45s ease-out both; transform-box: fill-box; transform-origin: center; }
+  .concealment.run .seal .st.c1 { animation-delay: .18s; } .concealment.run .seal .st.c2 { animation-delay: .26s; }
+  .concealment.run .seal .st.c3 { animation-delay: .34s; } .concealment.run .seal .st.c4 { animation-delay: .42s; }
+  .concealment.run .seal .st.m { animation-delay: .5s; }
+  .concealment.run .veil-layer .constellation { stroke-dasharray: 1; animation: draw .9s .1s ease-out both; }
+
+  .is-concealing.is-gentle .concealment.run .veil-layer { animation-name: veil-fade; }
+  .is-concealing.is-gentle .concealment.run .veil-seal { animation-name: seal-still; }
+  .is-gentle .concealment.run .seal * { animation: none !important; }
+
+  @keyframes guard { 0%, 99.9% { visibility: visible; } 100% { visibility: hidden; pointer-events: none; } }
+  @keyframes veil-open {
+    0%, 48% { --hole: -24%; opacity: 1; }
+    88% { opacity: 0.9; }
+    100% { --hole: 150%; opacity: 0; }
+  }
+  @keyframes veil-fade { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes seal-land {
+    0%, 50% { transform: translate(0, 0) scale(1); }
+    94%, 100% { transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--k, 1)); }
+  }
+  @keyframes seal-fade {
+    0%, 52% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(.82); opacity: 0; }
+  }
+  @keyframes seal-still { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes wreath-in { from { opacity: 0; transform: rotate(-26deg) scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes ignite { from { opacity: 0; } 60% { opacity: 1; filter: brightness(1.5); } to { opacity: 1; filter: none; } }
+  @keyframes halo { from { opacity: 0; transform: scale(.6); } 55% { opacity: 1; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+  @keyframes twinkle { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+
+  /* El sello del frontispicio aparece justo cuando el del velo se posa encima. */
+  .is-concealing .frontispiece .seal { animation: arrive var(--reveal) steps(1, end) both; }
+  .is-concealing.is-gentle .frontispiece .seal { animation: none; }
+  @keyframes arrive { 0%, 92% { opacity: 0; } 100% { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .concealment.run .seal *, .concealment.run .veil-layer .constellation { animation: none !important; }
+    .concealment.run .veil-layer { animation-name: veil-fade !important; }
+    .concealment.run .veil-seal { animation-name: seal-still !important; }
+    .is-concealing .frontispiece .seal { animation: none; }
+    .js [role="tabpanel"]:not([hidden]) .barcode::after { animation: none; }
+    .screen [role="tabpanel"] { animation: none; }
+    .act-primary, .copy, .replay, .sections a, .views [role="tab"], .complete-btn, .complete-btn svg, .trend-svg .pt { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .act-primary { border: 1px solid ButtonText; }
+    .concealment { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skiplink" href="#main" data-i18n="skiplink">Saltar al contenido</a>
+
+<!-- Definiciones compartidas: el mismo sello se usa en el velo y en el frontispicio. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-disc" cx="38%" cy="40%" r="72%">
+      <stop offset="0" stop-color="#1B2038"/>
+      <stop offset="1" stop-color="#04050A"/>
+    </radialGradient>
+    <radialGradient id="g-crescent" cx="78%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#FF8A98"/>
+      <stop offset=".42" stop-color="#E8344F"/>
+      <stop offset="1" stop-color="#7A1022"/>
+    </radialGradient>
+    <linearGradient id="g-thorn" gradientUnits="userSpaceOnUse" x1="-150" y1="-150" x2="150" y2="150">
+      <stop offset="0" stop-color="#F6F4FC"/>
+      <stop offset=".45" stop-color="#CEC9E4"/>
+      <stop offset="1" stop-color="#7E78A6"/>
+    </linearGradient>
+    <linearGradient id="g-thorn-shade" gradientUnits="userSpaceOnUse" x1="150" y1="-150" x2="-150" y2="150">
+      <stop offset="0" stop-color="#DCD8EE"/>
+      <stop offset="1" stop-color="#6E6994"/>
+    </linearGradient>
+    <radialGradient id="g-halo" r="50%">
+      <stop offset=".56" stop-color="#F05A6E" stop-opacity="0"/>
+      <stop offset=".66" stop-color="#F05A6E" stop-opacity=".34"/>
+      <stop offset=".76" stop-color="#C9223B" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#C9223B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="g-trend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7AD8F7" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#7AD8F7" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m-crescent" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200">
+      <rect x="-100" y="-100" width="200" height="200" fill="#fff"/>
+      <circle cx="-30" cy="-8" r="78" fill="#000"/>
+    </mask>
+    <mask id="m-ph1" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="26"><rect width="26" height="26" fill="#fff"/><circle cx="8" cy="13" r="9" fill="#000"/></mask>
+    <mask id="m-ph2" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="26"><rect width="26" height="26" fill="#fff"/><circle cx="3.5" cy="13" r="9" fill="#000"/></mask>
+    <mask id="m-ph3" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="26"><rect width="26" height="26" fill="#fff"/><circle cx="-1" cy="13" r="9" fill="#000"/></mask>
+    <path id="star4" d="M0 -1Q.13 -.13 1 0Q.13 .13 0 1Q-.13 .13 -1 0Q-.13 -.13 0 -1Z"/>
+  </defs>
+</svg>
+
+<!-- Concealment: solo existe visualmente si el script de <head> lo habilitó. -->
+<div class="concealment" id="concealment" hidden>
+  <div class="veil-layer" aria-hidden="true">
+    <svg class="veil-stars" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 800" focusable="false"></svg>
+  </div>
+  <div class="veil-seal" aria-hidden="true"></div>
+  <button class="skip" type="button" id="skip">
+    <span data-i18n="c.skip">Saltar</span>
+    <kbd>Esc</kbd>
+  </button>
+</div>
+
+<header class="running-head">
+  <div class="folio">
+    <a class="imprint" href="#top">Matías Limina</a>
+    <nav class="sections" aria-label="Secciones" data-i18n-attr="aria-label:nav.label">
+      <a href="#calorias" data-i18n="nav.calorias">App Calorías</a>
+      <a href="#obras" data-i18n="nav.projects">Proyectos</a>
+      <a href="#capacidades" data-i18n="nav.skills">Capacidades</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="head-controls">
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="replay js-replay" type="button" aria-describedby="replay-note">
+        <svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false">
+          <circle r="10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle r="6.5" fill="#C9223B"/>
+          <circle cx="-3" cy="-1" r="6.5" fill="#07080F"/>
+        </svg>
+        <span class="replay-label" data-i18n="c.replay">Repetir revelación</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <svg class="starfield" id="starfield" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"></svg>
+    <div class="horizon" aria-hidden="true"><canvas id="horizon"></canvas></div>
+
+    <div class="folio grid">
+      <dl class="marginalia">
+        <div>
+          <dt data-i18n="hero.baseLabel">Base</dt>
+          <dd data-i18n="hero.base">Mendoza, Argentina (UTC−3)</dd>
+        </div>
+        <div>
+          <dt data-i18n="hero.modeLabel">Modalidad</dt>
+          <dd data-i18n="hero.mode">Remoto</dd>
+        </div>
+        <div>
+          <dt data-i18n="hero.langLabel">Idiomas</dt>
+          <dd data-i18n="hero.langs">Español nativo, inglés B2</dd>
+        </div>
+        <div>
+          <dt data-i18n="hero.fullLabel">Nombre completo</dt>
+          <dd>Matías Nicolás Limina Núñez</dd>
+        </div>
+      </dl>
+
+      <div class="title-block">
+        <h1 class="name" id="hero-name">Matías Limina</h1>
+        <p class="role" data-i18n="hero.role">Desarrollador <span class="nobr">Full-Stack</span> &amp; <span class="nobr">AI-Native</span> Junior</p>
+        <p class="stackline" data-i18n="hero.stack">Python/FastAPI, PostgreSQL, TypeScript/React y workflows multi-agente.</p>
+        <p class="proofline" data-i18n="hero.proof">Hoy en producción: App Calorías, una PWA local-first respaldada por 48 archivos de tests, 8 ADRs y verificación E2E.</p>
+
+        <div class="actions">
+          <div class="actions-main">
+            <a class="act-primary" href="https://app-calorias-personal.vercel.app/" target="_blank" rel="noopener">
+              <span class="live" aria-hidden="true"></span>
+              <span data-i18n="hero.live">App Calorías en vivo</span>
+              <span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span>
+            </a>
+            <a class="act-link" href="https://www.linkedin.com/in/matias-nicolas-limina-nu%C3%B1ez-363699216" target="_blank" rel="noopener">LinkedIn<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a>
+            <a class="act-link" href="https://github.com/MatiasLimina" target="_blank" rel="noopener">GitHub<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a>
+          </div>
+          <div class="mailrow">
+            <a class="act-link" href="mailto:matiaslimina@gmail.com">matiaslimina@gmail.com</a>
+            <button class="copy js-copy" type="button" aria-describedby="copy-note-hero">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5" y="5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span data-i18n="copy.btn">Copiar email</span>
+            </button>
+            <span class="copy-note" id="copy-note-hero" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="frontispiece" aria-hidden="true">
+        <svg class="seal" id="seal" viewBox="-200 -200 400 400" focusable="false">
+          <circle class="halo" r="150" fill="url(#g-halo)"/>
+          <g class="astro" fill="none" stroke="#9AA3BC">
+            <circle class="draw" r="194" stroke-opacity=".38" stroke-width=".8" pathLength="1" transform="rotate(-90)"/>
+            <circle class="draw" r="156" stroke-opacity=".2" stroke-width=".6" pathLength="1" transform="rotate(90)"/>
+            <circle class="draw" r="124" stroke-opacity=".16" stroke-width=".6" pathLength="1"/>
+            <g class="orbit">
+              <circle r="168" stroke-opacity=".34" stroke-width=".9" stroke-dasharray="2 7"/>
+              <ellipse rx="186" ry="62" transform="rotate(-28)" stroke-opacity=".14" stroke-width=".7" stroke-dasharray="1 6"/>
+              <ellipse rx="186" ry="62" transform="rotate(28)" stroke-opacity=".14" stroke-width=".7" stroke-dasharray="1 6"/>
+              <path d="M-200 0H-176M176 0H200M0 -200V-176M0 176V200" stroke-opacity=".3" stroke-width=".7"/>
+            </g>
+          </g>
+          <g class="wreath">
+            <g fill="none" stroke="url(#g-thorn)" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M0 -107L2.9 -109L5.8 -110.7L8.8 -112.2L11.9 -113.3L15 -114L18.1 -114.2L21.1 -114L24.1 -113.4L27 -112.4L29.8 -111.1L32.5 -109.6L35.1 -107.9L37.6 -106.2L40.1 -104.4L42.5 -102.7L44.9 -101L47.3 -99.2L49.6 -97.4L51.9 -95.5L54 -93.5L56 -91.4L57.9 -89.1L59.6 -86.6L61.1 -84.1L62.4 -81.4L63.7 -78.7L64.9 -76L66 -73.4L67.3 -70.9L68.7 -68.7L70.2 -66.6L72 -64.9L74.1 -63.3L76.5 -62L79.2 -60.7L82 -59.6L85 -58.4L88.1 -57.2L91.2 -55.9L94.2 -54.4L96.9 -52.6L99.4 -50.7L101.6 -48.5L103.5 -46.1L105.1 -43.5L106.4 -40.8L107.5 -38.1L108.3 -35.2L109.1 -32.3L109.7 -29.4L110.3 -26.5L110.8 -23.5L111.2 -20.6L111.6 -17.7L111.8 -14.7L111.8 -11.8L111.6 -8.8L111 -5.8L110.2 -2.9L109 0L107.5 2.8L105.8 5.5L103.9 8.2L101.9 10.7L99.9 13.1L98 15.5L96.3 17.9L95 20.2L93.9 22.6L93.3 25L93 27.5L93 30.2L93.2 33L93.6 35.9L94 38.9L94.4 42L94.7 45.2L94.8 48.3L94.6 51.4L94.2 54.4L93.5 57.3L92.5 60.1L91.4 62.8L90.1 65.5L88.7 68.1L87.2 70.6L85.6 73.1L84 75.7L82.4 78.2L80.7 80.7L78.8 83.1L76.9 85.4L74.7 87.5L72.4 89.3L69.8 90.9L66.9 92.1L63.9 93L60.7 93.5L57.4 93.7L54 93.5L50.6 93.2L47.2 92.7L44 92.2L40.9 91.8L37.9 91.6L35.2 91.6L32.5 91.9L30.1 92.5L27.7 93.5L25.4 94.6L23.1 96L20.7 97.6L18.4 99.1L15.9 100.7L13.4 102.1L10.9 103.4L8.2 104.5L5.5 105.5L2.8 106.3L0 107L-2.8 107.6L-5.7 108.2L-8.6 108.8L-11.5 109.4L-14.5 110.1L-17.5 110.7L-20.6 111.3L-23.8 111.8L-26.9 112.1L-30 112.1L-33.1 111.7L-36.1 111L-38.9 109.8L-41.5 108.2L-44 106.1L-46.2 103.7L-48.1 100.9L-49.9 98L-51.5 94.9L-53 91.8L-54.4 88.8L-55.8 86L-57.3 83.4L-58.8 81L-60.5 78.9L-62.3 77L-64.3 75.2L-66.3 73.7L-68.5 72.1L-70.7 70.7L-72.8 69.1L-75 67.5L-77.1 65.8L-79.1 64.1L-81.1 62.2L-83 60.3L-85 58.4L-86.9 56.5L-89 54.5L-91.2 52.6L-93.5 50.8L-95.9 48.9L-98.5 47L-101.1 45L-103.7 43L-106.2 40.8L-108.5 38.4L-110.6 35.9L-112.2 33.2L-113.4 30.4L-114.1 27.4L-114.4 24.3L-114.1 21.1L-113.4 18L-112.3 14.8L-111 11.7L-109.5 8.6L-107.9 5.7L-106.4 2.8L-105 0L-103.7 -2.7L-102.7 -5.4L-101.8 -8L-101 -10.6L-100.4 -13.2L-99.8 -15.8L-99.2 -18.4L-98.5 -20.9L-97.8 -23.5L-97 -26L-96.1 -28.5L-95.2 -30.9L-94.3 -33.4L-93.4 -35.8L-92.6 -38.4L-92 -40.9L-91.5 -43.6L-91.2 -46.5L-91.1 -49.5L-91.2 -52.6L-91.3 -55.9L-91.3 -59.3L-91.3 -62.8L-91.1 -66.2L-90.6 -69.5L-89.8 -72.7L-88.6 -75.7L-87 -78.3L-85 -80.7L-82.7 -82.7L-80 -84.3L-77.1 -85.7L-74.1 -86.8L-71 -87.7L-67.8 -88.4L-64.7 -89.1L-61.7 -89.7L-58.7 -90.4L-55.8 -91.1L-53 -91.8L-50.2 -92.5L-47.5 -93.3L-44.8 -94L-42.1 -94.5L-39.4 -95L-36.6 -95.3L-33.8 -95.5L-31.1 -95.6L-28.3 -95.6L-25.6 -95.6L-23 -95.7L-20.4 -96L-17.9 -96.4L-15.4 -97.1L-12.9 -98.2L-10.5 -99.5L-8 -101.1L-5.4 -103L-2.7 -105L0 -107Z"/>
+              <path d="M0 -116L3 -115.5L6 -114.5L8.9 -113.1L11.7 -111.3L14.4 -109.1L16.9 -106.8L19.3 -104.3L21.7 -101.9L23.9 -99.5L26.1 -97.4L28.3 -95.5L30.5 -94L32.8 -92.7L35.2 -91.7L37.7 -90.9L40.2 -90.3L42.8 -89.8L45.5 -89.3L48.2 -88.7L50.8 -88L53.5 -87.2L56.1 -86.3L58.6 -85.3L61.2 -84.2L63.7 -83L66.3 -81.8L68.9 -80.6L71.6 -79.5L74.4 -78.4L77.3 -77.3L80.3 -76.2L83.3 -75L86.3 -73.7L89.2 -72.2L91.9 -70.5L94.4 -68.6L96.6 -66.4L98.4 -63.9L99.7 -61.1L100.6 -58.1L101 -54.9L101.1 -51.5L100.9 -48.1L100.4 -44.7L99.8 -41.4L99.2 -38.1L98.6 -34.9L98.2 -31.9L97.9 -29L97.8 -26.2L97.9 -23.5L98.2 -20.9L98.6 -18.3L99 -15.7L99.5 -13.1L99.9 -10.5L100.2 -7.9L100.4 -5.3L100.6 -2.6L100.7 0L100.8 2.6L101 5.3L101.2 8L101.6 10.7L102.1 13.4L102.8 16.3L103.7 19.2L104.8 22.3L105.8 25.4L106.9 28.6L107.8 31.9L108.5 35.2L108.8 38.5L108.8 41.8L108.3 44.8L107.3 47.8L105.8 50.5L103.9 53L101.7 55.2L99.1 57.2L96.4 59.1L93.5 60.7L90.6 62.3L87.8 63.8L85.1 65.3L82.4 66.7L79.9 68.3L77.5 69.8L75.2 71.4L73 73L70.7 74.5L68.4 76L66.1 77.4L63.7 78.7L61.3 79.9L58.8 81L56.4 82L54 83.1L51.6 84.2L49.4 85.5L47.2 86.9L45.2 88.6L43.2 90.6L41.3 92.8L39.5 95.3L37.6 98L35.7 100.8L33.6 103.6L31.5 106.3L29.1 108.8L26.6 111L24 112.8L21.2 114.1L18.2 115.1L15.2 115.5L12.1 115.5L9.1 115.2L6 114.5L3 113.7L0 112.7L-2.9 111.6L-5.8 110.5L-8.6 109.5L-11.4 108.5L-14.1 107.4L-16.8 106.4L-19.5 105.2L-22.1 104L-24.6 102.6L-27.1 101.1L-29.4 99.4L-31.7 97.5L-33.8 95.6L-35.9 93.6L-37.9 91.6L-40 89.7L-42 88L-44.1 86.6L-46.4 85.4L-48.8 84.6L-51.5 84L-54.3 83.6L-57.3 83.4L-60.6 83.4L-63.9 83.3L-67.3 83.1L-70.7 82.8L-74 82.2L-77.1 81.3L-80 80L-82.7 78.5L-85.1 76.7L-87.3 74.5L-89.2 72.2L-90.9 69.7L-92.4 67.1L-93.8 64.4L-95.1 61.7L-96.3 59L-97.5 56.3L-98.6 53.6L-99.7 50.8L-100.6 48L-101.4 45.1L-101.9 42.2L-102.2 39.2L-102.3 36.2L-102 33.1L-101.4 30L-100.7 27L-99.8 24L-98.8 21L-97.8 18.1L-97 15.4L-96.4 12.7L-96.1 10.1L-96.2 7.6L-96.7 5.1L-97.5 2.6L-98.6 0L-99.9 -2.6L-101.4 -5.3L-102.9 -8.1L-104.4 -11L-105.7 -13.9L-106.8 -16.9L-107.6 -19.9L-108 -23L-108.2 -26L-108 -29L-107.7 -31.9L-107.1 -34.8L-106.4 -37.7L-105.5 -40.5L-104.6 -43.3L-103.7 -46.2L-102.7 -49L-101.6 -51.7L-100.3 -54.5L-99 -57.1L-97.4 -59.7L-95.5 -62L-93.4 -64.2L-90.9 -66.1L-88.2 -67.7L-85.3 -69L-82.1 -70.1L-78.9 -71L-75.6 -71.7L-72.4 -72.4L-69.2 -73L-66.3 -73.7L-63.6 -74.5L-61.2 -75.6L-59 -76.9L-57 -78.5L-55.2 -80.3L-53.5 -82.4L-51.9 -84.7L-50.3 -87.1L-48.6 -89.5L-46.8 -91.9L-44.9 -94.2L-42.9 -96.4L-40.7 -98.3L-38.4 -100.2L-36.1 -101.8L-33.6 -103.3L-31 -104.8L-28.4 -106.2L-25.8 -107.5L-23.1 -108.9L-20.4 -110.3L-17.7 -111.6L-14.9 -112.9L-12 -114.1L-9.1 -115.1L-6.1 -115.8L-3 -116.1L0 -116Z" stroke-opacity=".72"/>
+              <path d="M0 -101.5L2.6 -100.5L5.2 -99.4L7.7 -98.4L10.3 -97.6L12.8 -96.9L15.3 -96.5L17.9 -96.3L20.5 -96.5L23.3 -97L26.2 -97.8L29.2 -98.7L32.4 -99.7L35.7 -100.7L39 -101.6L42.3 -102.2L45.7 -102.6L48.9 -102.6L52 -102.1L55 -101.3L57.8 -100L60.3 -98.5L62.7 -96.6L65 -94.5L67.1 -92.3L69.1 -90L71 -87.7L72.8 -85.3L74.7 -82.9L76.5 -80.6L78.2 -78.2L79.8 -75.7L81.3 -73.2L82.6 -70.6L83.8 -67.8L84.7 -65L85.4 -62L85.8 -59L86.1 -55.9L86.3 -52.9L86.5 -49.9L86.6 -47L86.9 -44.3L87.5 -41.7L88.3 -39.3L89.4 -37L90.9 -34.9L92.7 -32.8L94.8 -30.8L97.1 -28.8L99.6 -26.7L102 -24.5L104.4 -22.2L106.6 -19.8L108.5 -17.2L110.2 -14.5L111.4 -11.7L112.4 -8.8L113 -5.9L113.4 -3L113.5 0L113.5 3L113.4 5.9L113.2 8.9L112.9 11.9L112.5 14.8L112.1 17.8L111.6 20.7L110.9 23.6L109.9 26.4L108.7 29.1L107.2 31.7L105.3 34.2L103.1 36.5L100.7 38.7L98.1 40.6L95.3 42.4L92.5 44.1L89.8 45.8L87.2 47.4L84.9 49L82.8 50.8L81.1 52.7L79.7 54.8L78.5 57.1L77.6 59.6L76.9 62.3L76.2 65.1L75.6 68.1L74.8 71L74 74L72.9 76.9L71.7 79.6L70.2 82.2L68.6 84.7L66.7 87L64.8 89.2L62.7 91.3L60.6 93.3L58.4 95.3L56.2 97.3L53.9 99.3L51.6 101.3L49.2 103.2L46.7 104.9L44.1 106.5L41.4 107.8L38.5 108.8L35.6 109.4L32.5 109.6L29.3 109.4L26.1 108.7L22.9 107.7L19.7 106.4L16.6 104.9L13.6 103.3L10.7 101.8L7.9 100.4L5.2 99.2L2.6 98.4L0 97.8L-2.6 97.6L-5.1 97.7L-7.7 98L-10.3 98.4L-13 99L-15.8 99.6L-18.5 100.1L-21.3 100.4L-24.2 100.7L-27 100.7L-29.8 100.7L-32.6 100.5L-35.5 100.2L-38.3 99.9L-41.2 99.5L-44.2 99.2L-47.2 99L-50.3 98.7L-53.4 98.4L-56.6 98L-59.8 97.5L-62.9 96.8L-65.9 95.8L-68.7 94.5L-71.2 92.8L-73.5 90.7L-75.4 88.3L-77 85.5L-78.2 82.4L-79.2 79.2L-79.8 75.8L-80.4 72.4L-80.8 69L-81.2 65.7L-81.6 62.6L-82.2 59.7L-82.9 57L-83.8 54.4L-84.9 52L-86.1 49.7L-87.5 47.5L-88.9 45.3L-90.4 43.1L-91.8 40.9L-93.1 38.6L-94.4 36.2L-95.6 33.8L-96.7 31.4L-97.8 29L-98.9 26.5L-100.1 24L-101.5 21.6L-102.9 19.1L-104.6 16.6L-106.4 14L-108.3 11.4L-110.2 8.7L-112 5.9L-113.7 3L-115.2 0L-116.3 -3L-116.9 -6.1L-117.1 -9.2L-116.8 -12.3L-115.9 -15.3L-114.6 -18.1L-112.9 -20.9L-110.8 -23.6L-108.6 -26.1L-106.2 -28.5L-103.9 -30.8L-101.6 -33L-99.4 -35.2L-97.4 -37.4L-95.6 -39.6L-93.9 -41.8L-92.3 -44L-90.7 -46.2L-89.2 -48.5L-87.7 -50.6L-86.1 -52.8L-84.4 -54.8L-82.7 -56.8L-80.9 -58.8L-79.1 -60.7L-77.3 -62.6L-75.7 -64.6L-74.1 -66.7L-72.6 -68.9L-71.3 -71.3L-70.2 -74L-69.1 -76.8L-68.2 -79.8L-67.2 -83L-66.2 -86.3L-65.1 -89.5L-63.7 -92.7L-62.2 -95.7L-60.3 -98.4L-58.2 -100.8L-55.8 -102.7L-53.1 -104.2L-50.2 -105.3L-47.2 -106L-44.1 -106.4L-40.9 -106.5L-37.7 -106.3L-34.5 -106.1L-31.3 -105.8L-28.3 -105.6L-25.3 -105.3L-22.3 -105.1L-19.4 -104.9L-16.6 -104.7L-13.8 -104.5L-10.9 -104.2L-8.2 -103.7L-5.4 -103.1L-2.7 -102.4L0 -101.5Z" stroke-opacity=".5"/>
+            </g>
+            <path d="M21 -108L27.7 -109.2L34.4 -109.4L41.1 -109.1L47.9 -108.2L54.7 -106.8L61.4 -104.9L68 -102.5L74.5 -99.7L80.9 -96.4L87.1 -92.7L93.1 -88.6L99 -84L104.6 -79.1L110 -73.9L115.1 -68.2L120 -62.3L124.5 -56L128.8 -49.5L128.8 -49.5L123.8 -55.7L118.5 -61.6L113 -67L107.3 -72.1L101.5 -76.8L95.5 -81.1L89.4 -85L83.2 -88.6L77 -91.7L70.7 -94.6L64.4 -97.1L58.1 -99.3L51.8 -101.2L45.6 -102.9L39.3 -104.3L33.2 -105.5L27 -106.7L21 -108ZM68.6 -91L72.7 -89.8L76.6 -88.1L80.3 -86.1L84 -84L87.6 -81.6L91 -79.1L94.4 -76.4L97.7 -73.6L100.8 -70.6L103.9 -67.5L106.8 -64.2L109.6 -60.8L112.4 -57.2L115 -53.6L117.5 -49.9L119.9 -46L122.1 -42.1L124.3 -38L124.3 -38L121.7 -41.9L119 -45.7L116.2 -49.3L113.3 -52.8L110.4 -56.2L107.3 -59.5L104.3 -62.6L101.1 -65.7L98 -68.6L94.7 -71.4L91.5 -74.1L88.2 -76.7L84.9 -79.2L81.6 -81.6L78.3 -84L75 -86.3L71.8 -88.6L68.6 -91ZM108 21L109.2 27.7L109.4 34.4L109.1 41.1L108.2 47.9L106.8 54.7L104.9 61.4L102.5 68L99.7 74.5L96.4 80.9L92.7 87.1L88.6 93.1L84 99L79.1 104.6L73.9 110L68.2 115.1L62.3 120L56 124.5L49.5 128.8L49.5 128.8L55.7 123.8L61.6 118.5L67 113L72.1 107.3L76.8 101.5L81.1 95.5L85 89.4L88.6 83.2L91.7 77L94.6 70.7L97.1 64.4L99.3 58.1L101.2 51.8L102.9 45.6L104.3 39.3L105.5 33.2L106.7 27L108 21ZM91 68.6L89.8 72.7L88.1 76.6L86.1 80.3L84 84L81.6 87.6L79.1 91L76.4 94.4L73.6 97.7L70.6 100.8L67.5 103.9L64.2 106.8L60.8 109.6L57.2 112.4L53.6 115L49.9 117.5L46 119.9L42.1 122.1L38 124.3L38 124.3L41.9 121.7L45.7 119L49.3 116.2L52.8 113.3L56.2 110.4L59.5 107.3L62.6 104.3L65.7 101.1L68.6 98L71.4 94.7L74.1 91.5L76.7 88.2L79.2 84.9L81.6 81.6L84 78.3L86.3 75L88.6 71.8L91 68.6ZM-21 108L-27.7 109.2L-34.4 109.4L-41.1 109.1L-47.9 108.2L-54.7 106.8L-61.4 104.9L-68 102.5L-74.5 99.7L-80.9 96.4L-87.1 92.7L-93.1 88.6L-99 84L-104.6 79.1L-110 73.9L-115.1 68.2L-120 62.3L-124.5 56L-128.8 49.5L-128.8 49.5L-123.8 55.7L-118.5 61.6L-113 67L-107.3 72.1L-101.5 76.8L-95.5 81.1L-89.4 85L-83.2 88.6L-77 91.7L-70.7 94.6L-64.4 97.1L-58.1 99.3L-51.8 101.2L-45.6 102.9L-39.3 104.3L-33.2 105.5L-27 106.7L-21 108ZM-68.6 91L-72.7 89.8L-76.6 88.1L-80.3 86.1L-84 84L-87.6 81.6L-91 79.1L-94.4 76.4L-97.7 73.6L-100.8 70.6L-103.9 67.5L-106.8 64.2L-109.6 60.8L-112.4 57.2L-115 53.6L-117.5 49.9L-119.9 46L-122.1 42.1L-124.3 38L-124.3 38L-121.7 41.9L-119 45.7L-116.2 49.3L-113.3 52.8L-110.4 56.2L-107.3 59.5L-104.3 62.6L-101.1 65.7L-98 68.6L-94.7 71.4L-91.5 74.1L-88.2 76.7L-84.9 79.2L-81.6 81.6L-78.3 84L-75 86.3L-71.8 88.6L-68.6 91ZM-108 -21L-109.2 -27.7L-109.4 -34.4L-109.1 -41.1L-108.2 -47.9L-106.8 -54.7L-104.9 -61.4L-102.5 -68L-99.7 -74.5L-96.4 -80.9L-92.7 -87.1L-88.6 -93.1L-84 -99L-79.1 -104.6L-73.9 -110L-68.2 -115.1L-62.3 -120L-56 -124.5L-49.5 -128.8L-49.5 -128.8L-55.7 -123.8L-61.6 -118.5L-67 -113L-72.1 -107.3L-76.8 -101.5L-81.1 -95.5L-85 -89.4L-88.6 -83.2L-91.7 -77L-94.6 -70.7L-97.1 -64.4L-99.3 -58.1L-101.2 -51.8L-102.9 -45.6L-104.3 -39.3L-105.5 -33.2L-106.7 -27L-108 -21ZM-91 -68.6L-89.8 -72.7L-88.1 -76.6L-86.1 -80.3L-84 -84L-81.6 -87.6L-79.1 -91L-76.4 -94.4L-73.6 -97.7L-70.6 -100.8L-67.5 -103.9L-64.2 -106.8L-60.8 -109.6L-57.2 -112.4L-53.6 -115L-49.9 -117.5L-46 -119.9L-42.1 -122.1L-38 -124.3L-38 -124.3L-41.9 -121.7L-45.7 -119L-49.3 -116.2L-52.8 -113.3L-56.2 -110.4L-59.5 -107.3L-62.6 -104.3L-65.7 -101.1L-68.6 -98L-71.4 -94.7L-74.1 -91.5L-76.7 -88.2L-79.2 -84.9L-81.6 -81.6L-84 -78.3L-86.3 -75L-88.6 -71.8L-91 -68.6Z" fill="url(#g-thorn)" fill-opacity=".92"/>
+            <path d="M18.1 -105.6Q24.1 -99.5 32.5 -101.2Q25.1 -102.6 18.1 -105.6ZM57.3 -100.3Q67.1 -98.9 74.6 -105.3Q66.2 -102 57.3 -100.3ZM74.5 -63.1Q84.8 -58.5 95.5 -62Q84.9 -61.7 74.5 -63.1ZM98.9 -36.5Q102 -24.2 111.9 -16.3Q104.7 -26 98.9 -36.5ZM113.5 -0.5Q113.7 8 121 12.5Q116.5 6.4 113.5 -0.5ZM93.2 33.5Q97.5 42.4 107 45.1Q99.6 39.9 93.2 33.5ZM81.2 67.5Q72.4 74.5 70.7 85.7Q75.2 76.2 81.2 67.5ZM56.6 97Q51.4 108.5 54.3 120.9Q54.6 108.8 56.6 97ZM18 99.4Q10.8 104 10.8 112.5Q13.7 105.6 18 99.4ZM-18.2 105.8Q-28 105.1 -35.1 112Q-26.9 108.1 -18.2 105.8ZM-56.1 98.1Q-67.3 98.1 -75.6 105.8Q-66.1 101.2 -56.1 98.1ZM-77.4 65.6Q-89.6 62 -101.4 66.6Q-89.4 65.3 -77.4 65.6ZM-102.3 37.8Q-102.3 29.2 -109.5 24.6Q-105.2 30.8 -102.3 37.8ZM-115 0.5Q-121.6 -6.8 -131.5 -6.5Q-122.9 -3.8 -115 0.5ZM-94.1 -33.8Q-91.6 -44.8 -97.2 -54.5Q-94.8 -44.3 -94.1 -33.8ZM-83.7 -69.6Q-74.5 -78.3 -72.5 -90.8Q-77.4 -79.8 -83.7 -69.6ZM-58.6 -100.4Q-52.5 -106.4 -54.3 -114.8Q-55.6 -107.3 -58.6 -100.4ZM-17.5 -96.5Q-9.2 -101.9 -7.7 -111.6Q-11.9 -103.6 -17.5 -96.5Z" fill="url(#g-thorn-shade)" fill-opacity=".9"/>
+            <path d="M3.4 -109.4Q3.1 -113.7 7 -117.4Q6.6 -114 7.6 -111.7ZM24.1 -99.2Q29.3 -102.1 36 -98.7Q30.2 -98.5 27.7 -96ZM49.4 -102.7Q52.6 -109.5 62.4 -110.3Q55.2 -106.3 54.1 -101.7ZM62.6 -81.1Q59 -77.5 60 -71.1Q61.9 -75.3 64.6 -76.7ZM86.8 -73.5Q91.5 -78.4 100 -76.4Q93.2 -74.8 91 -71.2ZM86.6 -46.9Q90.6 -45.7 92.8 -40.7Q89.7 -42.3 87.3 -42.2ZM109.2 -32Q115 -31.4 118.5 -24.6Q113.7 -27.8 110.1 -27.3ZM100.2 -7.9Q93 -5.5 91.1 4.1Q96 -2.5 100.6 -3.1ZM112.5 15.1Q116.9 17.6 117.6 24.1Q114.7 20.5 111.8 19.9ZM93.2 33.3Q99.9 34.1 103.4 42.1Q98 37.6 93.9 38ZM95.9 59.4Q96.2 63.6 92.3 67.4Q92.7 64 91.7 61.8ZM74.8 71.4Q68.9 71.4 64.7 77.8Q69.9 75.1 73.3 76ZM63.4 93.2Q62.4 100.7 53.3 104.4Q58.9 98.4 58.6 93.7ZM39.1 95.8Q42 99.9 39.9 106.1Q38.8 101.6 36.4 99.7ZM19 106.1Q14.5 111.1 6 109.4Q12.7 107.5 14.7 103.9ZM-3.1 107.7Q-5.6 104.3 -11 104Q-8.5 106.3 -7.8 108.7ZM-24.9 102.6Q-29.5 106.2 -36.7 103.8Q-31 102.7 -28.9 99.9ZM-47.6 98.9Q-50 106.1 -59.7 108Q-53 103.2 -52.4 98.5ZM-60.4 78.8Q-65 80.9 -70.7 77.8Q-66.1 77.5 -63.9 75.5ZM-87.6 74.4Q-83.5 69 -86.6 60.9Q-87.3 67.9 -90.5 70.5ZM-87.5 47.5Q-91.7 48.1 -95.7 44.5Q-92.3 44.7 -90.1 43.5ZM-112.6 32.9Q-118.5 33 -122.8 26.7Q-117.6 29.3 -114.1 28.4ZM-96 7.6Q-103.6 7.6 -108.4 -0.9Q-101.8 3.9 -97.2 3ZM-115.8 -15.8Q-110.8 -15.1 -106.4 -19.9Q-110.8 -18.8 -113.6 -20ZM-94.2 -33.3Q-99.8 -37.1 -99.3 -45.8Q-96.5 -39.4 -92.7 -37.9ZM-97.3 -60Q-99 -63.9 -96.6 -68.7Q-95.8 -65.4 -94.1 -63.6ZM-72.5 -68.9Q-76.7 -73 -75.4 -80.5Q-73.5 -75 -70.4 -73.3ZM-61.3 -89.8Q-57.9 -83 -48.1 -82.5Q-55.4 -86.3 -56.6 -90.9ZM-40.6 -98.6Q-42 -103.4 -37.9 -108.6Q-38.4 -104 -36.7 -101.4ZM-19.2 -104.9Q-17 -111.3 -8.4 -113Q-14 -108.7 -14.4 -104.6Z" fill="url(#g-thorn)"/>
+          </g>
+          <circle class="glow" r="86" fill="none" stroke="#C9223B" stroke-width="6" stroke-opacity=".7" filter="url(#f-glow)"/>
+          <g class="disc">
+            <circle r="80" fill="url(#g-disc)"/>
+            <circle class="crescent" r="80" fill="url(#g-crescent)" mask="url(#m-crescent)"/>
+            <circle r="81" fill="none" stroke="#F05A6E" stroke-opacity=".85" stroke-width="1.6"/>
+          </g>
+          <g class="stars" fill="#ECECF4">
+            <g transform="translate(0 -186) scale(17 22)"><use class="st c1" href="#star4"/></g>
+            <g transform="translate(186 0) scale(22 17)"><use class="st c2" href="#star4"/></g>
+            <g transform="translate(0 186) scale(17 22)"><use class="st c3" href="#star4"/></g>
+            <g transform="translate(-186 0) scale(22 17)"><use class="st c4" href="#star4"/></g>
+            <g fill="#CEC9E4">
+              <g transform="translate(64.3 -155.2) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(155.2 -64.3) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(155.2 64.3) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(64.3 155.2) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(-64.3 155.2) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(-155.2 64.3) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(-155.2 -64.3) scale(6.5)"><use class="st m" href="#star4"/></g>
+              <g transform="translate(-64.3 -155.2) scale(6.5)"><use class="st m" href="#star4"/></g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="calorias" aria-labelledby="calorias-title">
+    <div class="folio">
+      <div class="chapter-head">
+        <svg class="phase" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle class="rim" cx="13" cy="13" r="9"/><circle class="lit" cx="13" cy="13" r="9" mask="url(#m-ph1)"/></svg>
+        <h2 id="calorias-title">App Calorías</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="cal.status">En producción en Vercel</span></p>
+      </div>
+    </div>
+    <div class="folio grid dossier">
+      <div class="dossier-margin">
+        <dl>
+          <div>
+            <dt data-i18n="cal.builtLabel">Construida con</dt>
+            <dd data-i18n="cal.built">React 19, TypeScript, Vite, Tailwind v4 y Dexie/IndexedDB.</dd>
+          </div>
+        </dl>
+        <dl>
+          <div>
+            <dt data-i18n="cal.kindLabel">Tipo</dt>
+            <dd data-i18n="cal.kind">PWA personal, local-first, sin backend.</dd>
+          </div>
+        </dl>
+        <dl>
+          <div>
+            <dt data-i18n="cal.proofTitle">Cómo se verifica</dt>
+            <dd>
+              <span class="figure-line" data-i18n="cal.proofTests"><span class="num">48</span> archivos de tests</span>
+              <span class="figure-line" data-i18n="cal.proofAdrs"><span class="num">8</span> ADRs y glosario</span>
+              <span class="figure-line" data-i18n="cal.proofE2e">E2E en Edge headless</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="dossier-intro">
+        <p class="lead" data-i18n="cal.lead">PWA personal para seguir calorías y macros. Funciona sin backend ni API keys propias: un puente BYO-chat usa tu propio chat para analizar fotos de platos y para la acción «Completar el día».</p>
+      </div>
+      <div class="dossier-actions">
+        <a class="act-primary" href="https://app-calorias-personal.vercel.app/" target="_blank" rel="noopener">
+          <span class="live" aria-hidden="true"></span>
+          <span data-i18n="cal.open">Abrir la app</span>
+          <span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span>
+        </a>
+        <a class="act-link" href="https://github.com/MatiasLimina/AppCaloriasPersonal" target="_blank" rel="noopener"><span data-i18n="cal.code">Ver el código en GitHub</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a>
+      </div>
+
+      <figure class="plate" aria-labelledby="plate-caption">
+        <div class="plate-frame">
+          <div class="views" role="tablist" aria-label="Vistas de App Calorías" data-i18n-attr="aria-label:plate.tabs">
+            <button role="tab" type="button" id="tab-ui" aria-controls="view-ui" aria-selected="true" data-i18n="plate.tUi">Interfaz <span class="nobr">local-first</span></button>
+            <button role="tab" type="button" id="tab-arch" aria-controls="view-arch" aria-selected="false" tabindex="-1" data-i18n="plate.tArch">Arquitectura y 8 ADRs</button>
+            <button role="tab" type="button" id="tab-tests" aria-controls="view-tests" aria-selected="false" tabindex="-1" data-i18n="plate.tTests">48 tests y E2E</button>
+          </div>
+
+          <div class="screen">
+            <!-- Pestaña 1: interfaz local-first -->
+            <div role="tabpanel" id="view-ui" aria-labelledby="tab-ui" tabindex="0">
+              <div class="ui">
+                <div class="ui-day">
+                  <div class="app-bar"><strong data-i18n="today.title">Hoy</strong><span data-i18n="today.goal">Objetivo 2.100 kcal</span></div>
+                  <div class="today">
+                    <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="1.640 de 2.100 kcal consumidas" data-i18n-attr="aria-label:today.ringLabel">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(154,163,188,.18)" stroke-width="9"/>
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="#7AD8F7" stroke-width="9" stroke-linecap="round"
+                              pathLength="100" stroke-dasharray="78.1 100" transform="rotate(-90 60 60)"/>
+                      <text class="ring-label ring-big" x="60" y="62" data-i18n="today.kcal">1.640</text>
+                      <text class="ring-label ring-small" x="60" y="80" data-i18n="today.left">restan 460</text>
+                    </svg>
+                    <div class="macro">
+                      <div class="macro-row">
+                        <div class="mrow"><span data-i18n="today.protein">Proteínas</span><span><b>112</b> / 140 g</span></div>
+                        <div class="bar"><i style="width:80%;background:#7AD8F7"></i></div>
+                      </div>
+                      <div class="macro-row">
+                        <div class="mrow"><span data-i18n="today.carbs">Carbohidratos</span><span><b>186</b> / 240 g</span></div>
+                        <div class="bar"><i style="width:77.5%;background:#CEC9E4"></i></div>
+                      </div>
+                      <div class="macro-row">
+                        <div class="mrow"><span data-i18n="today.fat">Grasas</span><span><b>51</b> / 70 g</span></div>
+                        <div class="bar"><i style="width:72.8%;background:#F05A6E"></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <ul class="meals">
+                    <li><span class="meal" data-i18n="today.m1">Desayuno</span><span class="what" data-i18n="today.m1d">Mate cocido con leche y tostadas</span><span class="kcal">320</span></li>
+                    <li><span class="meal" data-i18n="today.m2">Almuerzo</span><span class="what" data-i18n="today.m2d">Milanesa al horno con ensalada</span><span class="kcal">690</span></li>
+                    <li><span class="meal" data-i18n="today.m3">Merienda</span><span class="what" data-i18n="today.m3d">Yogur con banana y granola</span><span class="kcal">630</span></li>
+                    <li><span class="meal" data-i18n="today.m4">Cena</span><span class="what pending" data-i18n="today.m4d">Sin cargar todavía</span><span class="kcal" aria-hidden="true">–</span></li>
+                  </ul>
+                  <div class="complete">
+                    <span class="complete-why" data-i18n="today.bridge">La cena falta: tu propio chat la completa con el puente BYO-chat.</span>
+                    <button class="complete-btn" type="button" id="complete-btn" aria-expanded="false" aria-controls="complete-preview">
+                      <span data-i18n="today.complete">Completar el día</span>
+                      <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5L6 8L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="complete-preview" id="complete-preview" role="region" aria-labelledby="cp-title" hidden>
+                      <p class="cp-t" id="cp-title" data-i18n="cp.title">Así arma la app el prompt</p>
+                      <p class="cp-prompt" data-i18n="cp.prompt">Me quedan 460 kcal: 28 g de proteínas, 54 g de carbohidratos y 19 g de grasas. Mis comidas frecuentes: tarta de zapallitos, pollo al horno, omelette. Proponé una cena que entre en eso y respondé solo con JSON.</p>
+                      <p class="cp-steps" data-i18n="cp.reply">Pegás la respuesta de tu chat y la app la lee:</p>
+                      <code class="cp-json" data-i18n="cp.json">{ <span class="k">"meal"</span>: "Cena", <span class="k">"items"</span>: [ { <span class="k">"name"</span>: "Pollo al horno con calabaza", <span class="k">"kcal"</span>: 440, <span class="k">"protein"</span>: 27, <span class="k">"carbs"</span>: 46, <span class="k">"fat"</span>: 15 } ] }</code>
+                      <p class="cp-steps" data-i18n="cp.after">Valida cada campo y registra la cena: el anillo llega a 2.080 de 2.100 kcal.</p>
+                      <p class="cp-note" data-i18n="cp.note">Ejemplo ilustrativo con datos de muestra.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ui-week">
+                  <div class="app-bar"><strong data-i18n="week.title">Peso, últimos 7 días</strong><span id="week-delta"></span></div>
+                  <svg class="trend-svg" id="trend" viewBox="0 0 340 146" role="img" aria-labelledby="trend-desc" focusable="false">
+                    <desc id="trend-desc" data-i18n="week.desc">Curva de peso de siete días que baja de 78,6 a 77,7 kg, con una línea punteada de tendencia lineal.</desc>
+                  </svg>
+                  <div class="readout"><span id="readout-day"></span><b id="readout-val"></b></div>
+                  <div class="days" id="days" role="group" aria-label="Elegí un día" data-i18n-attr="aria-label:week.pick"></div>
+                  <p class="legend"><i aria-hidden="true"></i><span data-i18n="week.legend">Punteada: tendencia lineal calculada sobre la semana.</span></p>
+                  <p class="sr-only" id="readout-live" aria-live="polite"></p>
+                  <p class="sample-note" data-i18n="ui.sample">Datos de ejemplo: las comidas, las calorías y los pesos de esta lámina son ilustrativos.</p>
+                </div>
+
+                <div class="ui-intake">
+                  <div class="method">
+                    <p class="method-t" data-i18n="log.voiceT">Voz en español</p>
+                    <span class="utterance" lang="es">«dos cucharadas de dulce de leche»</span>
+                    <p class="result" data-i18n="log.voiceR">Dulce de leche, 2 cucharadas (40 g): 126 kcal</p>
+                  </div>
+                  <div class="method scan">
+                    <div class="barcode" aria-hidden="true">
+                      <svg viewBox="0 0 92 54" preserveAspectRatio="none" focusable="false"><g fill="#07080F" id="bars"></g></svg>
+                    </div>
+                    <div>
+                      <p class="method-t" data-i18n="log.scanT">Escáner ZXing WASM</p>
+                      <p data-i18n="log.scanD">Lee el código y consulta OpenFoodFacts.</p>
+                      <p class="result" data-i18n="log.scanR">Galletitas de agua, 30 g: 128 kcal</p>
+                    </div>
+                  </div>
+                  <div class="method">
+                    <p class="method-t" data-i18n="log.photoT">Puente BYO-chat</p>
+                    <ol class="bridge">
+                      <li data-i18n="log.s1">La app arma el prompt.</li>
+                      <li data-i18n="log.s2">Lo pegás en tu chat con la foto.</li>
+                      <li data-i18n="log.s3">Pegás el JSON de respuesta y queda registrado.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pestaña 2: arquitectura y ADRs -->
+            <div role="tabpanel" id="view-arch" aria-labelledby="tab-arch" tabindex="0" class="off">
+              <div class="arch">
+                <svg class="arch-wide" viewBox="0 0 900 272" role="img" aria-labelledby="arch-t1" focusable="false">
+                  <title id="arch-t1" data-i18n="arch.alt">Flujo local-first: la captura y el catálogo base alimentan Dexie en el dispositivo; la interfaz, el backup y el parser leen de ahí; solo el prompt sale, a mano, hacia el chat del usuario.</title>
+                  <defs>
+                    <marker id="mk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#9AA3BC"/></marker>
+                    <marker id="mk-x" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#F05A6E"/></marker>
+                  </defs>
+                  <rect class="boundary" x="150" y="34" width="560" height="226" rx="18"/>
+                  <text class="zone" x="166" y="24" data-i18n="arch.device">Tu dispositivo: los datos no salen de acá (ADR 0001)</text>
+
+                  <rect class="node" x="6" y="62" width="122" height="54" rx="10"/>
+                  <text class="nt" x="67" y="85" text-anchor="middle">OpenFoodFacts</text>
+                  <text class="ns" x="67" y="103" text-anchor="middle" data-i18n="arch.offSub">consulta por código</text>
+
+                  <rect class="node" x="172" y="62" width="168" height="54" rx="10"/>
+                  <text class="nt" x="256" y="85" text-anchor="middle" data-i18n="arch.capture">Captura</text>
+                  <text class="ns" x="256" y="103" text-anchor="middle" data-i18n="arch.captureSub">voz en español, ZXing WASM</text>
+
+                  <rect class="node" x="172" y="178" width="168" height="60" rx="10"/>
+                  <text class="nt" x="256" y="202" text-anchor="middle" data-i18n="arch.catalog">Catálogo base virtual</text>
+                  <text class="ns" x="256" y="221" text-anchor="middle" data-i18n="arch.catalogSub">USDA + AR (ADR 0004)</text>
+
+                  <path class="node core" d="M392 118a64 13 0 0 1 128 0v62a64 13 0 0 1-128 0Z"/>
+                  <path d="M392 118a64 13 0 0 0 128 0" fill="none" stroke="#7AD8F7" stroke-opacity=".7"/>
+                  <text class="nt" x="456" y="152" text-anchor="middle">Dexie</text>
+                  <text class="ns" x="456" y="170" text-anchor="middle">IndexedDB</text>
+
+                  <rect class="node" x="560" y="56" width="134" height="54" rx="10"/>
+                  <text class="nt" x="627" y="79" text-anchor="middle">React 19</text>
+                  <text class="ns" x="627" y="97" text-anchor="middle" data-i18n="arch.uiSub">gráficos SVG propios</text>
+
+                  <rect class="node" x="560" y="128" width="134" height="54" rx="10"/>
+                  <text class="nt" x="627" y="151" text-anchor="middle" data-i18n="arch.parser">Prompt y parser</text>
+                  <text class="ns" x="627" y="169" text-anchor="middle" data-i18n="arch.parserSub">JSON del chat</text>
+
+                  <rect class="node" x="560" y="200" width="134" height="48" rx="10"/>
+                  <text class="nt" x="627" y="220" text-anchor="middle" data-i18n="arch.backup">Backup JSON</text>
+                  <text class="ns" x="627" y="237" text-anchor="middle" data-i18n="arch.backupSub">restore parcial (0007)</text>
+
+                  <rect class="node away" x="752" y="120" width="142" height="70" rx="10"/>
+                  <text class="nt" x="823" y="146" text-anchor="middle" data-i18n="arch.chat">Tu chat</text>
+                  <text class="ns" x="823" y="164" text-anchor="middle" data-i18n="arch.chatSub">sin API key</text>
+                  <text class="ns" x="823" y="180" text-anchor="middle">(ADR 0002)</text>
+
+                  <path class="edge soft" d="M128 89H172" marker-start="url(#mk)" marker-end="url(#mk)"/>
+                  <path class="edge" d="M340 89C372 89 380 112 392 124" marker-end="url(#mk)"/>
+                  <path class="edge soft" d="M340 208C372 208 380 186 392 176" marker-end="url(#mk)"/>
+                  <text class="el" x="352" y="250" data-i18n="arch.shadow">sombras locales</text>
+                  <path class="edge" d="M520 124C540 112 540 84 560 83" marker-end="url(#mk)"/>
+                  <path class="edge" d="M520 152H560" marker-start="url(#mk)" marker-end="url(#mk)"/>
+                  <path class="edge" d="M520 176C540 190 540 224 560 224" marker-start="url(#mk)" marker-end="url(#mk)"/>
+                  <path class="edge cross" d="M694 145H752" marker-end="url(#mk-x)"/>
+                  <path class="edge cross" d="M752 166H694" marker-end="url(#mk-x)"/>
+                  <text class="el cross" x="723" y="136" text-anchor="middle">prompt</text>
+                  <text class="el cross" x="723" y="184" text-anchor="middle">JSON</text>
+                </svg>
+
+                <svg class="arch-tall" viewBox="0 0 340 600" role="img" aria-labelledby="arch-t2" focusable="false">
+                  <title id="arch-t2" data-i18n="arch.alt">Flujo local-first: la captura y el catálogo base alimentan Dexie en el dispositivo; la interfaz, el backup y el parser leen de ahí; solo el prompt sale, a mano, hacia el chat del usuario.</title>
+                  <rect class="node away" x="90" y="6" width="160" height="62" rx="10"/>
+                  <text class="nt" x="170" y="31" text-anchor="middle" data-i18n="arch.chat">Tu chat</text>
+                  <text class="ns" x="170" y="50" text-anchor="middle" data-i18n="arch.chatSubLong">sin API key (ADR 0002)</text>
+                  <path class="edge cross" d="M150 68V122" marker-end="url(#mk-x)"/>
+                  <path class="edge cross" d="M190 122V68" marker-end="url(#mk-x)"/>
+                  <text class="el cross" x="142" y="100" text-anchor="end">prompt</text>
+                  <text class="el cross" x="198" y="100">JSON</text>
+
+                  <rect class="boundary" x="6" y="130" width="328" height="384" rx="18"/>
+                  <text class="zone" x="22" y="156" data-i18n="arch.deviceShort">Tu dispositivo (ADR 0001)</text>
+
+                  <rect class="node" x="22" y="172" width="140" height="56" rx="10"/>
+                  <text class="nt" x="92" y="196" text-anchor="middle" data-i18n="arch.parser">Prompt y parser</text>
+                  <text class="ns" x="92" y="214" text-anchor="middle" data-i18n="arch.parserSub">JSON del chat</text>
+                  <rect class="node" x="178" y="172" width="140" height="56" rx="10"/>
+                  <text class="nt" x="248" y="196" text-anchor="middle">React 19</text>
+                  <text class="ns" x="248" y="214" text-anchor="middle" data-i18n="arch.uiSubShort">SVG propios</text>
+
+                  <path class="node core" d="M106 262a64 13 0 0 1 128 0v58a64 13 0 0 1-128 0Z"/>
+                  <path d="M106 262a64 13 0 0 0 128 0" fill="none" stroke="#7AD8F7" stroke-opacity=".7"/>
+                  <text class="nt" x="170" y="294" text-anchor="middle">Dexie</text>
+                  <text class="ns" x="170" y="312" text-anchor="middle">IndexedDB</text>
+                  <path class="edge" d="M92 228V244C92 254 102 258 110 262" marker-start="url(#mk)"/>
+                  <path class="edge" d="M230 262C238 258 248 254 248 244V228" marker-end="url(#mk)"/>
+
+                  <rect class="node" x="22" y="364" width="140" height="56" rx="10"/>
+                  <text class="nt" x="92" y="388" text-anchor="middle" data-i18n="arch.capture">Captura</text>
+                  <text class="ns" x="92" y="406" text-anchor="middle" data-i18n="arch.captureSubShort">voz, ZXing WASM</text>
+                  <rect class="node" x="178" y="364" width="140" height="56" rx="10"/>
+                  <text class="nt" x="248" y="388" text-anchor="middle" data-i18n="arch.catalogShort">Catálogo base</text>
+                  <text class="ns" x="248" y="406" text-anchor="middle" data-i18n="arch.catalogSubShort">USDA + AR (0004)</text>
+                  <path class="edge" d="M92 364V350C92 340 104 334 112 330" marker-end="url(#mk)"/>
+                  <path class="edge soft" d="M248 364V350C248 340 236 334 228 330" marker-end="url(#mk)"/>
+
+                  <rect class="node" x="100" y="440" width="140" height="56" rx="10"/>
+                  <text class="nt" x="170" y="464" text-anchor="middle" data-i18n="arch.backup">Backup JSON</text>
+                  <text class="ns" x="170" y="482" text-anchor="middle" data-i18n="arch.backupSub">restore parcial (0007)</text>
+                  <path class="edge" d="M170 333V440" marker-start="url(#mk)" marker-end="url(#mk)"/>
+
+                  <path class="edge soft" d="M92 420V540" marker-end="url(#mk)"/>
+                  <rect class="node" x="22" y="540" width="140" height="54" rx="10"/>
+                  <text class="nt" x="92" y="563" text-anchor="middle">OpenFoodFacts</text>
+                  <text class="ns" x="92" y="581" text-anchor="middle" data-i18n="arch.offSub">consulta por código</text>
+                </svg>
+              </div>
+
+              <dl class="adrs">
+                <div><dt>ADR <small>0001</small></dt><dd data-i18n="adr.1">Los datos viven solo en el dispositivo, en IndexedDB vía Dexie. No hay backend propio.</dd></div>
+                <div><dt>ADR <small>0002</small></dt><dd data-i18n="adr.2">La IA es el chat del propio usuario: la app arma el prompt y lee la respuesta JSON, sin API keys.</dd></div>
+                <div><dt>ADR <small>0004</small></dt><dd data-i18n="adr.4">Los alimentos base (USDA y argentinos) son virtuales; las reglas de sombra permiten personalizarlos sin duplicarlos.</dd></div>
+                <div><dt>ADR <small>0007</small></dt><dd data-i18n="adr.7">El restore es parcial: recupera el backup y conserva los datos nuevos que ya estaban en el dispositivo.</dd></div>
+              </dl>
+              <p class="adr-note" data-i18n="adr.note">Cuatro de los 8 ADRs del repositorio, resumidos.</p>
+            </div>
+
+            <!-- Pestaña 3: pruebas -->
+            <div role="tabpanel" id="view-tests" aria-labelledby="tab-tests" tabindex="0" class="off">
+              <svg class="sky48" id="sky48" viewBox="0 0 880 196" aria-hidden="true" focusable="false"></svg>
+              <p class="proof-cap" data-i18n="tests.sky">Una estrella por archivo de tests.</p>
+              <section class="layers" aria-labelledby="layers-t">
+                <h3 class="layers-t" id="layers-t" data-i18n="layers.title">Qué capas cubre la verificación</h3>
+                <dl>
+                  <div><dt data-i18n="layers.l1T">Dominio nutricional y catálogo</dt><dd data-i18n="layers.l1">Calorías y macros, catálogo base USDA + AR y sus reglas de sombra.</dd></div>
+                  <div><dt data-i18n="layers.l2T">Captura multimodal (voz, escáner, <span class="nobr">BYO-chat</span>)</dt><dd data-i18n="layers.l2">Frases de voz en español, códigos leídos con ZXing WASM y el parser del JSON que devuelve tu chat.</dd></div>
+                  <div><dt data-i18n="layers.l3T">Persistencia IndexedDB y restore parcial</dt><dd data-i18n="layers.l3">Datos en Dexie y un restore que recupera el backup sin pisar lo nuevo.</dd></div>
+                  <div class="e2e"><dt data-i18n="layers.l4T">Verificación E2E en Edge headless</dt><dd data-i18n="layers.l4">La PWA recorrida de punta a punta en un navegador real.</dd></div>
+                </dl>
+              </section>
+              <div class="proof">
+                <p class="proof-big" data-i18n="tests.files"><span class="num">48</span> archivos de tests con Vitest, de dominio y de UI.</p>
+                <dl class="proof-list">
+                  <div><dt><span class="num">8</span> ADRs</dt><dd data-i18n="tests.adrs">Decisiones de arquitectura registradas en el repositorio, como las cuatro de la pestaña anterior.</dd></div>
+                  <div><dt><code>GLOSSARY.md</code></dt><dd data-i18n="tests.gloss">Glosario de dominio que fija el vocabulario del proyecto.</dd></div>
+                </dl>
+              </div>
+              <div class="proof-links">
+                <a class="act-primary" href="https://app-calorias-personal.vercel.app/" target="_blank" rel="noopener"><span class="live" aria-hidden="true"></span><span data-i18n="cal.open">Abrir la app</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a>
+                <a class="act-link" href="https://github.com/MatiasLimina/AppCaloriasPersonal" target="_blank" rel="noopener"><span data-i18n="tests.repo">Leer los tests en GitHub</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="plate-caption" data-i18n="plate.caption">Lámina original de la interfaz y de su ingeniería. La app real vive en <a href="https://app-calorias-personal.vercel.app/" target="_blank" rel="noopener">app-calorias-personal.vercel.app</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="obras" aria-labelledby="obras-title">
+    <div class="folio">
+      <div class="chapter-head">
+        <svg class="phase" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle class="rim" cx="13" cy="13" r="9"/><circle class="lit" cx="13" cy="13" r="9" mask="url(#m-ph2)"/></svg>
+        <h2 id="obras-title" data-i18n="works.title">Proyectos seleccionados</h2>
+      </div>
+
+      <div class="works">
+        <article class="grid work work--lead" aria-labelledby="w-mstack">
+          <div class="work-title">
+            <h3 id="w-mstack"><a href="https://github.com/MatiasLimina/mstack" target="_blank" rel="noopener">mstack<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></h3>
+            <p class="work-meta" data-i18n="works.mstackMeta">Open source, licencia MIT, 20 skills</p>
+            <p class="work-repo"><a class="act-link" href="https://github.com/MatiasLimina/mstack" target="_blank" rel="noopener" aria-describedby="w-mstack"><span data-i18n="works.repo">Ver repositorio</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></p>
+            <p class="facts">
+              <span data-i18n="works.prs"><span class="num">44</span> PRs mergeados</span>
+              <span data-i18n="works.issues"><span class="num">51</span> issues cerrados</span>
+            </p>
+          </div>
+          <div class="work-body">
+            <p data-i18n="works.mstack">Workflow agéntico para Claude Code y T3 Code: de la spec a los tickets, TDD, verificación y PR. Revisión cross-model (Claude + Gemini), council de 3 modelos, design studio paralelo, CI en GitHub Actions y una trampa contra prompt-injection.</p>
+            <figure class="flow" aria-labelledby="flow-cap">
+              <figcaption class="flow-cap" id="flow-cap" data-i18n="flow.cap">Cada cambio recorre las mismas cinco fases.</figcaption>
+              <ol class="stages" aria-label="Órbita de cinco fases, de luna nueva a luna llena: spec, tickets, TDD, verificación y PR" data-i18n-attr="aria-label:flow.aria">
+                <li><svg class="moon" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><circle class="rim" r="13"/></svg><span>spec</span></li>
+                <li><svg class="moon" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><circle class="rim" r="13"/><path class="lit" d="M0 -13A13 13 0 0 1 0 13A6.5 13 0 0 0 0 -13Z"/></svg><span>tickets</span></li>
+                <li><svg class="moon" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><circle class="rim" r="13"/><path class="lit" d="M0 -13A13 13 0 0 1 0 13Z"/></svg><span>TDD</span></li>
+                <li><svg class="moon" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><circle class="rim" r="13"/><path class="lit" d="M0 -13A13 13 0 0 1 0 13A6.5 13 0 0 1 0 -13Z"/></svg><span data-i18n="flow.verify">verificación</span></li>
+                <li><svg class="moon" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false"><circle class="rim" r="13"/><circle class="lit" r="13"/></svg><span>PR</span></li>
+              </ol>
+              <div class="gov">
+                <p class="gov-label" data-i18n="flow.gov">Governance por riesgo</p>
+                <ul class="gov-scale" aria-label="Cuatro niveles de riesgo, de menor a mayor revisión" data-i18n-attr="aria-label:flow.govAria">
+                  <li><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="6" rx="3" fill="#F05A6E" fill-opacity=".32"/></svg><code>LOW</code></li>
+                  <li><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="6" rx="3" fill="#F05A6E" fill-opacity=".54"/></svg><code>MEDIUM</code></li>
+                  <li><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="6" rx="3" fill="#F05A6E" fill-opacity=".78"/></svg><code>HIGH</code></li>
+                  <li><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="6" rx="3" fill="#F05A6E"/></svg><code>CRITICAL</code></li>
+                </ul>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="grid work" aria-labelledby="w-taller">
+          <div class="work-title">
+            <h3 id="w-taller"><a href="https://github.com/MatiasLimina/TP-Taller-mecanico" target="_blank" rel="noopener"><span data-i18n="works.tallerT">Taller Mecánico, API REST asíncrona</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></h3>
+            <p class="work-meta" data-i18n="works.utnLead">UTN, Tech Lead</p>
+            <p class="work-repo"><a class="act-link" href="https://github.com/MatiasLimina/TP-Taller-mecanico" target="_blank" rel="noopener" aria-describedby="w-taller"><span data-i18n="works.repo">Ver repositorio</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></p>
+          </div>
+          <div class="work-body">
+            <p data-i18n="works.taller">Python 3.12+, FastAPI, SQLModel/SQLAlchemy async, Pydantic v2, PostgreSQL 16 y Alembic. Tres invariantes que se sostienen en la base de datos, no en la buena voluntad del código:</p>
+            <dl class="invariants">
+              <div><dt data-i18n="inv.c">Concurrencia</dt><dd data-i18n="inv.cD">Transiciones transaccionales con <code class="nobr">SELECT … FOR UPDATE</code>.</dd></div>
+              <div><dt data-i18n="inv.a">Auditoría</dt><dd data-i18n="inv.aD">Audit logs protegidos por triggers en la base de datos.</dd></div>
+              <div><dt data-i18n="inv.r">Acceso</dt><dd data-i18n="inv.rD">JWT en cookies HttpOnly y RBAC en la base de datos.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="grid work work--minor" aria-labelledby="w-turnos">
+          <div class="work-title">
+            <h3 id="w-turnos"><a href="https://github.com/MatiasLimina/TPI-SDD-y-activeStack" target="_blank" rel="noopener"><span data-i18n="works.turnosT">Sistema de Turnos Odontológicos</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></h3>
+            <p class="work-meta" data-i18n="works.utnLead">UTN, Tech Lead</p>
+            <p class="work-repo"><a class="act-link" href="https://github.com/MatiasLimina/TPI-SDD-y-activeStack" target="_blank" rel="noopener" aria-describedby="w-turnos"><span data-i18n="works.repo">Ver repositorio</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></p>
+          </div>
+          <div class="work-body">
+            <p data-i18n="works.turnos">Full-stack con FastAPI y <code>pytest</code>, React/TypeScript/Vite y <code>Vitest</code>, construido con OpenSpec SDD y TDD estricto.</p>
+          </div>
+        </article>
+
+        <article class="grid work work--minor" aria-labelledby="w-libreria">
+          <div class="work-title">
+            <h3 id="w-libreria"><a href="https://github.com/MatiasLimina/Integrador_Prog3" target="_blank" rel="noopener"><span data-i18n="works.libT">Librería Web Full-Stack</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></h3>
+            <p class="work-meta" data-i18n="works.utnLead">UTN, Tech Lead</p>
+            <p class="work-repo"><a class="act-link" href="https://github.com/MatiasLimina/Integrador_Prog3" target="_blank" rel="noopener" aria-describedby="w-libreria"><span data-i18n="works.repo">Ver repositorio</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></p>
+          </div>
+          <div class="work-body">
+            <p data-i18n="works.lib">FastAPI, PostgreSQL, Alembic, Nginx y Docker, desplegada en Easypanel.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid ledger">
+        <h3 data-i18n="ledger.title">Registro de archivo</h3>
+        <ul>
+          <li><a href="https://github.com/MatiasLimina/BaseDeDatos2" target="_blank" rel="noopener">BaseDeDatos2<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a><span data-i18n="ledger.db">PostgreSQL (PL/pgSQL), MongoDB y SQLite.</span></li>
+          <li><a href="https://github.com/MatiasLimina/Integrador_Prog2" target="_blank" rel="noopener">Integrador_Prog2<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a><span data-i18n="ledger.java">Java 21, Maven y MySQL/HikariCP.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="capacidades" aria-labelledby="cap-title">
+    <div class="folio">
+      <div class="chapter-head">
+        <svg class="phase" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle class="rim" cx="13" cy="13" r="9"/><circle class="lit" cx="13" cy="13" r="9" mask="url(#m-ph3)"/></svg>
+        <h2 id="cap-title" data-i18n="cap.title">Capacidades</h2>
+      </div>
+      <div class="grid axes">
+        <section class="axis" aria-labelledby="ax1">
+          <h3 id="ax1" data-i18n="cap.a1T">Ingeniería agéntica y calidad</h3>
+          <p data-i18n="cap.a1">Workflows multi-agente (mstack), SDD con OpenSpec, TDD con Vitest y pytest, ADRs y glosarios de dominio, revisión cross-model, verificación E2E headless y CI con GitHub Actions.</p>
+        </section>
+        <section class="axis" aria-labelledby="ax2">
+          <h3 id="ax2" data-i18n="cap.a2T">Backend y datos</h3>
+          <p data-i18n="cap.a2">Python 3.12+, FastAPI, SQLModel/SQLAlchemy async, Pydantic v2, PostgreSQL 16, Alembic y PL/pgSQL. Concurrencia con <code class="nobr">SELECT … FOR UPDATE</code>, triggers de auditoría, JWT HttpOnly + RBAC, MongoDB, Java 21 y MySQL.</p>
+        </section>
+        <section class="axis" aria-labelledby="ax3">
+          <h3 id="ax3" data-i18n="cap.a3T">Frontend y despliegue</h3>
+          <p data-i18n="cap.a3">TypeScript, React 19, Vite y Tailwind CSS v4. PWA local-first con Dexie/IndexedDB, voz en español, ZXing WASM y gráficos SVG propios. Docker, Nginx, Vercel y Easypanel.</p>
+        </section>
+      </div>
+
+      <div class="grid schooling">
+        <h3 data-i18n="edu.title">Formación</h3>
+        <dl>
+          <div class="entry">
+            <dt data-i18n="edu.utn">UTN, Tecnicatura Universitaria en Programación</dt>
+            <dd class="when" data-i18n="edu.utnWhen">2025–2027, en curso</dd>
+          </div>
+          <div class="entry">
+            <dt data-i18n="edu.odin">The Odin Project, Full Stack</dt>
+            <dd class="when">2024–2026</dd>
+          </div>
+          <div class="entry">
+            <dt data-i18n="edu.langT">Idiomas</dt>
+            <dd class="when" data-i18n="edu.lang">Español nativo, inglés B2</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="contacto" aria-labelledby="contact-title">
+    <div class="meadow" aria-hidden="true"><canvas id="meadow"></canvas></div>
+    <div class="folio">
+      <div class="chapter-head">
+        <svg class="phase" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle class="rim" cx="13" cy="13" r="9"/><circle class="lit" cx="13" cy="13" r="9"/></svg>
+        <h2 id="contact-title" data-i18n="contact.title">Contacto</h2>
+      </div>
+    </div>
+    <div class="folio grid contact">
+      <div class="contact-text">
+        <p class="contact-lead" data-i18n="contact.lead">Abierto a posiciones junior full-stack y AI-native, en remoto. El email es la vía más rápida.</p>
+        <a class="mail-big" href="mailto:matiaslimina@gmail.com">matiaslimina@gmail.com</a>
+        <div class="contact-tools">
+          <button class="copy js-copy" type="button" aria-describedby="copy-note-contact">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5" y="5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <span data-i18n="copy.btn">Copiar email</span>
+          </button>
+          <span class="copy-note" id="copy-note-contact" role="status" aria-live="polite"></span>
+        </div>
+        <ul class="elsewhere">
+          <li><a class="act-link" href="https://www.linkedin.com/in/matias-nicolas-limina-nu%C3%B1ez-363699216" target="_blank" rel="noopener">LinkedIn<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></li>
+          <li><a class="act-link" href="https://github.com/MatiasLimina" target="_blank" rel="noopener">GitHub<span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></li>
+          <li><a class="act-link" href="https://app-calorias-personal.vercel.app/" target="_blank" rel="noopener"><span data-i18n="contact.app">App Calorías en producción</span><span class="sr-only" data-i18n="a11y.newtab">(abre en una pestaña nueva)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon-foot">
+  <div class="folio">
+    <p>Matías Nicolás Limina Núñez, Mendoza, Argentina (UTC−3)</p>
+    <span class="foot-tools">
+      <span class="replay-note" id="replay-note" role="status" aria-live="polite"></span>
+      <button class="replay js-replay" type="button" aria-describedby="replay-note">
+        <svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false">
+          <circle r="10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle r="6.5" fill="#C9223B"/>
+          <circle cx="-3" cy="-1" r="6.5" fill="#07080F"/>
+        </svg>
+        <span data-i18n="c.replay">Repetir revelación</span>
+      </button>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var d = document.documentElement;
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var chart = null;
+
+  /* ================= i18n ================= */
+  var EN = {
+    'skiplink': 'Skip to content',
+    'c.skip': 'Skip',
+    'c.replay': 'Replay reveal',
+    'c.gentle': 'Reduced motion is on: the reveal plays as a short fade.',
+    'nav.label': 'Sections',
+    'nav.calorias': 'App Calorías',
+    'nav.projects': 'Projects',
+    'nav.skills': 'Capabilities',
+    'nav.contact': 'Contact',
+    'lang.label': 'Language',
+    'hero.baseLabel': 'Based in',
+    'hero.base': 'Mendoza, Argentina (UTC−3)',
+    'hero.modeLabel': 'Work mode',
+    'hero.mode': 'Remote',
+    'hero.langLabel': 'Languages',
+    'hero.langs': 'Native Spanish, English B2',
+    'hero.fullLabel': 'Full name',
+    'hero.role': 'Junior <span class="nobr">AI-Native</span> &amp; <span class="nobr">Full-Stack</span> Software Developer',
+    'hero.stack': 'Python/FastAPI, PostgreSQL, TypeScript/React &amp; multi-agent workflows.',
+    'hero.proof': 'In production today: App Calorías, a local-first PWA backed by 48 test files, 8 ADRs and E2E verification.',
+    'hero.live': 'App Calorías, live',
+    'a11y.newtab': '(opens in a new tab)',
+    'copy.btn': 'Copy email',
+    'copy.ok': 'Email copied to the clipboard',
+    'copy.fail': 'Could not copy. Use the email link instead',
+    'cal.status': 'In production on Vercel',
+    'cal.builtLabel': 'Built with',
+    'cal.built': 'React 19, TypeScript, Vite, Tailwind v4 and Dexie/IndexedDB.',
+    'cal.kindLabel': 'Kind',
+    'cal.kind': 'Personal, local-first PWA with no backend.',
+    'cal.proofTitle': 'How it is verified',
+    'cal.proofTests': '<span class="num">48</span> test files',
+    'cal.proofAdrs': '<span class="num">8</span> ADRs and a glossary',
+    'cal.proofE2e': 'E2E in headless Edge',
+    'cal.lead': 'A personal PWA for tracking calories and macros. It runs with no backend and no API keys of its own: a BYO-chat bridge uses your own chat assistant to analyse meal photos and to power the “Complete the day” action.',
+    'cal.open': 'Open the app',
+    'cal.code': 'View the code on GitHub',
+    'plate.tabs': 'App Calorías views',
+    'plate.tUi': '<span class="nobr">Local-first</span> UI',
+    'plate.tArch': 'Architecture &amp; 8 ADRs',
+    'plate.tTests': '48 tests &amp; E2E',
+    'plate.caption': 'Original plate of the interface and its engineering. The real app lives at <a href="https://app-calorias-personal.vercel.app/" target="_blank" rel="noopener">app-calorias-personal.vercel.app</a>.',
+    'today.title': 'Today',
+    'today.goal': 'Goal 2,100 kcal',
+    'today.ringLabel': '1,640 of 2,100 kcal eaten',
+    'today.kcal': '1,640',
+    'today.left': '460 left',
+    'today.protein': 'Protein',
+    'today.carbs': 'Carbs',
+    'today.fat': 'Fat',
+    'today.m1': 'Breakfast',
+    'today.m1d': 'Mate cocido with milk and toast',
+    'today.m2': 'Lunch',
+    'today.m2d': 'Baked milanesa with salad',
+    'today.m3': 'Afternoon snack',
+    'today.m3d': 'Yogurt with banana and granola',
+    'today.m4': 'Dinner',
+    'today.m4d': 'Not logged yet',
+    'today.bridge': 'Dinner is missing: your own chat fills it in through the BYO-chat bridge.',
+    'today.complete': 'Complete the day',
+    'week.title': 'Weight, last 7 days',
+    'week.desc': 'Seven-day weight curve going down from 78.6 to 77.7 kg, with a dashed linear trend line.',
+    'week.pick': 'Pick a day',
+    'week.legend': 'Dashed: linear trend fitted over the week.',
+    'log.voiceT': 'Spanish voice input',
+    'log.voiceR': 'Dulce de leche, 2 tablespoons (40 g): 126 kcal',
+    'log.scanT': 'ZXing WASM scanner',
+    'log.scanD': 'Reads the barcode and looks it up on OpenFoodFacts.',
+    'log.scanR': 'Water crackers, 30 g: 128 kcal',
+    'log.photoT': 'BYO-chat bridge',
+    'log.s1': 'The app builds the prompt.',
+    'log.s2': 'You paste it into your chat with the photo.',
+    'log.s3': 'You paste back the JSON reply and it is logged.',
+    'ui.sample': 'Sample data: the meals, calories and weights on this plate are illustrative.',
+    'arch.alt': 'Local-first flow: capture and the base catalogue feed Dexie on the device; the interface, the backup and the parser read from it; only the prompt leaves, by hand, towards the user’s own chat.',
+    'arch.device': 'Your device: the data never leaves it (ADR 0001)',
+    'arch.deviceShort': 'Your device (ADR 0001)',
+    'arch.offSub': 'barcode lookup',
+    'arch.capture': 'Capture',
+    'arch.captureSub': 'Spanish voice, ZXing WASM',
+    'arch.captureSubShort': 'voice, ZXing WASM',
+    'arch.catalog': 'Virtual base catalogue',
+    'arch.catalogShort': 'Base catalogue',
+    'arch.catalogSub': 'USDA + AR (ADR 0004)',
+    'arch.catalogSubShort': 'USDA + AR (0004)',
+    'arch.uiSub': 'hand-built SVG charts',
+    'arch.uiSubShort': 'hand-built SVG',
+    'arch.parser': 'Prompt and parser',
+    'arch.parserSub': 'JSON from the chat',
+    'arch.backup': 'JSON backup',
+    'arch.backupSub': 'partial restore (0007)',
+    'arch.chat': 'Your chat',
+    'arch.chatSub': 'no API key',
+    'arch.chatSubLong': 'no API key (ADR 0002)',
+    'arch.shadow': 'local shadows',
+    'adr.1': 'Data lives only on the device, in IndexedDB through Dexie. There is no backend of its own.',
+    'adr.2': 'The AI is the user’s own chat: the app builds the prompt and reads back the JSON reply, with no API keys.',
+    'adr.4': 'Base foods (USDA and Argentine) are virtual; shadowing rules let you customise them without duplicating them.',
+    'adr.7': 'Restore is partial: it brings the backup back and keeps the newer data already on the device.',
+    'adr.note': 'Four of the repository’s 8 ADRs, summarised.',
+    'tests.files': '<span class="num">48</span> Vitest test files, covering domain and UI.',
+    'tests.sky': 'One star per file.',
+    'tests.adrs': 'Architecture decisions recorded in the repository, like the four on the previous tab.',
+    'tests.gloss': 'A domain glossary that pins down the project’s vocabulary.',
+    'tests.repo': 'Read the tests on GitHub',
+    'works.title': 'Selected projects',
+    'works.mstackMeta': 'Open source, MIT licence, 20 skills',
+    'works.prs': '<span class="num">44</span> merged PRs',
+    'works.issues': '<span class="num">51</span> closed issues',
+    'works.mstack': 'An agentic workflow for Claude Code and T3 Code: from spec to tickets, TDD, verification and PR. Cross-model review (Claude + Gemini), a 3-model council, a parallel design studio, CI on GitHub Actions and a prompt-injection trap.',
+    'flow.cap': 'Every change goes through the same five phases.',
+    'flow.verify': 'verify',
+    'flow.gov': 'Risk-based governance',
+    'works.tallerT': 'Mechanic Workshop, async REST API',
+    'works.utnLead': 'UTN, Tech Lead',
+    'works.taller': 'Python 3.12+, FastAPI, async SQLModel/SQLAlchemy, Pydantic v2, PostgreSQL 16 and Alembic. Three invariants held by the database rather than by the good will of the code:',
+    'inv.c': 'Concurrency',
+    'inv.cD': 'Transactional state transitions with <code class="nobr">SELECT … FOR UPDATE</code>.',
+    'inv.a': 'Auditing',
+    'inv.aD': 'Audit logs protected by database triggers.',
+    'inv.r': 'Access',
+    'inv.rD': 'JWT in HttpOnly cookies and RBAC in the database.',
+    'works.turnosT': 'Dental Appointment System',
+    'works.turnos': 'Full-stack with FastAPI and <code>pytest</code>, React/TypeScript/Vite and <code>Vitest</code>, built with OpenSpec SDD and strict TDD.',
+    'works.libT': 'Full-Stack Web Bookstore',
+    'works.lib': 'FastAPI, PostgreSQL, Alembic, Nginx and Docker, deployed on Easypanel.',
+    'ledger.title': 'Archive ledger',
+    'ledger.db': 'PostgreSQL (PL/pgSQL), MongoDB and SQLite.',
+    'ledger.java': 'Java 21, Maven and MySQL/HikariCP.',
+    'cap.title': 'Capabilities',
+    'cap.a1T': 'Agentic engineering and quality',
+    'cap.a1': 'Multi-agent workflows (mstack), SDD with OpenSpec, TDD with Vitest and pytest, ADRs and domain glossaries, cross-model review, headless E2E verification and CI with GitHub Actions.',
+    'cap.a2T': 'Backend and data',
+    'cap.a2': 'Python 3.12+, FastAPI, async SQLModel/SQLAlchemy, Pydantic v2, PostgreSQL 16, Alembic and PL/pgSQL. Concurrency with <code class="nobr">SELECT … FOR UPDATE</code>, audit triggers, HttpOnly JWT + RBAC, MongoDB, Java 21 and MySQL.',
+    'cap.a3T': 'Frontend and deployment',
+    'cap.a3': 'TypeScript, React 19, Vite and Tailwind CSS v4. Local-first PWA with Dexie/IndexedDB, Spanish voice input, ZXing WASM and hand-built SVG charts. Docker, Nginx, Vercel and Easypanel.',
+    'edu.title': 'Education',
+    'edu.utn': 'UTN, Associate Degree in Programming',
+    'edu.utnWhen': '2025–2027, in progress',
+    'edu.odin': 'The Odin Project, Full Stack',
+    'edu.langT': 'Languages',
+    'edu.lang': 'Native Spanish, English B2',
+    'contact.title': 'Contact',
+    'contact.lead': 'Open to junior full-stack and AI-native roles, remote. Email is the fastest way to reach me.',
+    'contact.app': 'App Calorías in production',
+    'works.repo': 'View repository',
+    'flow.aria': 'Five-phase orbit, from new moon to full moon: spec, tickets, TDD, verify and PR',
+    'flow.govAria': 'Four risk levels, from lightest to heaviest review',
+    'cp.title': 'How the app builds the prompt',
+    'cp.prompt': 'I have 460 kcal left: 28 g of protein, 54 g of carbs and 19 g of fat. My frequent foods: courgette tart, baked chicken, omelette. Suggest a dinner that fits and reply with JSON only.',
+    'cp.reply': 'You paste your chat’s reply and the app reads it:',
+    'cp.json': '{ <span class="k">"meal"</span>: "Dinner", <span class="k">"items"</span>: [ { <span class="k">"name"</span>: "Baked chicken with squash", <span class="k">"kcal"</span>: 440, <span class="k">"protein"</span>: 27, <span class="k">"carbs"</span>: 46, <span class="k">"fat"</span>: 15 } ] }',
+    'cp.after': 'It validates every field and logs the dinner: the ring reaches 2,080 of 2,100 kcal.',
+    'cp.note': 'Illustrative example with sample data.',
+    'layers.title': 'Which layers the verification covers',
+    'layers.l1T': 'Nutrition domain and catalogue',
+    'layers.l1': 'Calories and macros, the USDA + AR base catalogue and its shadowing rules.',
+    'layers.l2T': 'Multimodal capture (voice, scanner, <span class="nobr">BYO-chat</span>)',
+    'layers.l2': 'Spanish voice phrases, barcodes read with ZXing WASM and the parser for the JSON your chat sends back.',
+    'layers.l3T': 'IndexedDB persistence and partial restore',
+    'layers.l3': 'Data in Dexie and a restore that brings the backup back without overwriting newer data.',
+    'layers.l4T': 'E2E verification in headless Edge',
+    'layers.l4': 'The PWA walked through end to end in a real browser.'
+  };
+  var ES = {
+    'copy.ok': 'Email copiado al portapapeles',
+    'copy.fail': 'No se pudo copiar. Usá el enlace del email',
+    'c.gentle': 'Movimiento reducido activo: la revelación se reproduce como un fundido breve.'
+  };
+  var TITLES = {
+    es: 'Matías Limina, desarrollador Full-Stack & AI-Native Junior',
+    en: 'Matías Limina, Junior AI-Native & Full-Stack Software Developer'
+  };
+  var DESCS = {
+    es: document.querySelector('meta[name="description"]').getAttribute('content'),
+    en: 'Portfolio of Matías Limina: junior AI-native and full-stack developer. Python/FastAPI, PostgreSQL, TypeScript/React and multi-agent workflows. App Calorías in production.'
+  };
+
+  var textNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var attrNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-attr]'));
+  textNodes.forEach(function (n) { var k = n.getAttribute('data-i18n'); if (!(k in ES)) ES[k] = n.innerHTML; });
+  attrNodes.forEach(function (n) {
+    n.getAttribute('data-i18n-attr').split('|').forEach(function (pair) {
+      var p = pair.split(':'); if (!(p[1] in ES)) ES[p[1]] = n.getAttribute(p[0]);
+    });
+  });
+  var lang = 'es';
+  function t(key) { var dict = lang === 'en' ? EN : ES; return dict[key] != null ? dict[key] : ES[key]; }
+
+  function setLang(next) {
+    if (next !== 'es' && next !== 'en') return;
+    lang = next;
+    var dict = lang === 'en' ? EN : ES;
+    textNodes.forEach(function (n) {
+      var v = dict[n.getAttribute('data-i18n')];
+      if (v != null && n.innerHTML !== v) n.innerHTML = v;
+    });
+    attrNodes.forEach(function (n) {
+      n.getAttribute('data-i18n-attr').split('|').forEach(function (pair) {
+        var p = pair.split(':'); var v = dict[p[1]]; if (v != null) n.setAttribute(p[0], v);
+      });
+    });
+    d.lang = lang;
+    document.title = TITLES[lang];
+    document.querySelector('meta[name="description"]').setAttribute('content', DESCS[lang]);
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    document.querySelectorAll('.copy-note, .replay-note, #readout-live').forEach(function (n) { n.textContent = ''; });
+    try { localStorage.setItem('ml-lang', lang); } catch (e) {}
+    if (chart) chart.render();
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  /* ================= Azar con semilla (el cielo siempre es el mismo) ================= */
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var x = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+      return ((x ^ x >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function paintSky(svg, seed, count, constellations, lineClass) {
+    var r = rng(seed);
+    var g = el('g', {}, svg);
+    for (var i = 0; i < count; i++) {
+      el('circle', {
+        cx: (r() * 1200).toFixed(1), cy: (r() * 800).toFixed(1),
+        r: (0.35 + r() * r() * 1.3).toFixed(2),
+        fill: r() > 0.85 ? '#CCF2FF' : '#ECECF4',
+        opacity: (0.18 + r() * 0.55).toFixed(2)
+      }, g);
+    }
+    for (var s = 0; s < 7; s++) {
+      var sx = r() * 1200, sy = r() * 800, k = 3 + r() * 4;
+      el('use', { href: '#star4', transform: 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ') scale(' + k.toFixed(1) + ')', fill: '#ECECF4', opacity: (0.35 + r() * 0.4).toFixed(2) }, g);
+    }
+    constellations.forEach(function (pts) {
+      var d0 = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join('');
+      el('path', { d: d0, fill: 'none', stroke: '#9AA3BC', 'stroke-opacity': '0.32', 'stroke-width': '0.8', pathLength: '1', 'class': lineClass || '' }, g);
+      pts.forEach(function (p) { el('circle', { cx: p[0], cy: p[1], r: 1.6, fill: '#ECECF4', opacity: '0.8' }, g); });
+    });
+  }
+  paintSky(document.getElementById('starfield'), 7, 140, [
+    [[1020, 90], [1080, 140], [1135, 128], [1170, 190]],
+    [[700, 60], [760, 98], [742, 160], [810, 186]],
+    [[40, 700], [100, 664], [150, 690], [210, 656]]
+  ]);
+  paintSky(document.querySelector('.veil-stars'), 19, 220, [
+    [[140, 120], [220, 170], [300, 150], [360, 220], [330, 300]],
+    [[880, 110], [950, 90], [1030, 140], [1090, 120]],
+    [[160, 600], [240, 560], [320, 610], [300, 690]],
+    [[900, 620], [980, 580], [1060, 640], [1010, 700], [930, 690]]
+  ], 'constellation');
+
+  /* Constelación de los 48 archivos de tests: 4 filas de 12, cada una con su leve deriva. */
+  (function () {
+    var svg = document.getElementById('sky48'), r = rng(48), pts = [];
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 12; col++) {
+        pts.push([30 + col * 74 + (r() - 0.5) * 22, 26 + row * 46 + (r() - 0.5) * 14 + Math.sin(col * 0.7 + row) * 7]);
+      }
+    }
+    for (var row2 = 0; row2 < 4; row2++) {
+      var line = pts.slice(row2 * 12, row2 * 12 + 12).map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+      el('path', { d: line, fill: 'none', stroke: '#9AA3BC', 'stroke-opacity': '.22', 'stroke-width': '.8' }, svg);
+    }
+    pts.forEach(function (p, i) {
+      var k = 3.2 + r() * 2.6;
+      el('use', { href: '#star4', transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') scale(' + k.toFixed(2) + ')', fill: i % 7 === 3 ? '#CCF2FF' : '#ECECF4', opacity: (0.6 + r() * 0.4).toFixed(2) }, svg);
+    });
+  })();
+
+  /* ================= Concealment ================= */
+  var overlay = document.getElementById('concealment');
+  var veil = overlay.querySelector('.veil-layer');
+  var veilSeal = overlay.querySelector('.veil-seal');
+  var heroSeal = document.getElementById('seal');
+  var skip = document.getElementById('skip');
+  var replayNote = document.getElementById('replay-note');
+  var clone = heroSeal.cloneNode(true);
+  clone.removeAttribute('id');
+  veilSeal.appendChild(clone);
+  var safety = null, returnFocus = null, noteTimer = null;
+  var mainEl = document.getElementById('main');
+  /* Mientras el velo cubre la página, todo lo de atrás es inerte: el foco solo puede estar en «Saltar». */
+  var behind = Array.prototype.slice.call(document.querySelectorAll('.skiplink, body > header, body > main, body > footer'));
+  function setInert(on) {
+    behind.forEach(function (n) {
+      if (on) { n.setAttribute('inert', ''); n.inert = true; }
+      else { n.removeAttribute('inert'); n.inert = false; }
+    });
+  }
+
+  function aim() {
+    var target = heroSeal.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var size = veilSeal.offsetWidth;
+    var visible = target.width > 0 && target.top < vh * 0.9 && target.bottom > vh * 0.1;
+    if (!visible) { overlay.classList.remove('lands'); return; }
+    var dx = target.left + target.width / 2 - vw / 2;
+    var dy = target.top + target.height / 2 - vh / 2;
+    overlay.style.setProperty('--tx', dx.toFixed(1) + 'px');
+    overlay.style.setProperty('--ty', dy.toFixed(1) + 'px');
+    overlay.style.setProperty('--k', (target.width / size).toFixed(4));
+    overlay.classList.add('lands');
+  }
+
+  var forcedMQ = window.matchMedia('(forced-colors: active)');
+  function begin(gentle) {
+    /* En colores forzados el velo no se pinta: no se bloquea nada que el usuario no ve. */
+    if (forcedMQ.matches) { finish(); return; }
+    d.classList.toggle('is-gentle', !!gentle);
+    d.classList.add('is-concealing');
+    overlay.hidden = false;
+    setInert(true);
+    overlay.classList.remove('run');
+    void overlay.offsetWidth; /* reinicia las animaciones CSS */
+    aim();
+    overlay.classList.add('run');
+    clearTimeout(safety);
+    safety = setTimeout(finish, 2200);
+  }
+  function finish() {
+    clearTimeout(safety);
+    var hadFocus = overlay.contains(document.activeElement);
+    d.classList.remove('is-concealing', 'is-first', 'is-gentle');
+    overlay.classList.remove('run', 'lands');
+    overlay.hidden = true;
+    setInert(false); /* primero se libera el fondo, después se devuelve el foco */
+    if (hadFocus) {
+      if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+      else mainEl.focus({ preventScroll: true });
+    }
+    returnFocus = null;
+  }
+  veil.addEventListener('animationend', function (e) {
+    if (e.target === veil) finish();
+  });
+  overlay.addEventListener('click', finish);
+  skip.addEventListener('click', function (e) { e.stopPropagation(); finish(); });
+  document.addEventListener('keydown', function (e) {
+    if (!d.classList.contains('is-concealing')) return;
+    if (e.key === 'Escape') { e.preventDefault(); finish(); }
+    /* trampa de foco: Tab y Shift+Tab vuelven siempre a «Saltar» */
+    else if (e.key === 'Tab') { e.preventDefault(); skip.focus({ preventScroll: true }); }
+  });
+  window.addEventListener('hashchange', function () { if (location.hash === '#revealed') finish(); });
+  document.querySelectorAll('.js-replay').forEach(function (b) {
+    b.addEventListener('click', function () {
+      returnFocus = b;
+      begin(reduceMQ.matches);
+      skip.focus({ preventScroll: true });
+      if (reduceMQ.matches) {
+        replayNote.textContent = t('c.gentle');
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(function () { replayNote.textContent = ''; }, 4000);
+      }
+    });
+  });
+
+  if (d.classList.contains('is-concealing')) {
+    begin(false);
+    /* las fuentes pueden mover el frontispicio: reapuntar el aterrizaje del sello */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      if (d.classList.contains('is-concealing')) aim();
+    });
+  }
+
+  /* ================= Pradera Night Vanilla (Canvas) ================= */
+  function makeSprite(petals, size) {
+    var c = document.createElement('canvas');
+    c.width = c.height = size;
+    var g = c.getContext('2d');
+    var m = size / 2;
+    var glow = g.createRadialGradient(m, m, 0, m, m, m);
+    glow.addColorStop(0, 'rgba(204,242,255,0.55)');
+    glow.addColorStop(0.3, 'rgba(122,216,247,0.2)');
+    glow.addColorStop(1, 'rgba(122,216,247,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, size, size);
+    var R = size * 0.3;
+    g.translate(m, m);
+    for (var i = 0; i < petals; i++) {
+      g.save();
+      g.rotate(i * Math.PI * 2 / petals);
+      var pg = g.createLinearGradient(0, 0, 0, -R);
+      pg.addColorStop(0, 'rgba(240,252,255,0.96)');
+      pg.addColorStop(0.55, 'rgba(184,234,252,0.7)');
+      pg.addColorStop(1, 'rgba(122,216,247,0.28)');
+      g.fillStyle = pg;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.bezierCurveTo(R * 0.46, -R * 0.28, R * 0.34, -R * 0.82, 0, -R);
+      g.bezierCurveTo(-R * 0.34, -R * 0.82, -R * 0.46, -R * 0.28, 0, 0);
+      g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.4)';
+      g.lineWidth = Math.max(0.6, size * 0.007);
+      g.beginPath(); g.moveTo(0, -R * 0.12); g.lineTo(0, -R * 0.78); g.stroke();
+      g.restore();
+    }
+    var core = g.createRadialGradient(0, 0, 0, 0, 0, R * 0.22);
+    core.addColorStop(0, 'rgba(255,255,255,1)');
+    core.addColorStop(1, 'rgba(204,242,255,0)');
+    g.fillStyle = core;
+    g.beginPath(); g.arc(0, 0, R * 0.22, 0, Math.PI * 2); g.fill();
+    return c;
+  }
+
+  function Meadow(canvas, opts) {
+    this.c = canvas; this.g = canvas.getContext('2d');
+    this.o = opts; this.running = false; this.visible = false; this.t0 = performance.now();
+    var self = this;
+    this.frame = function (now) { self.draw(now); if (self.running) self.raf = requestAnimationFrame(self.frame); };
+    this.resize();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { self.resize(); self.drawStill(); }).observe(canvas);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        self.visible = entries[0].isIntersecting; self.sync();
+      }, { rootMargin: '80px' }).observe(canvas);
+    } else { this.visible = true; }
+    this.drawStill();
+    this.sync();
+  }
+  Meadow.prototype.resize = function () {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = this.c.clientWidth, h = this.c.clientHeight;
+    if (!w || !h) return;
+    this.w = w; this.h = h;
+    this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
+    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var r = rng(this.o.seed), o = this.o;
+    var base = h * (1 - (o.lift || 0));
+    this.base = base;
+    var n = Math.round(w / o.spacing);
+    this.flowers = [];
+    for (var i = 0; i < n; i++) {
+      var depth = Math.pow(r(), 0.8);
+      this.flowers.push({
+        x: r() * w,
+        y: base - (1 - depth) * base * o.reach - r() * 10 - 4,
+        size: (5 + depth * 15) * o.scale * (0.75 + r() * 0.5),
+        depth: depth, phase: r() * Math.PI * 2,
+        petals: r() > 0.55 ? 1 : 0,
+        tilt: (r() - 0.5) * 0.7,
+        lean: (r() - 0.5) * 14,
+        squash: 0.55 + depth * 0.35
+      });
+    }
+    this.flowers.sort(function (a, b) { return a.depth - b.depth; });
+    this.blades = [];
+    for (var b = 0; b < n * 1.6; b++) {
+      var bd = r();
+      this.blades.push({ x: r() * w, hgt: 14 + bd * 46 * o.scale + (h - base), depth: bd, phase: r() * 6.28, lean: (r() - 0.5) * 24 });
+    }
+    this.spores = [];
+    for (var s = 0; s < Math.round(w / o.sporeGap); s++) {
+      this.spores.push({ x: r() * w, y: r() * base, r: 0.5 + r() * 1.5, v: 4 + r() * 10, ph: r() * 6.28 });
+    }
+  };
+  Meadow.prototype.sync = function () {
+    var should = this.visible && !reduceMQ.matches && !document.hidden;
+    if (should && !this.running) { this.running = true; this.raf = requestAnimationFrame(this.frame); }
+    else if (!should && this.running) { this.running = false; cancelAnimationFrame(this.raf); this.drawStill(); }
+  };
+  Meadow.prototype.drawStill = function () { this.draw(this.t0 + 4000, true); };
+  Meadow.prototype.draw = function (now, still) {
+    if (!this.w) return;
+    var g = this.g, w = this.w, h = this.h, o = this.o, base = this.base;
+    var t = (now - this.t0) / 1000;
+    g.clearRect(0, 0, w, h);
+
+    /* bruma cerúlea volumétrica */
+    for (var m = 0; m < 3; m++) {
+      var mx = ((m * 0.37 + 0.15) * w + (still ? 0 : Math.sin(t * 0.05 + m * 2) * 60)) % (w + 200);
+      var my = base * (0.62 + m * 0.12);
+      var rad = w * (0.35 + m * 0.08);
+      var mist = g.createRadialGradient(mx, my, 0, mx, my, rad);
+      mist.addColorStop(0, 'rgba(122,216,247,' + (o.mist * (0.7 - m * 0.15)).toFixed(3) + ')');
+      mist.addColorStop(1, 'rgba(122,216,247,0)');
+      g.fillStyle = mist;
+      g.fillRect(0, 0, w, h);
+    }
+
+    /* hojas finas */
+    g.lineCap = 'round';
+    for (var b = 0; b < this.blades.length; b++) {
+      var bl = this.blades[b];
+      var sw = still ? 0 : Math.sin(t * o.speed + bl.phase) * 5 * bl.depth;
+      g.strokeStyle = 'rgba(122,216,247,' + (0.05 + bl.depth * 0.14).toFixed(3) + ')';
+      g.lineWidth = 0.6 + bl.depth * 0.8;
+      g.beginPath();
+      g.moveTo(bl.x, h);
+      g.quadraticCurveTo(bl.x + bl.lean * 0.3, h - bl.hgt * 0.6, bl.x + bl.lean + sw, h - bl.hgt);
+      g.stroke();
+    }
+
+    /* flores */
+    for (var i = 0; i < this.flowers.length; i++) {
+      var f = this.flowers[i];
+      var sway = still ? 0 : Math.sin(t * o.speed + f.phase) * (2 + f.depth * 5);
+      var hx = f.x + f.lean + sway, hy = f.y;
+      g.strokeStyle = 'rgba(150,220,245,' + (0.08 + f.depth * 0.2).toFixed(3) + ')';
+      g.lineWidth = 0.5 + f.depth * 0.9;
+      g.beginPath();
+      g.moveTo(f.x, h + 2);
+      g.quadraticCurveTo(f.x + f.lean * 0.2, (h + hy) / 2, hx, hy);
+      g.stroke();
+      g.save();
+      g.translate(hx, hy);
+      g.rotate(f.tilt + sway * 0.02);
+      g.scale(1, f.squash);
+      var breathe = still ? 1 : 0.9 + Math.sin(t * 0.7 + f.phase) * 0.1;
+      g.globalAlpha = Math.min(1, (0.25 + f.depth * 0.7) * o.bright * breathe);
+      var s = f.size;
+      g.drawImage(SPRITES[f.petals], -s * 1.6, -s * 1.6, s * 3.2, s * 3.2);
+      g.restore();
+    }
+    g.globalAlpha = 1;
+
+    /* esporas de luz */
+    for (var p = 0; p < this.spores.length; p++) {
+      var sp = this.spores[p];
+      var y = still ? sp.y : (sp.y - t * sp.v) % base;
+      if (y < 0) y += base;
+      var x = sp.x + (still ? 0 : Math.sin(t * 0.4 + sp.ph) * 8);
+      var a = (1 - y / base) * 0.2 + 0.15 + (still ? 0 : Math.sin(t * 1.3 + sp.ph) * 0.12);
+      g.fillStyle = 'rgba(204,242,255,' + Math.max(0, a * o.bright).toFixed(3) + ')';
+      g.beginPath(); g.arc(x, base - (base - y) * 0.9, sp.r, 0, 6.283); g.fill();
+    }
+
+    /* bruma de suelo: la pradera se hunde en el velo, sin borde inferior */
+    if (o.ground) {
+      var top = h * (1 - o.ground);
+      var fog = g.createLinearGradient(0, top, 0, h);
+      fog.addColorStop(0, 'rgba(7,8,15,0)');
+      fog.addColorStop(0.55, 'rgba(7,8,15,0.72)');
+      fog.addColorStop(1, 'rgba(7,8,15,1)');
+      g.fillStyle = fog;
+      g.fillRect(0, top, w, h - top);
+    }
+  };
+
+  var SPRITES = null, meadows = [];
+  try {
+    SPRITES = [makeSprite(5, 96), makeSprite(6, 96)];
+    meadows.push(new Meadow(document.getElementById('horizon'), { seed: 3, spacing: 10, reach: 0.62, scale: 0.72, mist: 0.1, speed: 0.6, sporeGap: 30, bright: 0.85, lift: 0.18, ground: 0.34 }));
+    meadows.push(new Meadow(document.getElementById('meadow'), { seed: 11, spacing: 8, reach: 0.52, scale: 1.05, mist: 0.16, speed: 0.38, sporeGap: 34, bright: 0.95, lift: 0.2, ground: 0.36 }));
+  } catch (err) { /* la pradera es decorativa: si Canvas falla, la página sigue */ }
+  function syncAll() { meadows.forEach(function (m) { m.sync(); }); }
+  document.addEventListener('visibilitychange', syncAll);
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', syncAll);
+
+  /* ================= Pestañas de la lámina ================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.views [role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (tb) {
+      var on = tb === tab;
+      tb.setAttribute('aria-selected', String(on));
+      tb.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(tb.getAttribute('aria-controls'));
+      panel.classList.remove('off');
+      panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  select(tabs[0], false);
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+    });
+  });
+
+  /* ================= Código de barras ================= */
+  (function () {
+    var bars = document.getElementById('bars'), r = rng(42), x = 6;
+    while (x < 86) {
+      var wdt = [1, 1, 2, 3][Math.floor(r() * 4)];
+      el('rect', { x: x, y: 6, width: wdt, height: 42 }, bars);
+      x += wdt + [1, 2, 2, 3][Math.floor(r() * 4)];
+    }
+  })();
+
+  /* ================= Tendencia de 7 días (SVG propio) ================= */
+  chart = (function () {
+    var svg = document.getElementById('trend');
+    var W = [78.6, 78.4, 78.5, 78.1, 77.9, 78.0, 77.7];
+    var DAYS = {
+      es: { s: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], l: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'] },
+      en: { s: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], l: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] }
+    };
+    var x0 = 36, x1 = 326, y0 = 12, y1 = 112, lo = 77.4, hi = 78.8;
+    function X(i) { return x0 + (x1 - x0) * i / (W.length - 1); }
+    function Y(v) { return y0 + (hi - v) / (hi - lo) * (y1 - y0); }
+    var n = W.length, sx = 0, sy = 0, sxy = 0, sxx = 0;
+    W.forEach(function (v, i) { sx += i; sy += v; sxy += i * v; sxx += i * i; });
+    var slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), icpt = (sy - slope * sx) / n;
+    var selected = n - 1;
+    var dynamic = el('g', {}, svg);
+    var daysEl = document.getElementById('days');
+
+    function fmt(v) { return v.toLocaleString(lang === 'en' ? 'en-US' : 'es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+
+    function render() {
+      while (dynamic.firstChild) dynamic.removeChild(dynamic.firstChild);
+      [78.5, 78.0, 77.5].forEach(function (v) {
+        el('line', { 'class': 'axis', x1: x0, x2: x1, y1: Y(v), y2: Y(v) }, dynamic);
+        var tx = el('text', { 'class': 'lbl', x: 0, y: Y(v) + 4 }, dynamic); tx.textContent = fmt(v);
+      });
+      var line = W.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('');
+      el('path', { 'class': 'area', d: line + 'L' + x1 + ' ' + y1 + 'L' + x0 + ' ' + y1 + 'Z' }, dynamic);
+      el('line', { 'class': 'fit', x1: X(0), y1: Y(icpt), x2: X(n - 1), y2: Y(icpt + slope * (n - 1)) }, dynamic);
+      el('line', { 'class': 'guide', x1: X(selected), x2: X(selected), y1: y0 - 4, y2: y1 }, dynamic);
+      el('path', { 'class': 'line', d: line }, dynamic);
+      W.forEach(function (v, i) {
+        /* Cada punto es clicable: un círculo transparente de 15 px de radio recibe el clic y el
+           punto visible reacciona al hover. El teclado y el lector de pantalla usan los botones #days. */
+        var pg = el('g', { 'class': 'pt-g' }, dynamic);
+        el('circle', { 'class': 'pt' + (i === selected ? ' on' : ''), cx: X(i), cy: Y(v), r: i === selected ? 5 : 3.5 }, pg);
+        var hit = el('circle', { 'class': 'hit', cx: X(i), cy: Y(v), r: 15 }, pg);
+        hit.addEventListener('click', function () { pick(i, false); });
+        var lb = el('text', { 'class': 'lbl', x: X(i), y: 138, 'text-anchor': 'middle' }, dynamic);
+        lb.textContent = DAYS[lang].s[i];
+      });
+      if (!daysEl.children.length) {
+        W.forEach(function (v, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.addEventListener('click', function () { pick(i, false); });
+          daysEl.appendChild(b);
+        });
+        /* Flechas, Inicio y Fin recorren los siete días y mueven la selección con el foco. */
+        daysEl.addEventListener('keydown', function (e) {
+          var cur = Array.prototype.indexOf.call(daysEl.children, document.activeElement);
+          if (cur === -1) cur = selected;
+          var j = null;
+          if (e.key === 'ArrowRight') j = (cur + 1) % n;
+          else if (e.key === 'ArrowLeft') j = (cur - 1 + n) % n;
+          else if (e.key === 'Home') j = 0;
+          else if (e.key === 'End') j = n - 1;
+          if (j === null) return;
+          e.preventDefault();
+          pick(j, true);
+        });
+      }
+      Array.prototype.forEach.call(daysEl.children, function (b, i) {
+        b.textContent = DAYS[lang].s[i];
+        b.setAttribute('aria-label', DAYS[lang].l[i] + ', ' + fmt(W[i]) + ' kg');
+        b.setAttribute('aria-pressed', String(i === selected));
+      });
+      document.getElementById('readout-day').textContent = DAYS[lang].l[selected];
+      document.getElementById('readout-val').textContent = fmt(W[selected]) + ' kg';
+      var delta = W[n - 1] - W[0];
+      document.getElementById('week-delta').textContent = (delta < 0 ? '−' : '+') + fmt(Math.abs(delta)) + (lang === 'en' ? ' kg this week' : ' kg en la semana');
+    }
+    function announce() {
+      document.getElementById('readout-live').textContent = DAYS[lang].l[selected] + ': ' + fmt(W[selected]) + ' kg';
+    }
+    /* Punto, botón y flecha pasan por acá: una sola fuente de verdad para la selección y el aria-live. */
+    function pick(i, focus) {
+      selected = i;
+      render();
+      announce();
+      if (focus) daysEl.children[i].focus();
+    }
+    render();
+    return { render: render };
+  })();
+
+  /* ================= Completar el día: vista previa del puente BYO-chat ================= */
+  (function () {
+    var btn = document.getElementById('complete-btn');
+    var box = document.getElementById('complete-preview');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      box.hidden = !open;
+    });
+  })();
+
+  /* ================= Copiar email ================= */
+  var EMAIL = 'matiaslimina@gmail.com';
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = EMAIL; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('.js-copy').forEach(function (btn) {
+    var note = document.getElementById(btn.getAttribute('aria-describedby'));
+    var timer;
+    btn.addEventListener('click', function () {
+      function say(ok) {
+        note.textContent = t(ok ? 'copy.ok' : 'copy.fail');
+        clearTimeout(timer);
+        timer = setTimeout(function () { note.textContent = ''; }, 3200);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(EMAIL).then(function () { say(true); }, function () { say(fallbackCopy()); });
+      } else { say(fallbackCopy()); }
+    });
+  });
+
+  /* ================= Idioma inicial ================= */
+  var initial = null;
+  var qp = /[?&]lang=(es|en)(?:&|$)/.exec(location.search);
+  if (qp) initial = qp[1];
+  else { try { initial = localStorage.getItem('ml-lang'); } catch (e) {} }
+  if (initial === 'en') setLang('en');
+})();
+</script>
+</body>
+</html>
