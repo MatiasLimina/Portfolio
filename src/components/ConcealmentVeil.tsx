@@ -18,7 +18,7 @@ export function ConcealmentVeil({ concealment }: ConcealmentVeilProps) {
     .join(' ');
 
   const handleVeilAnimationEnd = (e: AnimationEvent<HTMLDivElement>): void => {
-    if (e.target === refs.veilLayerRef.current) {
+    if (e.target === e.currentTarget) {
       finish();
     }
   };
@@ -34,7 +34,6 @@ export function ConcealmentVeil({ concealment }: ConcealmentVeilProps) {
     >
       <div
         key={`veil-${runKey}`}
-        ref={refs.veilLayerRef}
         className="veil-layer"
         aria-hidden="true"
         onAnimationEnd={handleVeilAnimationEnd}

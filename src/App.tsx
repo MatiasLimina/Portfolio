@@ -25,7 +25,6 @@ function PortfolioContent() {
       </div>
 
       <div
-        ref={concealment.refs.inertRootRef}
         className="page-inert-root"
         inert={concealment.isConcealing ? true : undefined}
       >

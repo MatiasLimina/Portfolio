@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { URLS } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
-import { generateBarcodeBars } from '../lib/rng';
+import { generateBarcodeBars, resolveWrapKeyIndex } from '../lib/rng';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { TestSky48 } from './TestSky48';
 import { WeightTrendChart } from './WeightTrendChart';
@@ -23,12 +23,7 @@ export function AppCaloriasSection() {
   const barcodeBars = useMemo(() => generateBarcodeBars(), []);
 
   const handleTabKeyDown = (tab: TabId, e: KeyboardEvent<HTMLButtonElement>): void => {
-    const idx = TAB_ORDER.indexOf(tab);
-    let next: number | null = null;
-    if (e.key === 'ArrowRight') next = (idx + 1) % TAB_ORDER.length;
-    else if (e.key === 'ArrowLeft') next = (idx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = TAB_ORDER.length - 1;
+    const next = resolveWrapKeyIndex(e.key, TAB_ORDER.indexOf(tab), TAB_ORDER.length);
     if (next === null) return;
     e.preventDefault();
     const targetTab = TAB_ORDER[next];
@@ -437,6 +432,7 @@ export function AppCaloriasSection() {
             {messages['plate.captionPre']}
             <a href={URLS.appCaloriasLive} target="_blank" rel="noopener">
               app-calorias-personal.vercel.app
+              <span className="sr-only">{messages['a11y.newtab']}</span>
             </a>
             {messages['plate.captionPost']}
           </figcaption>

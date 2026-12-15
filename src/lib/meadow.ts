@@ -14,7 +14,6 @@ export interface MeadowOptions {
 }
 
 export interface MeadowController {
-  sync: () => void;
   destroy: () => void;
 }
 
@@ -24,7 +23,7 @@ interface Flower {
   readonly size: number;
   readonly depth: number;
   readonly phase: number;
-  readonly petals: 0 | 1;
+  readonly spriteIndex: 0 | 1;
   readonly tilt: number;
   readonly lean: number;
   readonly squash: number;
@@ -141,7 +140,6 @@ export function createMeadow(canvas: HTMLCanvasElement, options: MeadowOptions):
 
   if (!ctx) {
     return {
-      sync: () => {},
       destroy: () => {},
     };
   }
@@ -207,7 +205,7 @@ export function createMeadow(canvas: HTMLCanvasElement, options: MeadowOptions):
       const breathe = still ? 1 : 0.9 + Math.sin(t * 0.7 + f.phase) * 0.1;
       g.globalAlpha = Math.min(1, (0.25 + f.depth * 0.7) * options.bright * breathe);
       const s = f.size;
-      g.drawImage(sprites[f.petals], -s * 1.6, -s * 1.6, s * 3.2, s * 3.2);
+      g.drawImage(sprites[f.spriteIndex], -s * 1.6, -s * 1.6, s * 3.2, s * 3.2);
       g.restore();
     }
     g.globalAlpha = 1;
@@ -264,7 +262,7 @@ export function createMeadow(canvas: HTMLCanvasElement, options: MeadowOptions):
         size: (5 + depth * 15) * options.scale * (0.75 + rand() * 0.5),
         depth,
         phase: rand() * Math.PI * 2,
-        petals: rand() > 0.55 ? 1 : 0,
+        spriteIndex: rand() > 0.55 ? 1 : 0,
         tilt: (rand() - 0.5) * 0.7,
         lean: (rand() - 0.5) * 14,
         squash: 0.55 + depth * 0.35,
@@ -347,7 +345,6 @@ export function createMeadow(canvas: HTMLCanvasElement, options: MeadowOptions):
   sync();
 
   return {
-    sync,
     destroy: () => {
       destroyed = true;
       running = false;

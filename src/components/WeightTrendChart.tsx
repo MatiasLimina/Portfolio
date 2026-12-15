@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { WEIGHT_SERIES_7D } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
-import { computeLinearTrend } from '../lib/rng';
+import { computeLinearTrend, resolveWrapKeyIndex } from '../lib/rng';
 
 const X0 = 36;
 const X1 = 326;
@@ -60,11 +60,7 @@ export function WeightTrendChart() {
   const handleDaysKeyDown = (e: KeyboardEvent<HTMLDivElement>): void => {
     const activeIndex = dayRefs.current.indexOf(document.activeElement as HTMLButtonElement | null);
     const current = activeIndex === -1 ? selectedDay : activeIndex;
-    let next: number | null = null;
-    if (e.key === 'ArrowRight') next = (current + 1) % n;
-    else if (e.key === 'ArrowLeft') next = (current - 1 + n) % n;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = n - 1;
+    const next = resolveWrapKeyIndex(e.key, current, n);
     if (next === null) return;
     e.preventDefault();
     pick(next, true);
@@ -108,19 +104,21 @@ export function WeightTrendChart() {
             const cx = xCoord(i, n);
             const cy = yCoord(v);
             return (
-              <g key={i} className="pt-g">
-                <circle className={on ? 'pt on' : 'pt'} cx={cx} cy={cy} r={on ? 5 : 3.5} />
-                <circle
-                  className="hit"
-                  cx={cx}
-                  cy={cy}
-                  r={15}
-                  onClick={() => pick(i, false)}
-                />
+              <Fragment key={i}>
+                <g className="pt-g">
+                  <circle className={on ? 'pt on' : 'pt'} cx={cx} cy={cy} r={on ? 5 : 3.5} />
+                  <circle
+                    className="hit"
+                    cx={cx}
+                    cy={cy}
+                    r={15}
+                    onClick={() => pick(i, false)}
+                  />
+                </g>
                 <text className="lbl" x={cx} y={138} textAnchor="middle">
                   {messages['week.daysShort'][i]}
                 </text>
-              </g>
+              </Fragment>
             );
           })}
         </g>

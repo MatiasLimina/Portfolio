@@ -63,11 +63,10 @@ export function generateSky(
   const rand = createRng(seed);
   const dots: SkyDot[] = [];
   for (let i = 0; i < count; i++) {
-    const r = rand();
     dots.push({
       cx: (rand() * 1200).toFixed(1),
       cy: (rand() * 800).toFixed(1),
-      r: (0.35 + r * r * 1.3).toFixed(2),
+      r: (0.35 + rand() * rand() * 1.3).toFixed(2),
       fill: rand() > 0.85 ? '#CCF2FF' : '#ECECF4',
       opacity: (0.18 + rand() * 0.55).toFixed(2),
     });
@@ -156,4 +155,13 @@ export function computeLinearTrend(values: readonly number[]): LinearTrend {
   const slope = denom === 0 ? 0 : (n * sxy - sx * sy) / denom;
   const intercept = (sy - slope * sx) / n;
   return { slope, intercept };
+}
+
+export function resolveWrapKeyIndex(key: string, current: number, length: number): number | null {
+  if (length <= 0) return null;
+  if (key === 'ArrowRight') return (current + 1) % length;
+  if (key === 'ArrowLeft') return (current - 1 + length) % length;
+  if (key === 'Home') return 0;
+  if (key === 'End') return length - 1;
+  return null;
 }

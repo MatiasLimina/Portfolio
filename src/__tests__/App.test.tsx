@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -24,12 +25,27 @@ describe('Portfolio App integration', () => {
     setMetaDescription();
   });
 
-  it('defaults to Spanish, renders all project repository links, and switches live to English', async () => {
+  it('defaults to Spanish, renders verified project/contact hrefs, and switches live to English', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(document.documentElement.lang).toBe('es');
     expect(screen.getByRole('heading', { level: 1, name: 'Matías Limina' })).toBeInTheDocument();
+
+    const hrefs = screen.getAllByRole('link').map((el) => el.getAttribute('href'));
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        'https://app-calorias-personal.vercel.app/',
+        'https://github.com/MatiasLimina/AppCaloriasPersonal',
+        'https://github.com/MatiasLimina/mstack',
+        'https://github.com/MatiasLimina/TP-Taller-mecanico',
+        'https://github.com/MatiasLimina/TPI-SDD-y-activeStack',
+        'https://github.com/MatiasLimina/Integrador_Prog3',
+        'https://github.com/MatiasLimina/BaseDeDatos2',
+        'https://github.com/MatiasLimina/Integrador_Prog2',
+        'mailto:matiaslimina@gmail.com',
+      ]),
+    );
 
     const repoLinks = screen.getAllByRole('link', { name: /Ver repositorio/i });
     expect(repoLinks).toHaveLength(4);
@@ -132,10 +148,14 @@ describe('Portfolio App integration', () => {
     expect(dayButtons[0]).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('sets inert on page content during Concealment, clears inert before restoring focus, and announces reduced-motion replay outside inert', async () => {
+  it('sets inert on page content during Concealment under StrictMode, focuses Skip immediately on Replay, and announces reduced-motion outside inert', async () => {
     const user = userEvent.setup();
     document.documentElement.classList.add('is-concealing', 'is-first');
-    const { container } = render(<App />);
+    const { container } = render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    );
 
     const inertRoot = container.querySelector('.page-inert-root')!;
     const veil = document.getElementById('concealment')!;
@@ -143,6 +163,7 @@ describe('Portfolio App integration', () => {
 
     expect(inertRoot).toHaveAttribute('inert');
     expect(veil).not.toHaveAttribute('hidden');
+    expect(veil).toHaveClass('run');
 
     fireEvent.keyDown(document, { key: 'Tab' });
     expect(skipBtn).toHaveFocus();
@@ -172,11 +193,12 @@ describe('Portfolio App integration', () => {
       await user.click(headerReplay);
 
       expect(inertRoot).toHaveAttribute('inert');
+      expect(skipBtn).toHaveFocus();
+
       const liveRegion = document.getElementById('replay-note')!;
       expect(inertRoot.contains(liveRegion)).toBe(false);
       expect(liveRegion).toHaveTextContent(/Movimiento reducido activo/i);
 
-      await waitFor(() => expect(skipBtn).toHaveFocus());
       fireEvent.keyDown(document, { key: 'Escape' });
 
       await waitFor(() => {

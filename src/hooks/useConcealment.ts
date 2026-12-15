@@ -3,11 +3,9 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 export interface ConcealmentRefs {
   readonly overlayRef: RefObject<HTMLDivElement | null>;
-  readonly veilLayerRef: RefObject<HTMLDivElement | null>;
   readonly heroSealRef: RefObject<SVGSVGElement | null>;
   readonly skipBtnRef: RefObject<HTMLButtonElement | null>;
   readonly mainRef: RefObject<HTMLElement | null>;
-  readonly inertRootRef: RefObject<HTMLDivElement | null>;
 }
 
 export interface ConcealmentState {
@@ -35,13 +33,12 @@ export function useConcealment(): ConcealmentState {
   const { messages, langVersion } = useLanguage();
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const veilLayerRef = useRef<HTMLDivElement | null>(null);
   const heroSealRef = useRef<SVGSVGElement | null>(null);
   const skipBtnRef = useRef<HTMLButtonElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
-  const inertRootRef = useRef<HTMLDivElement | null>(null);
 
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  const focusSkipOnOpenRef = useRef(false);
   const shouldRestoreFocusRef = useRef(false);
   const safetyTimerRef = useRef<number | null>(null);
   const noteTimerRef = useRef<number | null>(null);
@@ -51,7 +48,8 @@ export function useConcealment(): ConcealmentState {
     return document.documentElement.classList.contains('is-concealing');
   });
   const [isGentle, setIsGentle] = useState(false);
-  const [isRunning, setIsRunning] = useState(isConcealing);
+  // Espera al aim() síncrono de useLayoutEffect antes de activar .run sobre el velo.
+  const [isRunning, setIsRunning] = useState(false);
   const [lands, setLands] = useState(false);
   const [runKey, setRunKey] = useState(0);
   const [replayNotice, setReplayNotice] = useState('');
@@ -89,17 +87,10 @@ export function useConcealment(): ConcealmentState {
       window.clearTimeout(safetyTimerRef.current);
       safetyTimerRef.current = null;
     }
-    const hadFocus = Boolean(overlayRef.current?.contains(document.activeElement));
-    shouldRestoreFocusRef.current = hadFocus;
-
-    const rootEl = document.documentElement;
-    rootEl.classList.remove('is-concealing', 'is-first', 'is-gentle');
-
-    // Libera inert en DOM antes del efecto de layout que restaura foco.
-    if (inertRootRef.current) {
-      inertRootRef.current.removeAttribute('inert');
-      inertRootRef.current.inert = false;
-    }
+    shouldRestoreFocusRef.current = Boolean(
+      overlayRef.current?.contains(document.activeElement) || focusSkipOnOpenRef.current,
+    );
+    focusSkipOnOpenRef.current = false;
 
     setIsConcealing(false);
     setIsRunning(false);
@@ -107,22 +98,24 @@ export function useConcealment(): ConcealmentState {
     setLands(false);
   }, []);
 
-  // Sincroniza clases de <html> e inert imperativo en montajes y cierres.
+  // Sincroniza clases de <html>, apunta el sello antes de .run y maneja el foco tras inert.
   useLayoutEffect(() => {
     const rootEl = document.documentElement;
     if (isConcealing) {
+      if (getForcedMQ()?.matches) {
+        finish();
+        return;
+      }
       rootEl.classList.add('is-concealing');
       rootEl.classList.toggle('is-gentle', isGentle);
-      if (inertRootRef.current) {
-        inertRootRef.current.setAttribute('inert', '');
-        inertRootRef.current.inert = true;
+      aim();
+      setIsRunning(true);
+      if (focusSkipOnOpenRef.current) {
+        focusSkipOnOpenRef.current = false;
+        skipBtnRef.current?.focus({ preventScroll: true });
       }
     } else {
       rootEl.classList.remove('is-concealing', 'is-first', 'is-gentle');
-      if (inertRootRef.current) {
-        inertRootRef.current.removeAttribute('inert');
-        inertRootRef.current.inert = false;
-      }
       if (shouldRestoreFocusRef.current) {
         shouldRestoreFocusRef.current = false;
         const target = returnFocusRef.current;
@@ -134,17 +127,14 @@ export function useConcealment(): ConcealmentState {
         returnFocusRef.current = null;
       }
     }
-  }, [isConcealing, isGentle]);
+
+    return () => {
+      rootEl.classList.remove('is-concealing', 'is-first', 'is-gentle');
+    };
+  }, [isConcealing, isGentle, runKey, aim, finish]);
 
   useEffect(() => {
-    if (!isConcealing) return;
-    if (getForcedMQ()?.matches) {
-      finish();
-      return;
-    }
-
-    aim();
-    setIsRunning(true);
+    if (!isConcealing || getForcedMQ()?.matches) return;
 
     let cancelled = false;
     if (document.fonts && document.fonts.ready) {
@@ -204,15 +194,12 @@ export function useConcealment(): ConcealmentState {
         return;
       }
       returnFocusRef.current = triggerEl;
+      focusSkipOnOpenRef.current = true;
       const gentle = Boolean(getReduceMQ()?.matches);
       setIsGentle(gentle);
       setIsRunning(false);
       setRunKey((k) => k + 1);
       setIsConcealing(true);
-
-      window.requestAnimationFrame(() => {
-        skipBtnRef.current?.focus({ preventScroll: true });
-      });
 
       if (gentle) {
         setReplayNotice(messages['c.gentle']);
@@ -237,11 +224,9 @@ export function useConcealment(): ConcealmentState {
     aimStyle,
     refs: {
       overlayRef,
-      veilLayerRef,
       heroSealRef,
       skipBtnRef,
       mainRef,
-      inertRootRef,
     },
     finish,
     replay,
