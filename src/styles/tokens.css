@@ -1,0 +1,27 @@
+:root {
+  --veil: #07080F;
+  --slate: #0E1220;
+  --slate-deep: #0A0D18;
+  --starink: #ECECF4;
+  --silver: #9AA3BC;
+  --hush: #8A93AC;
+  --eclipse: #C9223B;
+  --eclipse-glow: #F05A6E;
+  --vanilla: #7AD8F7;
+  --vanilla-pale: #CCF2FF;
+  --thorn: #CEC9E4;
+  --hairline: rgba(154, 163, 188, 0.22);
+  --hairline-strong: rgba(154, 163, 188, 0.42);
+
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --code: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --folio: 1200px;
+  --margin: clamp(20px, 4vw, 48px);
+  --gutter: 24px;
+  --measure: 66ch;
+  --plate-radius: 20px;
+  --seal-size: min(64vmin, 400px);
+  --reveal: 1.6s;
+}
