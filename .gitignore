@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Vite / TypeScript
+.vite/
+*.tsbuildinfo
+
+# Local env and OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
