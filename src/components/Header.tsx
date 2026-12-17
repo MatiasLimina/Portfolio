@@ -6,7 +6,9 @@ interface NavItem {
   readonly labelKey: keyof Messages;
 }
 
-const NAV_ITEMS: readonly NavItem[] = [];
+const NAV_ITEMS: readonly NavItem[] = [
+  { href: '#capacidades', labelKey: 'nav.skills' },
+];
 
 export function Header() {
   const { lang, messages, setLang } = useLanguage();

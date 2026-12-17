@@ -1,0 +1,102 @@
+/* ---------- Capacidades, Formación e Idiomas ---------- */
+.axes {
+  row-gap: 30px;
+}
+
+.axis {
+  grid-column: span 4;
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: 16px;
+}
+
+.axis h3 {
+  font: 600 25px/1.15 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+.axis p {
+  margin-top: 10px;
+  color: var(--silver);
+  font-size: 15.5px;
+}
+
+.schooling {
+  margin-top: 48px;
+  row-gap: 14px;
+}
+
+.schooling h3 {
+  grid-column: 1 / span 5;
+  font: 500 clamp(30px, 3.2vw, 40px)/1.05 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+.schooling dl {
+  grid-column: 6 / span 7;
+}
+
+.schooling .entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 18px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.schooling .entry:first-child {
+  border-top: 1px solid var(--hairline);
+}
+
+.schooling .entry--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.schooling dt {
+  font-weight: 500;
+  color: var(--starink);
+}
+
+.schooling .when {
+  grid-column: 2;
+  grid-row: 1;
+  font: italic 500 17px/1.4 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--silver);
+  white-space: nowrap;
+}
+
+.schooling .entry-detail {
+  grid-column: 1 / -1;
+  color: var(--silver);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1079px) {
+  .axis {
+    grid-column: span 12;
+  }
+
+  .schooling h3,
+  .schooling dl {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 759px) {
+  .schooling {
+    margin-top: 36px;
+  }
+
+  .schooling .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .schooling .when {
+    grid-column: 1;
+    grid-row: auto;
+    white-space: normal;
+  }
+}

@@ -7,6 +7,7 @@ import '@fontsource/dm-sans/600.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/portfolio.css';
+import './styles/capabilities.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
