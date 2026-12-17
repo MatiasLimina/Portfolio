@@ -1,6 +1,7 @@
 import { PORTFOLIO_EMAIL, PORTFOLIO_MAILTO, URLS } from '../data/urls';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CopyEmailButton } from './CopyEmailButton';
+import { NightVanillaFlora } from './NightVanillaFlora';
 
 interface ContactSectionProps {
   readonly copyFeedback?: string;
@@ -12,6 +13,8 @@ export function ContactSection({ copyFeedback = '', onCopyEmail }: ContactSectio
 
   return (
     <section className="chapter" id="contacto" aria-labelledby="contact-title">
+      <NightVanillaFlora variant="contact" />
+
       <div className="folio">
         <div className="chapter-head">
           <svg className="phase" viewBox="0 0 26 26" aria-hidden="true" focusable="false">

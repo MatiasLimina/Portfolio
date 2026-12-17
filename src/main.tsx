@@ -12,6 +12,7 @@ import './styles/app-calorias.css';
 import './styles/projects.css';
 import './styles/capabilities.css';
 import './styles/contact.css';
+import './styles/night-vanilla.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

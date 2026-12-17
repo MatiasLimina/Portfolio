@@ -8,6 +8,7 @@ import { EvernightDefs } from './components/EvernightDefs';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { NightVanillaDefs } from './components/NightVanillaDefs';
 import { ProjectsSection } from './components/ProjectsSection';
 import { useConcealment } from './hooks/useConcealment';
 import { useCopyEmail } from './hooks/useCopyEmail';
@@ -33,6 +34,7 @@ function PortfolioContent() {
   return (
     <>
       <EvernightDefs />
+      <NightVanillaDefs />
       <ConcealmentVeil concealment={concealment} />
 
       {/* Región aria-live fuera del subárbol inert para anunciar movimiento reducido. */}
