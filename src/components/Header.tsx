@@ -14,6 +14,7 @@ interface HeaderProps {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { href: '#calorias', labelKey: 'nav.calorias' },
+  { href: '#mstack', labelKey: 'nav.mstack' },
   { href: '#proyectos', labelKey: 'nav.projects' },
   { href: '#capacidades', labelKey: 'nav.skills' },
   { href: '#contacto', labelKey: 'nav.contact' },

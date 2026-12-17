@@ -155,6 +155,12 @@ export function AppCaloriasSection() {
             </ul>
           </div>
         </div>
+
+        <p className="lamina-closing">
+          <a className="act-link" href="#mstack">
+            {messages['cal.builtWithMstack']}
+          </a>
+        </p>
       </div>
     </section>
   );

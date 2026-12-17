@@ -10,6 +10,7 @@ export interface Messages {
   readonly 'c.replay': string;
   readonly 'c.gentle': string;
   readonly 'nav.label': string;
+  readonly 'nav.mstack': string;
   readonly 'nav.projects': string;
   readonly 'nav.skills': string;
   readonly 'nav.contact': string;
@@ -95,4 +96,27 @@ export interface Messages {
   readonly 'cal.cap.veloz.body': string;
   readonly 'cal.cap.progreso.title': string;
   readonly 'cal.cap.progreso.body': string;
+  readonly 'cal.builtWithMstack': string;
+  readonly 'mstack.meta': string;
+  readonly 'mstack.lead': string;
+  readonly 'mstack.attribution': string;
+  readonly 'mstack.metrics.label': string;
+  readonly 'mstack.metrics.prs': string;
+  readonly 'mstack.metrics.issues': string;
+  readonly 'mstack.metrics.skills': string;
+  readonly 'mstack.repo': string;
+  readonly 'mstack.orig.title': string;
+  readonly 'mstack.orig.cross.title': string;
+  readonly 'mstack.orig.cross.body': string;
+  readonly 'mstack.orig.council.title': string;
+  readonly 'mstack.orig.council.body': string;
+  readonly 'mstack.orig.gates.title': string;
+  readonly 'mstack.orig.gates.body': string;
+  readonly 'mstack.orig.dogfood.title': string;
+  readonly 'mstack.orig.dogfood.body': string;
+  readonly 'mstack.flow.cap': string;
+  readonly 'mstack.flow.verify': string;
+  readonly 'mstack.flow.aria': string;
+  readonly 'mstack.gov.label': string;
+  readonly 'mstack.gov.aria': string;
 }

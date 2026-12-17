@@ -14,6 +14,7 @@ export const en = {
   'c.replay': 'Replay reveal',
   'c.gentle': 'Reduced motion is on: the reveal plays as a short fade.',
   'nav.label': 'Sections',
+  'nav.mstack': 'mstack',
   'nav.projects': 'Projects',
   'nav.skills': 'Capabilities',
   'nav.contact': 'Contact',
@@ -113,4 +114,35 @@ export const en = {
     'One-tap combos, frequent meals, and a base USDA catalog plus Argentine foods, with shadow and materialization semantics.',
   'cal.cap.progreso.title': 'Real tracking',
   'cal.cap.progreso.body': '7-day moving weight trend and full backup through JSON export and import.',
+  'cal.builtWithMstack': 'Built with mstack',
+  'mstack.meta': 'Open source, MIT',
+  'mstack.lead':
+    'Multi-agent engineering workflow for Claude Code and T3 Code: takes every change from spec to tickets, TDD, verification and PR.',
+  'mstack.attribution':
+    'Most skills are adapted from public stacks, with credit to their authors. On top of that base I built original pieces to control quality and risk:',
+  'mstack.metrics.label': 'mstack metrics',
+  'mstack.metrics.prs': 'merged PRs',
+  'mstack.metrics.issues': 'closed issues',
+  'mstack.metrics.skills': 'skills',
+  'mstack.repo': 'View repository on GitHub',
+  'mstack.orig.title': 'Original contributions',
+  'mstack.orig.cross.title': 'Cross-model review',
+  'mstack.orig.cross.body':
+    'Review loop across independent providers (Claude + Gemini) until both models agree on the diff.',
+  'mstack.orig.council.title': 'Multi-model councils',
+  'mstack.orig.council.body':
+    'Three-model Council across different providers and a dedicated Security Council for sensitive decisions and changes.',
+  'mstack.orig.gates.title': 'Risk-based governance gates',
+  'mstack.orig.gates.body':
+    'Four-tier governance (LOW to CRITICAL) that scales required review with the risk of the domain.',
+  'mstack.orig.dogfood.title': 'Built with its own workflow',
+  'mstack.orig.dogfood.body':
+    'mstack is designed, tested, reviewed and merged using its own rules end to end.',
+  'mstack.flow.cap': 'Every change moves through the same five phases.',
+  'mstack.flow.verify': 'verify',
+  'mstack.flow.aria':
+    'Five-phase orbit, from new moon to full moon: spec, tickets, TDD, verify and PR',
+  'mstack.gov.label': 'Risk-based governance',
+  'mstack.gov.aria':
+    'Four-tier governance risk scale, from lightest to heaviest review: LOW, MEDIUM, HIGH and CRITICAL',
 } as const satisfies Messages;
