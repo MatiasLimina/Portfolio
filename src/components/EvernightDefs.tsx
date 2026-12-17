@@ -56,6 +56,51 @@ export function EvernightDefs() {
         <marker id="mk-x" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L8 4L0 8Z" fill="#F05A6E" />
         </marker>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" />
+          </g>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 8.2v7.6M8.2 12h7.6" />
+          </g>
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+            <path d="M5 7h14M5 12h14M5 17h14" />
+          </g>
+        </symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+            <path d="M5 19h14M8 16v-5M12 16V7M16 16v-3" />
+          </g>
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4 4" />
+          </g>
+        </symbol>
+        <symbol id="i-cam" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
+            <path d="M4 8.5h3.2L8.8 6h6.4l1.6 2.5H20V18H4z" />
+            <circle cx="12" cy="12.8" r="3" />
+          </g>
+        </symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+            <rect x="9" y="3.5" width="6" height="11" rx="3" />
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" />
+          </g>
+        </symbol>
+        <symbol id="i-barcode" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+            <path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12" />
+          </g>
+        </symbol>
       </defs>
     </svg>
   );

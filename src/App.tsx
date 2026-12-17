@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { AppCaloriasSection } from './components/AppCaloriasSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ConcealmentVeil } from './components/ConcealmentVeil';
 import { ContactSection } from './components/ContactSection';
@@ -60,6 +61,7 @@ function PortfolioContent() {
               void copyEmail.copy('hero');
             }}
           />
+          <AppCaloriasSection />
           <ProjectsSection />
           <CapabilitiesSection />
           <ContactSection
