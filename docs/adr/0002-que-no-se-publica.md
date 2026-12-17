@@ -1,0 +1,3 @@
+# El sitio no enlaza el repo privado de App Calorías ni publica el teléfono
+
+El código de App Calorías es privado, así que el Portfolio final no enlaza a su repositorio, aunque `draft_v2` lo hacía (para un visitante era un 404). La ingeniería se muestra en la propia Lámina de App Calorías (arquitectura, ADRs y tests) y la app se verifica en producción. Por la misma razón, el CV público que se descarga del sitio lleva solo email, LinkedIn y GitHub: el teléfono queda para el CV que se envía directamente a una postulación. Si alguna vez el repo pasa a ser público, el enlace se agrega; mientras tanto, no se "arregla" sumándolo.
