@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { createContext, useContext } from 'react';
 import { AppCaloriasSection } from './components/AppCaloriasSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
@@ -84,6 +85,7 @@ export function App({ buildMode = __BUILD_MODE__ }: AppProps) {
       <LanguageProvider>
         <PortfolioContent />
       </LanguageProvider>
+      {buildMode === 'production' && <Analytics mode="production" />}
     </BuildModeContext.Provider>
   );
 }

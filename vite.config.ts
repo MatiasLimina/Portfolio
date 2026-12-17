@@ -1,5 +1,11 @@
-import { defineConfig } from 'vitest/config';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+import { applyAbsoluteSocialUrls, resolveSocialOrigin } from './src/lib/socialMeta';
+
+const ROOT_DIR = dirname(fileURLToPath(import.meta.url));
 
 function resolveBuildMode(command: 'serve' | 'build'): 'development' | 'preview' | 'production' {
   if (command === 'serve') {
@@ -11,8 +17,26 @@ function resolveBuildMode(command: 'serve' | 'build'): 'development' | 'preview'
   return 'production';
 }
 
+function socialMetaUrlsPlugin(): Plugin {
+  return {
+    name: 'portfolio-social-meta-urls',
+    transformIndexHtml(html, ctx) {
+      const origin = resolveSocialOrigin(process.env);
+      return applyAbsoluteSocialUrls(html, ctx.filename, origin);
+    },
+  };
+}
+
 export default defineConfig(({ command }) => ({
-  plugins: [react()],
+  plugins: [react(), socialMetaUrlsPlugin()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(ROOT_DIR, 'index.html'),
+        en: resolve(ROOT_DIR, 'en.html'),
+      },
+    },
+  },
   define: {
     __BUILD_MODE__: JSON.stringify(resolveBuildMode(command)),
   },

@@ -42,6 +42,28 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function setMetaContent(selector: string, content: string): void {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
+
+function setSocialImageContent(selector: string, imagePath: string): void {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  const existing = el.getAttribute('content') ?? '';
+  if (/^https?:\/\//i.test(existing)) {
+    try {
+      el.setAttribute('content', new URL(imagePath, existing).toString());
+      return;
+    } catch {
+      // fall through to relative path
+    }
+  }
+  el.setAttribute('content', imagePath);
+}
+
 export function LanguageProvider({ children }: { readonly children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(resolveInitialLang);
   const [langVersion, setLangVersion] = useState(0);
@@ -49,12 +71,18 @@ export function LanguageProvider({ children }: { readonly children: ReactNode })
   const messages: Messages = lang === 'en' ? en : es;
 
   useEffect(() => {
+    const ogImagePath = lang === 'en' ? '/og-en.png' : '/og-es.png';
     document.documentElement.lang = lang;
     document.title = messages['doc.title'];
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', messages['doc.description']);
-    }
+    setMetaContent('meta[name="description"]', messages['doc.description']);
+    setMetaContent('meta[property="og:locale"]', messages['og.locale']);
+    setMetaContent('meta[property="og:title"]', messages['doc.title']);
+    setMetaContent('meta[property="og:description"]', messages['doc.description']);
+    setMetaContent('meta[property="og:image:alt"]', messages['og.imageAlt']);
+    setSocialImageContent('meta[property="og:image"]', ogImagePath);
+    setMetaContent('meta[name="twitter:title"]', messages['doc.title']);
+    setMetaContent('meta[name="twitter:description"]', messages['doc.description']);
+    setSocialImageContent('meta[name="twitter:image"]', ogImagePath);
   }, [lang, messages]);
 
   const setLang = useCallback((next: Lang) => {
