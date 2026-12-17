@@ -81,6 +81,7 @@ export interface Messages {
   readonly 'cal.controls.voz': string;
   readonly 'cal.controls.codigo': string;
   readonly 'cal.controls.foto': string;
+  readonly 'cal.controls.completar': string;
   readonly 'cal.controls.caption': string;
   readonly 'cal.doesTitle': string;
   readonly 'cal.cap.voz.title': string;
