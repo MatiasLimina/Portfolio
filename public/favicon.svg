@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32">
+  <defs>
+    <mask id="fav-crescent" maskUnits="userSpaceOnUse" x="-16" y="-16" width="32" height="32">
+      <rect x="-16" y="-16" width="32" height="32" fill="#fff"/>
+      <circle cx="-4" cy="-1" r="10.2" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="-16" y="-16" width="32" height="32" rx="8" fill="#07080F"/>
+  <circle r="11" fill="#0E1220" stroke="#9AA3BC" stroke-opacity=".45" stroke-width=".9"/>
+  <circle r="10.5" fill="#C9223B" mask="url(#fav-crescent)"/>
+  <circle r="10.7" fill="none" stroke="#F05A6E" stroke-opacity=".85" stroke-width=".9"/>
+</svg>
