@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from 'react';
 import {
   COMBOS,
+  COMPLETE_DAY_SAMPLE,
   FOOD_CATALOG,
   FREQUENTS,
   MACROS,
@@ -12,6 +13,7 @@ import {
 } from '../data/appCaloriasCapture';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Messages } from '../i18n/types';
+import { PhoneWeightTrend } from './PhoneWeightTrend';
 
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -36,6 +38,7 @@ const FLOW_ORDER: readonly FlowConfig[] = [
   { id: 'voz', labelKey: 'cal.controls.voz' },
   { id: 'codigo', labelKey: 'cal.controls.codigo' },
   { id: 'foto', labelKey: 'cal.controls.foto' },
+  { id: 'completar', labelKey: 'cal.controls.completar' },
 ];
 
 export interface AppCaloriasPhoneProps {
@@ -51,6 +54,7 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
 
   const photoRowRef = useRef<HTMLDivElement>(null);
   const moreBtnRef = useRef<HTMLButtonElement>(null);
+  const completeBtnRef = useRef<HTMLButtonElement>(null);
   const firstMenuBtnRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Partial<Record<PhoneTab, HTMLButtonElement | null>>>({});
   const backRefs = useRef<Partial<Record<Exclude<PhoneAddFlow, ''>, HTMLButtonElement | null>>>({});
@@ -95,10 +99,15 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
   };
 
   const openSubFlowFromInside = (flow: PhoneAddFlow) => {
+    const returningFrom = activeFlow;
     selectView('agregar', flow);
     window.requestAnimationFrame(() => {
       if (flow === '') {
-        moreBtnRef.current?.focus({ preventScroll: true });
+        if (returningFrom === 'completar') {
+          completeBtnRef.current?.focus({ preventScroll: true });
+        } else {
+          moreBtnRef.current?.focus({ preventScroll: true });
+        }
       } else {
         backRefs.current[flow]?.focus({ preventScroll: true });
       }
@@ -346,6 +355,24 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 </div>
               </div>
 
+              <button
+                ref={completeBtnRef}
+                type="button"
+                className="cal-complete-entry"
+                onClick={() => openSubFlowFromInside('completar')}
+              >
+                <span className="cal-complete-badge" aria-hidden="true">
+                  IA
+                </span>
+                <span>
+                  <b>Completar el día</b>
+                  <small>Armar prompt con lo que te queda (564 kcal)</small>
+                </span>
+                <span className="cal-chev" aria-hidden="true">
+                  ›
+                </span>
+              </button>
+
               <div className="cal-head">
                 <b>Combos</b>
                 <span className="cal-mute">2 guardados</span>
@@ -543,6 +570,46 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
               <span className="cal-ok">Formato verificado: 3 alimentos</span>
               <span className="cal-cta">Revisar y agregar</span>
             </div>
+
+            {/* Subflujo Completar el día */}
+            <div className="cal-view" data-view="completar" hidden={activeAgregarView !== 'completar'}>
+              <div className="cal-sub">
+                <button
+                  ref={(el) => {
+                    backRefs.current.completar = el;
+                  }}
+                  type="button"
+                  className="cal-back"
+                  aria-label="Volver a Agregar"
+                  onClick={() => openSubFlowFromInside('')}
+                >
+                  ‹
+                </button>
+                <b>Completar el día</b>
+              </div>
+
+              <p className="cal-cp-sample">{COMPLETE_DAY_SAMPLE.sampleNotice}</p>
+
+              <div className="cal-cp-block">
+                <small className="cal-cp-label">1. Prompt para tu chat (sin API key)</small>
+                <p className="cal-cp-prompt">{COMPLETE_DAY_SAMPLE.prompt}</p>
+              </div>
+
+              <div className="cal-cp-block">
+                <small className="cal-cp-label">2. JSON que pegás desde tu chat</small>
+                <pre className="cal-cp-json">
+                  <code>{COMPLETE_DAY_SAMPLE.json}</code>
+                </pre>
+              </div>
+
+              <div className="cal-cp-result">
+                <span className="cal-ok">{COMPLETE_DAY_SAMPLE.validatedBadge}</span>
+                <p className="cal-cp-summary">
+                  {COMPLETE_DAY_SAMPLE.resultSummary} <b>{COMPLETE_DAY_SAMPLE.updatedKcal}</b>
+                </p>
+                <p className="cal-cp-macros">{COMPLETE_DAY_SAMPLE.updatedMacros}</p>
+              </div>
+            </div>
           </section>
 
           {/* Alimentos */}
@@ -617,56 +684,7 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
             <div className="cal-titlebar">
               <b className="cal-h">Progreso</b>
             </div>
-            <div className="cal-card">
-              <div className="cal-head cal-card-head">
-                <b>Peso</b>
-                <span className="cal-mute">Tendencia móvil de 7 días</span>
-              </div>
-              <svg
-                className="cal-spark"
-                viewBox="0 0 240 84"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label="Curva ilustrativa: pesajes diarios y su promedio móvil de 7 días, en descenso suave"
-              >
-                <defs>
-                  <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#a896f8" stopOpacity=".32" />
-                    <stop offset="1" stopColor="#a896f8" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <g stroke="rgba(255,255,255,.06)">
-                  <path d="M0 20H240M0 42H240M0 64H240" />
-                </g>
-                <path d="M6 30C40 32 60 36 86 38S140 46 166 50 214 56 234 58V84H6Z" fill="url(#spark-fill)" />
-                <path
-                  d="M6 30C40 32 60 36 86 38S140 46 166 50 214 56 234 58"
-                  fill="none"
-                  stroke="#a896f8"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <g fill="#cfcbe0" fillOpacity=".55">
-                  <circle cx="6" cy="24" r="2.4" />
-                  <circle cx="44" cy="40" r="2.4" />
-                  <circle cx="82" cy="30" r="2.4" />
-                  <circle cx="120" cy="47" r="2.4" />
-                  <circle cx="158" cy="42" r="2.4" />
-                  <circle cx="196" cy="60" r="2.4" />
-                  <circle cx="234" cy="54" r="2.4" />
-                </g>
-              </svg>
-              <div className="cal-days" aria-hidden="true">
-                <span>mié</span>
-                <span>jue</span>
-                <span>vie</span>
-                <span>sáb</span>
-                <span>dom</span>
-                <span>lun</span>
-                <span>mar</span>
-              </div>
-            </div>
+            <PhoneWeightTrend />
             <div className="cal-row">
               <b>Peso de hoy</b>
               <span className="cal-link cal-row-link">Anotar</span>

@@ -95,8 +95,9 @@ export const en = {
   'cal.controls.voz': 'Spanish voice',
   'cal.controls.codigo': 'Barcode',
   'cal.controls.foto': 'Plate photo',
+  'cal.controls.completar': 'Complete the day',
   'cal.controls.caption':
-    'Interactive recreation of the live app using data from a real production capture. The Progress curve is illustrative. The live app UI is in Spanish.',
+    'Interactive recreation of the live app using data from a real production capture. The 7-day trend curve is illustrative, Complete the day uses sample data, and the live app UI is in Spanish.',
   'cal.doesTitle': 'What it does',
   'cal.cap.voz.title': 'Natural Spanish voice',
   'cal.cap.voz.body':

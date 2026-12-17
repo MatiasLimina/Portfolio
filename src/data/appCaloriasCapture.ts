@@ -1,5 +1,5 @@
 export type PhoneTab = 'hoy' | 'agregar' | 'alimentos' | 'progreso';
-export type PhoneAddFlow = '' | 'voz' | 'codigo' | 'foto';
+export type PhoneAddFlow = '' | 'voz' | 'codigo' | 'foto' | 'completar';
 
 export interface WeekDayBar {
   readonly day: string;
@@ -168,3 +168,37 @@ export const FOOD_CATALOG: readonly FoodCatalogItem[] = [
     ],
   },
 ];
+
+export interface WeightTrendPoint {
+  readonly shortDay: string;
+  readonly fullDay: string;
+  readonly kg: number;
+}
+
+export const WEIGHT_TREND_7D: readonly WeightTrendPoint[] = [
+  { shortDay: 'Mié', fullDay: 'Miércoles', kg: 78.6 },
+  { shortDay: 'Jue', fullDay: 'Jueves', kg: 78.4 },
+  { shortDay: 'Vie', fullDay: 'Viernes', kg: 78.5 },
+  { shortDay: 'Sáb', fullDay: 'Sábado', kg: 78.1 },
+  { shortDay: 'Dom', fullDay: 'Domingo', kg: 78.0 },
+  { shortDay: 'Lun', fullDay: 'Lunes', kg: 77.9 },
+  { shortDay: 'Mar', fullDay: 'Martes', kg: 77.7 },
+];
+
+export const COMPLETE_DAY_SAMPLE = {
+  prompt:
+    'Me quedan 564 kcal: 45 g de proteínas, 6,9 g de grasas y 65,3 g de carbohidratos. Proponé una cena simple que entre en eso y respondé solo con JSON.',
+  json: `{
+  "comida": "Cena",
+  "plato": "Pechuga a la plancha con arroz y ensalada",
+  "kcal": 501,
+  "proteinas_g": 45,
+  "grasas_g": 6.8,
+  "carbos_g": 65
+}`,
+  validatedBadge: 'JSON validado: 1 cena lista para registrar',
+  resultSummary: 'Suma 501 kcal a tus 1.636 kcal del día:',
+  updatedKcal: '2.137 / 2.200 kcal',
+  updatedMacros: 'P 160 / 160 g, G 64,9 / 65 g, C 219,7 / 220 g',
+  sampleNotice: 'Datos de ejemplo: la cena y la respuesta del chat son ilustrativas.',
+} as const;

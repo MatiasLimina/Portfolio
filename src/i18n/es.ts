@@ -95,8 +95,9 @@ export const es = {
   'cal.controls.voz': 'Voz ES',
   'cal.controls.codigo': 'Código de barras',
   'cal.controls.foto': 'Foto del plato',
+  'cal.controls.completar': 'Completar el día',
   'cal.controls.caption':
-    'Recreación interactiva de la app en producción, con los datos de una captura real. La curva de Progreso es ilustrativa.',
+    'Recreación interactiva de la app en producción, con los datos de una captura real. La curva de Tendencia 7d es ilustrativa y Completar el día usa datos de ejemplo.',
   'cal.doesTitle': 'Qué hace',
   'cal.cap.voz.title': 'Voz natural en español',
   'cal.cap.voz.body':
