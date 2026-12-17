@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react';
 import { EvernightDefs } from './components/EvernightDefs';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { ProjectsSection } from './components/ProjectsSection';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
 export type BuildMode = 'development' | 'preview' | 'production';
@@ -31,6 +32,7 @@ function PortfolioContent() {
 
       <main id="main" tabIndex={-1}>
         <HeroSection />
+        <ProjectsSection />
       </main>
     </>
   );

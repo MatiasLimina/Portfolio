@@ -5,6 +5,7 @@ export interface Messages {
   readonly 'doc.description': string;
   readonly 'skiplink': string;
   readonly 'nav.label': string;
+  readonly 'nav.projects': string;
   readonly 'lang.label': string;
   readonly 'hero.baseLabel': string;
   readonly 'hero.base': string;
@@ -18,4 +19,22 @@ export interface Messages {
   readonly 'hero.proof': string;
   readonly 'hero.live': string;
   readonly 'a11y.newtab': string;
+  readonly 'projects.title': string;
+  readonly 'projects.repo': string;
+  readonly 'projects.sticker.meta': string;
+  readonly 'projects.sticker.descPre': string;
+  readonly 'projects.sticker.descMid': string;
+  readonly 'projects.sticker.descPost': string;
+  readonly 'projects.turnos.title': string;
+  readonly 'projects.turnos.role': string;
+  readonly 'projects.turnos.descPre': string;
+  readonly 'projects.turnos.descMid': string;
+  readonly 'projects.turnos.descPost': string;
+  readonly 'projects.libreria.title': string;
+  readonly 'projects.libreria.desc': string;
+  readonly 'projects.taller.lead': string;
+  readonly 'projects.taller.title': string;
+  readonly 'projects.taller.descPre': string;
+  readonly 'projects.taller.descMid': string;
+  readonly 'projects.taller.descPost': string;
 }
