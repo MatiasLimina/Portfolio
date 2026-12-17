@@ -4,6 +4,7 @@ import { PORTFOLIO_EMAIL, PORTFOLIO_MAILTO, URLS } from '../data/urls';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CopyEmailButton } from './CopyEmailButton';
 import { EclipseSeal } from './EclipseSeal';
+import { NightVanillaFlora } from './NightVanillaFlora';
 import { StarfieldSvg } from './StarfieldSvg';
 
 interface HeroSectionProps {
@@ -102,6 +103,8 @@ export function HeroSection({ heroSealRef, copyFeedback = '', onCopyEmail }: Her
           <EclipseSeal id="seal" svgRef={heroSealRef} />
         </div>
       </div>
+
+      <NightVanillaFlora variant="hero" />
     </section>
   );
 }
