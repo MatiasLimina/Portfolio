@@ -10,6 +10,7 @@ import './styles/portfolio.css';
 import './styles/concealment.css';
 import './styles/app-calorias.css';
 import './styles/app-calorias-interactive.css';
+import './styles/how-its-made.css';
 import './styles/projects.css';
 import './styles/capabilities.css';
 import './styles/contact.css';
