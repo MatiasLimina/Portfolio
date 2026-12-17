@@ -1,0 +1,102 @@
+/* ---------- Night Vanilla: tokens derivados del sistema Evernight ---------- */
+:root {
+  --nv-fog-base: color-mix(in srgb, var(--slate-deep) 86%, var(--vanilla));
+  --nv-fog-deep: color-mix(in srgb, var(--slate) 72%, var(--vanilla));
+  --nv-glow: var(--vanilla);
+  --nv-stem: var(--vanilla);
+  --nv-petal-mid: color-mix(in srgb, var(--vanilla-pale) 62%, var(--vanilla));
+  --nv-petal-light: var(--vanilla-pale);
+  --nv-vein: color-mix(in srgb, var(--vanilla-pale) 70%, var(--starink));
+  --nv-core: color-mix(in srgb, var(--vanilla-pale) 42%, var(--starink));
+}
+
+/* ---------- Umbrales Night Vanilla (estáticos, sin invasión sobre texto) ---------- */
+.hero {
+  padding-bottom: 0;
+}
+
+#contacto {
+  padding-top: 0;
+}
+
+.nv-threshold {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nv-threshold::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: linear-gradient(to bottom, transparent 0%, var(--veil) 100%);
+  pointer-events: none;
+}
+
+.nv-threshold--hero {
+  margin-top: clamp(16px, 2.2vw, 32px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.nv-threshold--contact {
+  margin-bottom: clamp(32px, 4vw, 54px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Tres planos con desvanecido superior sin costura */
+.nv-threshold-wide,
+.nv-threshold-narrow {
+  width: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.15) 14%,
+    rgb(0 0 0 / 0.65) 26%,
+    rgb(0 0 0 / 1) 38%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.15) 14%,
+    rgb(0 0 0 / 0.65) 26%,
+    rgb(0 0 0 / 1) 38%
+  );
+}
+
+.nv-threshold-wide {
+  display: block;
+  height: clamp(190px, 21vw, 276px);
+}
+
+.nv-threshold-narrow {
+  display: none;
+  height: auto;
+  aspect-ratio: 400 / 296;
+}
+
+.nv-near {
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 759px) {
+  .hero {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .nv-threshold-wide {
+    display: none;
+  }
+
+  .nv-threshold-narrow {
+    display: block;
+  }
+}
