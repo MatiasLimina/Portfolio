@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { EvernightDefs } from './components/EvernightDefs';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -33,6 +34,7 @@ function PortfolioContent() {
       <main id="main" tabIndex={-1}>
         <HeroSection />
         <ProjectsSection />
+        <CapabilitiesSection />
       </main>
     </>
   );

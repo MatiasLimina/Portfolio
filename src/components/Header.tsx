@@ -8,6 +8,7 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { href: '#proyectos', labelKey: 'nav.projects' },
+  { href: '#capacidades', labelKey: 'nav.skills' },
 ];
 
 export function Header() {

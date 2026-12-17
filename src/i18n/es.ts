@@ -8,6 +8,7 @@ export const es = {
   'skiplink': 'Saltar al contenido',
   'nav.label': 'Secciones',
   'nav.projects': 'Proyectos',
+  'nav.skills': 'Capacidades',
   'lang.label': 'Idioma',
   'hero.baseLabel': 'Base',
   'hero.base': 'Mendoza, Argentina (UTC−3)',
@@ -43,4 +44,24 @@ export const es = {
     ' (Tech Lead en UTN): API REST asíncrona en Python y FastAPI sobre PostgreSQL con ',
   'projects.taller.descMid': ', triggers de auditoría y JWT en cookies ',
   'projects.taller.descPost': ' con RBAC.',
+  'cap.title': 'Capacidades',
+  'cap.a1T': 'Ingeniería agéntica y calidad',
+  'cap.a1':
+    'Workflows multi-agente (mstack), SDD con OpenSpec, TDD con Vitest y pytest, ADRs y glosarios de dominio, revisión cross-model, verificación E2E headless y CI con GitHub Actions.',
+  'cap.a2T': 'Backend y datos',
+  'cap.a2Pre':
+    'Python 3.12+, FastAPI, SQLModel/SQLAlchemy async, Pydantic v2, PostgreSQL 16 y Alembic. Concurrencia transaccional con ',
+  'cap.a2Post': ', triggers de auditoría en base de datos y JWT HttpOnly + RBAC.',
+  'cap.a3T': 'Frontend y despliegue',
+  'cap.a3':
+    'TypeScript, React 19, Vite y Tailwind CSS v4. Expo / React Native con módulos nativos en Kotlin, PWA local-first con Dexie/IndexedDB, voz en español, ZXing WASM y gráficos SVG propios. Docker, Nginx, Vercel y Easypanel.',
+  'edu.title': 'Formación',
+  'edu.utn': 'UTN, Tecnicatura Universitaria en Programación',
+  'edu.utnWhen': 'Graduación estimada en julio de 2027',
+  'edu.odin': 'The Odin Project, Full Stack',
+  'edu.expT': 'Experiencia previa',
+  'edu.exp':
+    'Mantenimiento residencial autónomo (2020–2025), data entry en sector salud (2020–2021) y reparto independiente (2026–presente).',
+  'edu.langT': 'Idiomas',
+  'edu.lang': 'Español nativo e inglés B2',
 } as const satisfies Messages;

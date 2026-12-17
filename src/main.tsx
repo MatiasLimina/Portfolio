@@ -8,6 +8,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/portfolio.css';
 import './styles/projects.css';
+import './styles/capabilities.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
