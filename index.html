@@ -10,6 +10,25 @@
     />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var forced = window.matchMedia && matchMedia('(forced-colors: active)').matches;
+        if (forced) return;
+        var revealed = /[?&]revealed=1(?:&|$)/.test(location.search) || location.hash === '#revealed';
+        if (revealed) return;
+        var intro = /[?&]intro=1(?:&|$)/.test(location.search);
+        var seen = false;
+        try {
+          seen = localStorage.getItem('ml-revealed') === '1';
+        } catch (e) {}
+        if (!intro && seen) return;
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.classList.add('is-concealing', 'is-first');
+        if (reduced) d.classList.add('is-gentle');
+      })();
+    </script>
   </head>
   <body>
     <noscript>

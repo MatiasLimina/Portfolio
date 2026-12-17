@@ -1,0 +1,314 @@
+@property --hole {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -24%;
+}
+
+/* ---------- Concealment (velo) ---------- */
+.concealment {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+
+.js.is-concealing .concealment {
+  display: block;
+}
+
+.veil-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(201, 34, 59, 0.14), rgba(201, 34, 59, 0) 32%),
+    radial-gradient(ellipse at 50% 120%, rgba(122, 216, 247, 0.08), rgba(122, 216, 247, 0) 60%),
+    var(--veil);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+}
+
+.veil-layer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.veil-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  margin: calc(var(--seal-size) / -2) 0 0 calc(var(--seal-size) / -2);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.veil-seal .seal {
+  width: 100%;
+  height: 100%;
+}
+
+.skip {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, 5vh);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(14, 18, 32, 0.86);
+  color: var(--starink);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.skip kbd {
+  font: 500 12px var(--sans);
+  color: var(--silver);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+/* Botón "Repetir revelación" (solo fuera de producción). */
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--silver);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.replay:hover {
+  color: var(--starink);
+  border-color: var(--silver);
+}
+
+.replay svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+@media (max-width: 819px) {
+  .head-controls .replay-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .head-controls .replay {
+    padding: 0;
+    width: 38px;
+    justify-content: center;
+  }
+}
+
+/* Línea de tiempo: 0–0.6s astrolabio/corona, 0.35–0.8s creciente, 0.8–1.6s apertura y posado. */
+.concealment.run {
+  animation: guard var(--reveal) linear forwards;
+}
+
+.concealment.run .veil-layer {
+  animation: veil-open var(--reveal) cubic-bezier(0.62, 0, 0.28, 1) forwards;
+}
+
+.concealment.run .veil-seal {
+  animation: seal-fade var(--reveal) cubic-bezier(0.6, 0, 0.25, 1) forwards;
+}
+
+.concealment.run.lands .veil-seal {
+  animation-name: seal-land;
+}
+
+.concealment.run .seal .draw {
+  stroke-dasharray: 1;
+  animation: draw 0.62s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.concealment.run .seal .draw:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.concealment.run .seal .draw:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.concealment.run .seal .orbit {
+  animation: fade-in 0.5s 0.2s ease both;
+}
+
+.concealment.run .seal .wreath {
+  animation: wreath-in 0.8s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: 0 0;
+}
+
+.concealment.run .seal .crescent {
+  animation: ignite 0.55s 0.38s ease-out both;
+}
+
+.concealment.run .seal .halo,
+.concealment.run .seal .glow {
+  animation: halo 0.8s 0.4s ease-out both;
+  transform-origin: 0 0;
+}
+
+.concealment.run .seal .st {
+  animation: twinkle 0.45s ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.concealment.run .seal .st.c1 { animation-delay: 0.18s; }
+.concealment.run .seal .st.c2 { animation-delay: 0.26s; }
+.concealment.run .seal .st.c3 { animation-delay: 0.34s; }
+.concealment.run .seal .st.c4 { animation-delay: 0.42s; }
+.concealment.run .seal .st.m { animation-delay: 0.5s; }
+
+.concealment.run .veil-layer .constellation {
+  stroke-dasharray: 1;
+  animation: draw 0.9s 0.1s ease-out both;
+}
+
+.js.is-concealing.is-gentle .concealment.run .veil-layer {
+  animation-name: veil-fade;
+}
+
+.js.is-concealing.is-gentle .concealment.run .veil-seal {
+  animation-name: seal-still;
+}
+
+.is-gentle .concealment.run .seal *,
+.is-gentle .concealment.run .veil-layer .constellation {
+  animation: none !important;
+}
+
+@keyframes guard {
+  0%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; pointer-events: none; }
+}
+
+@keyframes veil-open {
+  0%, 48% { --hole: -24%; opacity: 1; }
+  88% { opacity: 0.9; }
+  100% { --hole: 150%; opacity: 0; }
+}
+
+@keyframes veil-fade {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes seal-land {
+  0%, 50% { transform: translate(0, 0) scale(1); }
+  94%, 100% { transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--k, 1)); }
+}
+
+@keyframes seal-fade {
+  0%, 52% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.82); opacity: 0; }
+}
+
+@keyframes seal-still {
+  0%, 50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wreath-in {
+  from { opacity: 0; transform: rotate(-26deg) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ignite {
+  from { opacity: 0; }
+  60% { opacity: 1; filter: brightness(1.5); }
+  to { opacity: 1; filter: none; }
+}
+
+@keyframes halo {
+  from { opacity: 0; transform: scale(0.6); }
+  55% { opacity: 1; transform: scale(1.12); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes twinkle {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* El sello del frontispicio aparece justo cuando el del velo se posa encima. */
+.js.is-concealing .frontispiece .seal {
+  animation: arrive var(--reveal) steps(1, end) both;
+}
+
+.js.is-concealing.is-gentle .frontispiece .seal {
+  animation: none;
+}
+
+@keyframes arrive {
+  0%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    transition: none;
+  }
+
+  .concealment.run .seal *,
+  .concealment.run .veil-layer .constellation {
+    animation: none !important;
+  }
+
+  .concealment.run .veil-layer {
+    animation-name: veil-fade !important;
+  }
+
+  .concealment.run .veil-seal {
+    animation-name: seal-still !important;
+  }
+
+  .js.is-concealing .frontispiece .seal {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .concealment {
+    display: none !important;
+  }
+
+  .skip,
+  .replay {
+    border: 1px solid ButtonText;
+  }
+}

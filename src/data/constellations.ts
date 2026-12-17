@@ -18,3 +18,32 @@ export const HERO_CONSTELLATIONS: readonly (readonly (readonly [number, number])
     [210, 656],
   ],
 ];
+
+export const VEIL_CONSTELLATIONS: readonly (readonly (readonly [number, number])[])[] = [
+  [
+    [140, 120],
+    [220, 170],
+    [300, 150],
+    [360, 220],
+    [330, 300],
+  ],
+  [
+    [880, 110],
+    [950, 90],
+    [1030, 140],
+    [1090, 120],
+  ],
+  [
+    [160, 600],
+    [240, 560],
+    [320, 610],
+    [300, 690],
+  ],
+  [
+    [900, 620],
+    [980, 580],
+    [1060, 640],
+    [1010, 700],
+    [930, 690],
+  ],
+];

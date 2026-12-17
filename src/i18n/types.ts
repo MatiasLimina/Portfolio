@@ -4,6 +4,9 @@ export interface Messages {
   readonly 'doc.title': string;
   readonly 'doc.description': string;
   readonly 'skiplink': string;
+  readonly 'c.skip': string;
+  readonly 'c.replay': string;
+  readonly 'c.gentle': string;
   readonly 'nav.label': string;
   readonly 'lang.label': string;
   readonly 'hero.baseLabel': string;

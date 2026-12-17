@@ -1,7 +1,9 @@
 import { createContext, useContext } from 'react';
+import { ConcealmentVeil } from './components/ConcealmentVeil';
 import { EvernightDefs } from './components/EvernightDefs';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { useConcealment } from './hooks/useConcealment';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
 export type BuildMode = 'development' | 'preview' | 'production';
@@ -18,20 +20,32 @@ export function useBuildMode(): BuildMode {
 
 function PortfolioContent() {
   const { messages } = useLanguage();
+  const concealment = useConcealment();
 
   return (
     <>
       <EvernightDefs />
+      <ConcealmentVeil concealment={concealment} />
 
-      <a className="skiplink" href="#main">
-        {messages['skiplink']}
-      </a>
+      {/* Región aria-live fuera del subárbol inert para anunciar movimiento reducido. */}
+      <div id="replay-note" className="sr-only" role="status" aria-live="polite">
+        {concealment.replayNotice}
+      </div>
 
-      <Header />
+      <div
+        className="page-inert-root"
+        inert={concealment.isConcealing ? true : undefined}
+      >
+        <a className="skiplink" href="#main">
+          {messages['skiplink']}
+        </a>
 
-      <main id="main" tabIndex={-1}>
-        <HeroSection />
-      </main>
+        <Header onReplay={concealment.replay} />
+
+        <main id="main" ref={concealment.refs.mainRef} tabIndex={-1}>
+          <HeroSection heroSealRef={concealment.refs.heroSealRef} />
+        </main>
+      </div>
     </>
   );
 }

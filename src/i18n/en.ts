@@ -6,6 +6,9 @@ export const en = {
   'doc.description':
     'Portfolio of Matías Limina, Junior AI Engineer. App Calorías in production and mstack, a multi-agent workflow. Mendoza, Argentina, remote.',
   'skiplink': 'Skip to content',
+  'c.skip': 'Skip',
+  'c.replay': 'Replay reveal',
+  'c.gentle': 'Reduced motion is on: the reveal plays as a short fade.',
   'nav.label': 'Sections',
   'lang.label': 'Language',
   'hero.baseLabel': 'Based in',
