@@ -71,6 +71,14 @@ export function resetPortfolioEnvironment(): void {
   document.title = '';
   ensureMetaDescription();
 
+  for (const script of document.head.querySelectorAll('script[data-sdkn^="@vercel/analytics"]')) {
+    script.remove();
+  }
+  const win = window as unknown as { va?: unknown; vaq?: unknown; vam?: unknown };
+  delete win.va;
+  delete win.vaq;
+  delete win.vam;
+
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     configurable: true,

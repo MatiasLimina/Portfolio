@@ -3,6 +3,8 @@ export type Lang = 'es' | 'en';
 export interface Messages {
   readonly 'doc.title': string;
   readonly 'doc.description': string;
+  readonly 'og.locale': string;
+  readonly 'og.imageAlt': string;
   readonly 'skiplink': string;
   readonly 'nav.label': string;
   readonly 'lang.label': string;

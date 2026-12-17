@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { createContext, useContext } from 'react';
 import { EvernightDefs } from './components/EvernightDefs';
 import { Header } from './components/Header';
@@ -42,6 +43,7 @@ export function App({ buildMode = __BUILD_MODE__ }: AppProps) {
       <LanguageProvider>
         <PortfolioContent />
       </LanguageProvider>
+      {buildMode === 'production' && <Analytics mode="production" />}
     </BuildModeContext.Provider>
   );
 }

@@ -5,6 +5,9 @@ export const en = {
   'doc.title': 'Matías Limina, Junior AI Engineer',
   'doc.description':
     'Portfolio of Matías Limina, Junior AI Engineer. App Calorías in production and mstack, a multi-agent workflow. Mendoza, Argentina, remote.',
+  'og.locale': 'en_US',
+  'og.imageAlt':
+    'Matías Limina, Junior AI Engineer. App Calorías in production and mstack, on an Evernight indigo canvas with a crimson eclipse seal.',
   'skiplink': 'Skip to content',
   'nav.label': 'Sections',
   'lang.label': 'Language',
