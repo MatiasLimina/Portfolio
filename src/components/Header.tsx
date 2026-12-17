@@ -1,9 +1,15 @@
+import { useBuildMode } from '../App';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Messages } from '../i18n/types';
+import { ReplayButton } from './ReplayButton';
 
 interface NavItem {
   readonly href: string;
   readonly labelKey: keyof Messages;
+}
+
+interface HeaderProps {
+  readonly onReplay?: (triggerEl: HTMLElement | null) => void;
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
@@ -11,8 +17,9 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: '#capacidades', labelKey: 'nav.skills' },
 ];
 
-export function Header() {
+export function Header({ onReplay }: HeaderProps) {
   const { lang, messages, setLang } = useLanguage();
+  const buildMode = useBuildMode();
 
   return (
     <header className="running-head">
@@ -48,6 +55,9 @@ export function Header() {
               EN
             </button>
           </div>
+          {buildMode !== 'production' && onReplay ? (
+            <ReplayButton hideLabelOnMobile onReplay={onReplay} />
+          ) : null}
         </div>
       </div>
     </header>
