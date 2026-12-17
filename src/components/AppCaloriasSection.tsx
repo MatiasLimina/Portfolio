@@ -4,6 +4,7 @@ import { URLS } from '../data/urls';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Messages } from '../i18n/types';
 import { AppCaloriasPhone } from './AppCaloriasPhone';
+import { HowItsMadeBand } from './HowItsMadeBand';
 
 interface CapabilityDefinition {
   readonly id: string;
@@ -155,6 +156,8 @@ export function AppCaloriasSection() {
             </ul>
           </div>
         </div>
+
+        <HowItsMadeBand />
       </div>
     </section>
   );
