@@ -314,7 +314,8 @@ describe('Vercel Web Analytics (cookie-free, production only)', () => {
     expect(analyticsScript?.getAttribute('src')).toBe('/_vercel/insights/script.js');
     expect(analyticsScript?.defer).toBe(true);
     expect(document.cookie).toBe('');
-    expect(screen.queryByText(/cookie/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByText(/aceptar cookies|accept cookies|cookie consent|consentimiento/i)).not.toBeInTheDocument();
   });
 
   it('omits Vercel Web Analytics in development and preview modes', () => {
