@@ -7,7 +7,7 @@ import {
 } from '../lib/concealmentPolicy';
 
 export interface ConcealmentRefs {
-  readonly overlayRef: RefObject<HTMLDivElement | null>;
+  readonly veilRef: RefObject<HTMLDivElement | null>;
   readonly heroSealRef: RefObject<SVGSVGElement | null>;
   readonly skipBtnRef: RefObject<HTMLButtonElement | null>;
   readonly mainRef: RefObject<HTMLElement | null>;
@@ -41,7 +41,7 @@ function getReduceMQ(): MediaQueryList | null {
 export function useConcealment(): ConcealmentState {
   const { messages, langVersion } = useLanguage();
 
-  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const veilRef = useRef<HTMLDivElement | null>(null);
   const heroSealRef = useRef<SVGSVGElement | null>(null);
   const skipBtnRef = useRef<HTMLButtonElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
@@ -54,7 +54,7 @@ export function useConcealment(): ConcealmentState {
 
   const isConcealingRef = useRef<boolean>(initialPolicy.shouldConceal);
   const returnFocusRef = useRef<HTMLElement | null>(null);
-  const focusSkipOnOpenRef = useRef(false);
+  const focusSkipOnOpenRef = useRef<boolean>(initialPolicy.shouldConceal);
   const shouldRestoreFocusRef = useRef(false);
   const safetyTimerRef = useRef<number | null>(null);
   const prevLangVersionRef = useRef<number>(langVersion);
@@ -72,8 +72,8 @@ export function useConcealment(): ConcealmentState {
 
   const aim = useCallback(() => {
     const heroSeal = heroSealRef.current;
-    const overlay = overlayRef.current;
-    const veilSeal = overlay?.querySelector('.veil-seal') as HTMLElement | null;
+    const veil = veilRef.current;
+    const veilSeal = veil?.querySelector('.veil-seal') as HTMLElement | null;
     if (!heroSeal || !veilSeal) {
       setLands(false);
       return;
@@ -176,14 +176,7 @@ export function useConcealment(): ConcealmentState {
       }
     };
 
-    const onHashChange = (): void => {
-      if (window.location.hash === '#revealed') {
-        finish();
-      }
-    };
-
     document.addEventListener('keydown', onKeyDown);
-    window.addEventListener('hashchange', onHashChange);
 
     return () => {
       cancelled = true;
@@ -192,7 +185,6 @@ export function useConcealment(): ConcealmentState {
         safetyTimerRef.current = null;
       }
       document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('hashchange', onHashChange);
     };
   }, [isConcealing, isGentle, runKey, aim, finish]);
 
@@ -244,7 +236,7 @@ export function useConcealment(): ConcealmentState {
     replayNotice,
     aimStyle,
     refs: {
-      overlayRef,
+      veilRef,
       heroSealRef,
       skipBtnRef,
       mainRef,

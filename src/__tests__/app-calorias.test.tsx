@@ -116,7 +116,9 @@ describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
     const allCaps = [capVoz, capCodigo, capFoto, capVeloz, capProgreso];
     for (const btn of allCaps) {
       expect(btn).toHaveAttribute('aria-pressed', 'false');
+      expect(btn).toHaveAttribute('aria-controls', 'telefono');
     }
+    expect(section.querySelector('figure#telefono.phone-stage')).not.toBeNull();
 
     await user.click(capVoz);
     expect(capVoz).toHaveAttribute('aria-pressed', 'true');

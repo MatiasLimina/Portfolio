@@ -1,5 +1,6 @@
-export const REVEALED_STORAGE_KEY = 'ml-revealed';
-export const REVEALED_STORAGE_VALUE = '1';
+import { REVEALED_STORAGE_KEY, REVEALED_STORAGE_VALUE } from './htmlFragments';
+
+export { REVEALED_STORAGE_KEY, REVEALED_STORAGE_VALUE };
 
 export interface ConcealmentDecision {
   readonly shouldConceal: boolean;
@@ -8,7 +9,6 @@ export interface ConcealmentDecision {
 
 export interface ConcealmentEnv {
   readonly search: string;
-  readonly hash: string;
   readonly forcedColors: boolean;
   readonly reducedMotion: boolean;
   readonly hasSeenReveal: boolean;
@@ -20,7 +20,7 @@ export function evaluateConcealmentPolicy(env: ConcealmentEnv): ConcealmentDecis
   }
 
   const params = new URLSearchParams(env.search);
-  if (params.get('revealed') === '1' || env.hash === '#revealed') {
+  if (params.get('revealed') === '1') {
     return { shouldConceal: false, isGentle: false };
   }
 
@@ -63,7 +63,6 @@ export function resolveConcealmentPolicy(): ConcealmentDecision {
 
   return evaluateConcealmentPolicy({
     search: window.location.search,
-    hash: window.location.hash,
     forcedColors,
     reducedMotion,
     hasSeenReveal: readHasSeenReveal(),

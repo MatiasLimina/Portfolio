@@ -36,7 +36,17 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
   it('renders three CV-aligned capability groups in ES and EN with no unbacked technology claims', async () => {
     const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
     const section = document.getElementById('capacidades')!;
-    const forbiddenClaims = ['MongoDB', 'Java 21', 'MySQL', 'PL/pgSQL', 'SQLite'];
+    const forbiddenClaims = [
+      'MongoDB',
+      'Java 21',
+      'MySQL',
+      'PL/pgSQL',
+      'SQLite',
+      'SQLModel',
+      'SQLAlchemy',
+      'Pydantic',
+      'Tailwind',
+    ];
 
     const assertBackedGroupContent = (
       headings: readonly [string, string, string],
@@ -69,8 +79,6 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
         /GitHub Actions/i,
         /Python 3\.12\+/i,
         /FastAPI/i,
-        /SQLModel\/SQLAlchemy async/i,
-        /Pydantic v2/i,
         /PostgreSQL 16/i,
         /Alembic/i,
         /SELECT \.\.\. FOR UPDATE/,
@@ -79,7 +87,6 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
         /TypeScript/i,
         /React 19/i,
         /Vite/i,
-        /Tailwind CSS v4/i,
         /Expo \/ React Native/i,
         /Kotlin/i,
         /Dexie\/IndexedDB/i,
@@ -108,8 +115,6 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
         /GitHub Actions/i,
         /Python 3\.12\+/i,
         /FastAPI/i,
-        /async SQLModel\/SQLAlchemy/i,
-        /Pydantic v2/i,
         /PostgreSQL 16/i,
         /Alembic/i,
         /SELECT \.\.\. FOR UPDATE/,
@@ -118,7 +123,6 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
         /TypeScript/i,
         /React 19/i,
         /Vite/i,
-        /Tailwind CSS v4/i,
         /Expo \/ React Native/i,
         /Kotlin/i,
         /Dexie\/IndexedDB/i,

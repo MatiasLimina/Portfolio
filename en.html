@@ -32,48 +32,10 @@
     />
     <meta name="twitter:image" content="/og-en.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add('js');
-        var forced = window.matchMedia && matchMedia('(forced-colors: active)').matches;
-        if (forced) return;
-        var revealed = /[?&]revealed=1(?:&|$)/.test(location.search) || location.hash === '#revealed';
-        if (revealed) return;
-        var intro = /[?&]intro=1(?:&|$)/.test(location.search);
-        var seen = false;
-        try {
-          seen = localStorage.getItem('ml-revealed') === '1';
-        } catch (e) {}
-        if (!intro && seen) return;
-        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        d.classList.add('is-concealing', 'is-first');
-        if (reduced) d.classList.add('is-gentle');
-      })();
-    </script>
+    <!-- CONCEALMENT_PRE_PAINT -->
   </head>
   <body>
-    <noscript>
-      <main style="max-width:720px;margin:48px auto;padding:0 24px;color:#ECECF4;font-family:system-ui,sans-serif;line-height:1.6;">
-        <h1 style="margin:0 0 8px;font-size:2.2rem;">Matías Limina</h1>
-        <p style="margin:0 0 8px;font-weight:600;">Junior AI Engineer</p>
-        <p style="margin:0 0 16px;color:#9AA3BC;">Python/FastAPI, PostgreSQL, TypeScript/React and multi-agent workflows. Mendoza, Argentina (UTC−3), remote. Native Spanish, English B2.</p>
-        <p style="margin:0 0 16px;">
-          <a href="https://app-calorias-personal.vercel.app/" style="color:#CCF2FF;">App Calorías, live</a> |
-          <a href="https://github.com/MatiasLimina" style="color:#ECECF4;">GitHub</a> |
-          <a href="https://www.linkedin.com/in/matias-nicolas-limina-nu%C3%B1ez-363699216" style="color:#ECECF4;">LinkedIn</a> |
-          <a href="mailto:matiaslimina@gmail.com" style="color:#ECECF4;">matiaslimina@gmail.com</a>
-        </p>
-        <h2 style="margin:24px 0 8px;font-size:1.25rem;">Projects</h2>
-        <ul>
-          <li><a href="https://github.com/MatiasLimina/mstack" style="color:#ECECF4;">mstack</a> (54 merged PRs across 74 closed issues, 20 skills)</li>
-          <li><a href="https://github.com/MatiasLimina/StickerCreator" style="color:#ECECF4;">StickerCreator</a> (native Android app with Expo, React Native and Kotlin)</li>
-          <li><a href="https://github.com/MatiasLimina/TPI-SDD-y-activeStack" style="color:#ECECF4;">Dental Appointment System</a> (FastAPI + React/TS + TDD)</li>
-          <li><a href="https://github.com/MatiasLimina/Integrador_Prog3" style="color:#ECECF4;">Full-Stack Web Bookstore</a> (FastAPI, PostgreSQL, Nginx, Docker)</li>
-          <li><a href="https://github.com/MatiasLimina/TP-Taller-mecanico" style="color:#ECECF4;">Auto Repair Shop, async REST API</a> (UTN, Tech Lead)</li>
-        </ul>
-      </main>
-    </noscript>
+    <!-- NOSCRIPT_FALLBACK -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

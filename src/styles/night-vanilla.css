@@ -50,8 +50,8 @@
 }
 
 /* Tres planos con desvanecido superior sin costura */
-.flora {
-  display: block;
+.nv-threshold-wide,
+.nv-threshold-narrow {
   width: 100%;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(
@@ -70,11 +70,12 @@
   );
 }
 
-.flora-wide {
+.nv-threshold-wide {
+  display: block;
   height: clamp(190px, 21vw, 276px);
 }
 
-.flora-narrow {
+.nv-threshold-narrow {
   display: none;
   height: auto;
   aspect-ratio: 400 / 296;
@@ -91,11 +92,11 @@
 }
 
 @media (max-width: 640px) {
-  .flora-wide {
+  .nv-threshold-wide {
     display: none;
   }
 
-  .flora-narrow {
+  .nv-threshold-narrow {
     display: block;
   }
 }

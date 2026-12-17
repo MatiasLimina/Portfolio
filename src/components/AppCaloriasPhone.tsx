@@ -13,6 +13,7 @@ import {
 } from '../data/appCaloriasCapture';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Messages } from '../i18n/types';
+import { resolveWrapKeyIndex } from '../lib/phoneTrend';
 import { PhoneWeightTrend } from './PhoneWeightTrend';
 
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
@@ -80,17 +81,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
   }, [moreOpen]);
 
   const handleTabKeyDown = (index: number, event: KeyboardEvent<HTMLButtonElement>) => {
-    let nextIndex = -1;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      nextIndex = (index + 1) % TAB_ORDER.length;
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      nextIndex = (index - 1 + TAB_ORDER.length) % TAB_ORDER.length;
-    } else if (event.key === 'Home') {
-      nextIndex = 0;
-    } else if (event.key === 'End') {
-      nextIndex = TAB_ORDER.length - 1;
-    }
-    if (nextIndex < 0) return;
+    const nextIndex = resolveWrapKeyIndex(event.key, index, TAB_ORDER.length);
+    if (nextIndex === null) return;
 
     event.preventDefault();
     const targetTab = TAB_ORDER[nextIndex].id;
@@ -137,8 +129,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
   const activeAgregarView = activeTab === 'agregar' && activeFlow !== '' ? activeFlow : 'main';
 
   return (
-    <figure ref={figureRef} className="device" id="device" aria-labelledby="device-cap">
-      <div className="device-tabs" role="tablist" aria-label={messages['cal.controls.tabsLabel']}>
+    <figure ref={figureRef} className="phone-stage" id="telefono" aria-labelledby="telefono-cap">
+      <div className="phone-tabs" role="tablist" aria-label={messages['cal.controls.tabsLabel']}>
         {TAB_ORDER.map((tab, index) => {
           const selected = activeTab === tab.id;
           return (
@@ -162,7 +154,7 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
         })}
       </div>
 
-      <div className="device-flows" role="group" aria-label={messages['cal.controls.flowsLabel']}>
+      <div className="phone-flows" role="group" aria-label={messages['cal.controls.flowsLabel']}>
         {FLOW_ORDER.map((flow) => {
           const pressed = activeTab === 'agregar' && activeFlow === flow.id;
           return (
@@ -732,7 +724,7 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
         </div>
       </div>
 
-      <figcaption id="device-cap">{messages['cal.controls.caption']}</figcaption>
+      <figcaption id="telefono-cap">{messages['cal.controls.caption']}</figcaption>
     </figure>
   );
 }

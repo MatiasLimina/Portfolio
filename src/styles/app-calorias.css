@@ -34,8 +34,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
   grid-template-areas:
-    "intro device"
-    "caps device";
+    "intro phone"
+    "caps phone";
   column-gap: clamp(32px, 4.5vw, 68px);
   align-items: start;
 }
@@ -49,8 +49,8 @@
   margin-top: 30px;
 }
 
-.device {
-  grid-area: device;
+.phone-stage {
+  grid-area: phone;
   align-self: start;
   position: sticky;
   top: 84px;
@@ -142,7 +142,7 @@
 }
 
 /* ---------- Controles externos del Teléfono ---------- */
-.device-tabs {
+.phone-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -150,7 +150,7 @@
   margin-bottom: 10px;
 }
 
-.device-tabs [role="tab"] {
+.phone-tabs [role="tab"] {
   cursor: pointer;
   border: 1px solid var(--hairline-strong);
   background: transparent;
@@ -164,18 +164,18 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.device-tabs [role="tab"]:hover {
+.phone-tabs [role="tab"]:hover {
   color: var(--starink);
   border-color: rgba(122, 216, 247, 0.5);
 }
 
-.device-tabs [role="tab"][aria-selected="true"] {
+.phone-tabs [role="tab"][aria-selected="true"] {
   background: var(--starink);
   border-color: var(--starink);
   color: var(--veil);
 }
 
-.device-flows {
+.phone-flows {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -184,7 +184,7 @@
   margin-bottom: 16px;
 }
 
-.device-flows button {
+.phone-flows button {
   cursor: pointer;
   border: 0;
   background: rgba(122, 216, 247, 0.08);
@@ -199,17 +199,17 @@
   transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
-.device-flows button:hover {
+.phone-flows button:hover {
   box-shadow: inset 0 0 0 1px rgba(122, 216, 247, 0.55);
 }
 
-.device-flows button[aria-pressed="true"] {
+.phone-flows button[aria-pressed="true"] {
   background: rgba(122, 216, 247, 0.2);
   box-shadow: inset 0 0 0 1px rgba(204, 242, 255, 0.72);
   color: #FFFFFF;
 }
 
-.device figcaption {
+.phone-stage figcaption {
   margin: 16px auto 0;
   max-width: 34ch;
   text-align: center;
@@ -1390,11 +1390,11 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "intro"
-      "device"
+      "phone"
       "caps";
   }
 
-  .device {
+  .phone-stage {
     position: static;
     margin: 30px 0 0;
   }
@@ -1436,24 +1436,24 @@
     line-height: 1.5;
   }
 
-  .device {
+  .phone-stage {
     margin-top: 24px;
   }
 
-  .device-tabs {
+  .phone-tabs {
     gap: 5px;
   }
 
-  .device-tabs [role="tab"] {
+  .phone-tabs [role="tab"] {
     padding: 7px 10px;
     font-size: 12.5px;
   }
 
-  .device-flows {
+  .phone-flows {
     gap: 6px;
   }
 
-  .device-flows button {
+  .phone-flows button {
     font-size: 13px;
     padding: 6px 10px;
   }
@@ -1463,7 +1463,7 @@
     font-size: 14.2px;
   }
 
-  .device figcaption {
+  .phone-stage figcaption {
     max-width: none;
     font-size: 16.5px;
     margin-top: 12px;
@@ -1478,15 +1478,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cap-btn,
-  .device-tabs [role="tab"],
-  .device-flows button {
+  .phone-tabs [role="tab"],
+  .phone-flows button {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
-  .device-tabs [role="tab"][aria-selected="true"],
-  .device-flows button[aria-pressed="true"] {
+  .phone-tabs [role="tab"][aria-selected="true"],
+  .phone-flows button[aria-pressed="true"] {
     border: 1px solid Highlight;
   }
 

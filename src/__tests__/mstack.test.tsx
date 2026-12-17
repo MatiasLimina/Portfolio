@@ -80,6 +80,7 @@ describe('mstack section (Seam 1)', () => {
     expect(section).toHaveTextContent(/Security Council/i);
     expect(section).toHaveTextContent(/gates por riesgo/i);
     expect(section).toHaveTextContent(/propio workflow/i);
+    expect(section).toHaveTextContent(/CI en GitHub Actions/i);
 
     // Metrics from METRICS.mstack (54 merged PRs, 74 closed issues, 20 skills)
     const metricsEs = inSection.getByRole('list', { name: 'Cifras de mstack' });
@@ -113,6 +114,7 @@ describe('mstack section (Seam 1)', () => {
     expect(section).toHaveTextContent(/Security Council/i);
     expect(section).toHaveTextContent(/risk-based.*gates|governance gates/i);
     expect(section).toHaveTextContent(/own workflow/i);
+    expect(section).toHaveTextContent(/GitHub Actions CI/i);
 
     // Metrics in EN
     const metricsEn = inSection.getByRole('list', { name: 'mstack metrics' });

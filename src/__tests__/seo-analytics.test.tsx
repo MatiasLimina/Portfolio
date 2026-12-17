@@ -2,6 +2,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { METRICS } from '../data/metrics';
+import { PORTFOLIO_EMAIL, URLS } from '../data/urls';
+import {
+  injectHtmlFragments,
+  PRE_PAINT_CONCEALMENT_SCRIPT,
+  renderNoscriptHtml,
+} from '../lib/htmlFragments';
 import { applyAbsoluteSocialUrls, resolveSocialOrigin } from '../lib/socialMeta';
 import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
 
@@ -166,6 +173,44 @@ describe('Static Open Graph & Twitter metadata in ES and EN entrypoints', () => 
     expect(getMetaContent(previewEnDoc, 'meta[name="twitter:image"]')).toBe(
       'https://preview.vercel.app/og-en.png',
     );
+  });
+
+  it('injects single-source pre-paint script and dynamic <noscript> metrics/URLs into both ES and EN HTML entrypoints', () => {
+    const { raw: rawEs } = parseHtmlFile('index.html');
+    const { raw: rawEn } = parseHtmlFile('en.html');
+
+    const transformedEs = injectHtmlFragments(rawEs, 'index.html');
+    const transformedEn = injectHtmlFragments(rawEn, 'en.html');
+
+    expect(transformedEs).toContain(PRE_PAINT_CONCEALMENT_SCRIPT);
+    expect(transformedEn).toContain(PRE_PAINT_CONCEALMENT_SCRIPT);
+    expect(transformedEs).toContain(renderNoscriptHtml('es'));
+    expect(transformedEn).toContain(renderNoscriptHtml('en'));
+
+    expect(transformedEs).toContain(
+      `(${METRICS.mstack.mergedPrs} PRs mergeados de ${METRICS.mstack.closedIssues} issues, ${METRICS.mstack.skills} skills)`,
+    );
+    expect(transformedEn).toContain(
+      `(${METRICS.mstack.mergedPrs} merged PRs across ${METRICS.mstack.closedIssues} closed issues, ${METRICS.mstack.skills} skills)`,
+    );
+    expect(transformedEn).toContain('Mechanic Workshop');
+    expect(transformedEn).not.toContain('Auto Repair Shop');
+
+    for (const html of [transformedEs, transformedEn]) {
+      expect(html).toContain(URLS.appCaloriasLive);
+      expect(html).toContain(URLS.mstackRepo);
+      expect(html).toContain(URLS.tallerRepo);
+      expect(html).toContain(PORTFOLIO_EMAIL);
+      expect(html).not.toContain('CONCEALMENT_PRE_PAINT');
+      expect(html).not.toContain('NOSCRIPT_FALLBACK');
+      expect(html).not.toContain('#revealed');
+      for (const fragment of FORBIDDEN_REPO_FRAGMENTS) {
+        expect(html).not.toContain(fragment);
+      }
+      for (const char of FORBIDDEN_TYPOGRAPHY) {
+        expect(html).not.toContain(char);
+      }
+    }
   });
 });
 

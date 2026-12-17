@@ -2,14 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { injectHtmlFragments, PRE_PAINT_CONCEALMENT_SCRIPT } from '../lib/htmlFragments';
 import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
-
-function extractPrePaintScript(): string {
-  const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
-  const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
-  const scriptMatch = headMatch?.[1].match(/<script>([\s\S]*?)<\/script>/i);
-  return scriptMatch?.[1] ?? '';
-}
 
 function runPrePaintScript(env: {
   search?: string;
@@ -18,7 +12,7 @@ function runPrePaintScript(env: {
   forcedColors?: boolean;
   reducedMotion?: boolean;
 }): string[] {
-  const script = extractPrePaintScript();
+  const script = PRE_PAINT_CONCEALMENT_SCRIPT;
   expect(script.trim()).not.toBe('');
 
   const classes = new Set<string>();
@@ -82,13 +76,17 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
   });
 
-  it('forces Revelación with ?intro=1 on repeat visits and skips it with ?revealed=1 or #revealed on Primera visita', () => {
+  it('forces Revelación with ?intro=1 on repeat visits, skips it with ?revealed=1 on Primera visita, and ignores #revealed hash', () => {
     const forced = renderPortfolio({
       url: '/?intro=1',
       storage: { 'ml-revealed': '1' },
     });
     expect(document.documentElement).toHaveClass('is-concealing');
-    expect(screen.getByRole('button', { name: /Saltar/i })).toBeVisible();
+    const forcedSkip = screen.getByRole('button', { name: /Saltar/i });
+    expect(forcedSkip).toBeVisible();
+    expect(forcedSkip).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(document.getElementById('main')).toHaveFocus();
     forced.unmount();
 
     const skippedQuery = renderPortfolio({ url: '/?revealed=1' });
@@ -97,10 +95,11 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(window.localStorage.getItem('ml-revealed')).toBeNull();
     skippedQuery.unmount();
 
-    const skippedHash = renderPortfolio({ url: '/#revealed' });
-    expect(document.documentElement).not.toHaveClass('is-concealing');
-    expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
-    skippedHash.unmount();
+    // #revealed hash is NOT a supported bypass per Spec #1 & ADR-0001
+    const hashIgnored = renderPortfolio({ url: '/#revealed' });
+    expect(document.documentElement).toHaveClass('is-concealing');
+    expect(screen.getByRole('button', { name: /Saltar/i })).toBeVisible();
+    hashIgnored.unmount();
 
     // ?revealed=1 takes precedence over ?intro=1
     renderPortfolio({ url: '/?intro=1&revealed=1' });
@@ -159,13 +158,13 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
   });
 
-  it('decides Concealment before first paint in index.html using the exact priority order and keeps content visible without JS', () => {
+  it('decides Concealment before first paint via PRE_PAINT_CONCEALMENT_SCRIPT using the exact priority order and injects noscript content cleanly', () => {
     // 1. forced-colors beats everything (even ?intro=1)
     expect(runPrePaintScript({ search: '?intro=1', forcedColors: true })).toEqual(['js']);
 
-    // 2. ?revealed=1 and #revealed skip always (even with ?intro=1)
+    // 2. ?revealed=1 skips always (even with ?intro=1); #revealed hash does NOT skip
     expect(runPrePaintScript({ search: '?intro=1&revealed=1' })).toEqual(['js']);
-    expect(runPrePaintScript({ hash: '#revealed' })).toEqual(['js']);
+    expect(runPrePaintScript({ hash: '#revealed' })).toEqual(['js', 'is-concealing', 'is-first']);
 
     // 3. ?intro=1 forces even after prior visit, adding is-gentle under reduced motion
     expect(runPrePaintScript({ search: '?intro=1', storedRevealed: '1' })).toEqual([
@@ -187,15 +186,18 @@ describe('Concealment y Revelación (Seam 1)', () => {
     ]);
     expect(runPrePaintScript({ storedRevealed: '1' })).toEqual(['js']);
 
-    // Without JS: noscript content exists and concealment CSS requires .js.is-concealing
-    const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
-    expect(indexHtml).toContain('<noscript>');
-    expect(indexHtml).toContain('Matías Limina');
+    // Without JS: injected HTML contains pre-paint script and noscript content, and concealment CSS requires .js.is-concealing
+    const rawIndexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
+    const transformedIndex = injectHtmlFragments(rawIndexHtml, 'index.html');
+    expect(transformedIndex).toContain(PRE_PAINT_CONCEALMENT_SCRIPT);
+    expect(transformedIndex).toContain('<noscript>');
+    expect(transformedIndex).toContain('Matías Limina');
+    expect(transformedIndex).not.toContain('#revealed');
     const concealmentCss = readFileSync(resolve(process.cwd(), 'src/styles/concealment.css'), 'utf-8');
     expect(concealmentCss).toContain('.js.is-concealing .concealment');
   });
 
-  it('sets inert, traps Tab on Skip, finishes on Escape, restores focus to #main, and works under StrictMode', async () => {
+  it('moves focus immediately to Skip on Primera visita, sets inert, traps Tab on Skip, finishes on Escape, restores focus to #main, and works under StrictMode', async () => {
     const { container } = renderPortfolio({ strictMode: true });
 
     const inertRoot = container.querySelector('.page-inert-root')!;
@@ -205,6 +207,8 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(inertRoot).toHaveAttribute('inert');
     expect(veil).not.toHaveAttribute('hidden');
     expect(veil).toHaveClass('run');
+    // Immediately focused inside the veil even before pressing Tab
+    expect(skipBtn).toHaveFocus();
 
     fireEvent.keyDown(document, { key: 'Tab' });
     expect(skipBtn).toHaveFocus();
@@ -222,7 +226,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(window.localStorage.getItem('ml-revealed')).toBe('1');
   });
 
-  it('finishes Revelación via backdrop click, veil animationEnd (ignoring bubbled child events), #revealed hashchange, and safety timer', async () => {
+  it('finishes Revelación via backdrop click, veil animationEnd (ignoring bubbled child events), and safety timer', async () => {
     // 1. Backdrop click
     const r1 = renderPortfolio();
     fireEvent.click(document.getElementById('concealment')!);
@@ -247,17 +251,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(window.localStorage.getItem('ml-revealed')).toBe('1');
     r2.unmount();
 
-    // 3. #revealed hashchange
-    const r3 = renderPortfolio();
-    window.history.replaceState(null, '', '/#revealed');
-    fireEvent(window, new HashChangeEvent('hashchange'));
-    await waitFor(() => {
-      expect(document.getElementById('concealment')).toHaveAttribute('hidden');
-    });
-    expect(window.localStorage.getItem('ml-revealed')).toBe('1');
-    r3.unmount();
-
-    // 4. Safety timer fallback (2200ms)
+    // 3. Safety timer fallback (2200ms)
     vi.useFakeTimers();
     try {
       const r4 = renderPortfolio();

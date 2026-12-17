@@ -9,7 +9,7 @@ describe('Night Vanilla en los umbrales (Seam 1)', () => {
     resetPortfolioEnvironment();
   });
 
-  it('renders static Night Vanilla flora thresholds below Hero content and before Contact content with dual framing and 3 depth planes', () => {
+  it('renders static Night Vanilla thresholds below Hero content and before Contact content with dual framing and 3 depth planes', () => {
     renderPortfolio({ navigatorLanguage: 'es-AR' });
 
     const hero = screen.getByRole('region', { name: 'Matías Limina' });
@@ -36,8 +36,8 @@ describe('Night Vanilla en los umbrales (Seam 1)', () => {
     ).toBeTruthy();
 
     for (const threshold of [heroThreshold!, contactThreshold!]) {
-      const wide = threshold.querySelector<SVGSVGElement>('svg.flora.flora-wide');
-      const narrow = threshold.querySelector<SVGSVGElement>('svg.flora.flora-narrow');
+      const wide = threshold.querySelector<SVGSVGElement>('svg.nv-threshold-wide');
+      const narrow = threshold.querySelector<SVGSVGElement>('svg.nv-threshold-narrow');
 
       expect(wide).not.toBeNull();
       expect(narrow).not.toBeNull();
@@ -219,8 +219,9 @@ describe('Night Vanilla en los umbrales (Seam 1)', () => {
 
     // Dual framing switches at max-width: 640px and ignores pointer events
     expect(css).toMatch(/@media\s*\(max-width:\s*640px\)/);
-    expect(css).toContain('.flora-wide');
-    expect(css).toContain('.flora-narrow');
+    expect(css).toContain('.nv-threshold-wide');
+    expect(css).toContain('.nv-threshold-narrow');
+    expect(css).not.toContain('.flora');
     expect(css).toContain('pointer-events: none');
   });
 });

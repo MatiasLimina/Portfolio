@@ -1,13 +1,13 @@
-interface NightVanillaFloraProps {
+interface NightVanillaThresholdProps {
   readonly variant: 'hero' | 'contact';
 }
 
-export function NightVanillaFlora({ variant }: NightVanillaFloraProps) {
+export function NightVanillaThreshold({ variant }: NightVanillaThresholdProps) {
   if (variant === 'hero') {
     return (
       <div className="nv-threshold nv-threshold--hero" data-threshold="hero" aria-hidden="true">
         <svg
-          className="flora flora-wide"
+          className="nv-threshold-wide"
           viewBox="0 -60 1200 320"
           preserveAspectRatio="xMidYMax slice"
           aria-hidden="true"
@@ -174,7 +174,7 @@ export function NightVanillaFlora({ variant }: NightVanillaFloraProps) {
         </svg>
 
         <svg
-          className="flora flora-narrow"
+          className="nv-threshold-narrow"
           viewBox="0 -56 400 296"
           preserveAspectRatio="xMidYMax meet"
           aria-hidden="true"
@@ -274,7 +274,7 @@ export function NightVanillaFlora({ variant }: NightVanillaFloraProps) {
   return (
     <div className="nv-threshold nv-threshold--contact" data-threshold="contact" aria-hidden="true">
       <svg
-        className="flora flora-wide"
+        className="nv-threshold-wide"
         viewBox="0 -60 1200 320"
         preserveAspectRatio="xMidYMax slice"
         aria-hidden="true"
@@ -406,7 +406,7 @@ export function NightVanillaFlora({ variant }: NightVanillaFloraProps) {
       </svg>
 
       <svg
-        className="flora flora-narrow"
+        className="nv-threshold-narrow"
         viewBox="0 -56 400 296"
         preserveAspectRatio="xMidYMax meet"
         aria-hidden="true"

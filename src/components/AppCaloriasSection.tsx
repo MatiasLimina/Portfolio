@@ -65,7 +65,7 @@ export function AppCaloriasSection() {
   const { messages } = useLanguage();
   const [activeTab, setActiveTab] = useState<PhoneTab>('hoy');
   const [activeFlow, setActiveFlow] = useState<PhoneAddFlow>('');
-  const deviceRef = useRef<HTMLElement>(null);
+  const phoneRef = useRef<HTMLElement>(null);
 
   const handleSelect = (tab: PhoneTab, flow: PhoneAddFlow = '') => {
     setActiveTab(tab);
@@ -76,12 +76,12 @@ export function AppCaloriasSection() {
     const isSame = activeTab === tab && activeFlow === flow;
     handleSelect(isSame ? 'hoy' : tab, isSame ? '' : flow);
 
-    const deviceEl = deviceRef.current;
-    if (deviceEl && typeof deviceEl.scrollIntoView === 'function') {
-      const rect = deviceEl.getBoundingClientRect();
+    const phoneEl = phoneRef.current;
+    if (phoneEl && typeof phoneEl.scrollIntoView === 'function') {
+      const rect = phoneEl.getBoundingClientRect();
       if (rect.top < 0 || rect.bottom > window.innerHeight) {
         const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        deviceEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        phoneEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
     }
   };
@@ -123,7 +123,7 @@ export function AppCaloriasSection() {
             activeTab={activeTab}
             activeFlow={activeFlow}
             onSelect={handleSelect}
-            figureRef={deviceRef}
+            figureRef={phoneRef}
           />
 
           <div className="spread-caps">
@@ -136,7 +136,7 @@ export function AppCaloriasSection() {
                     <button
                       type="button"
                       className="cap-btn"
-                      aria-controls="device"
+                      aria-controls="telefono"
                       aria-pressed={pressed}
                       onClick={() => handleCapabilityClick(cap.tab, cap.flow)}
                     >

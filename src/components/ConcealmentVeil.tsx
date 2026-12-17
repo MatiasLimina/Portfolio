@@ -25,7 +25,7 @@ export function ConcealmentVeil({ concealment }: ConcealmentVeilProps) {
 
   return (
     <div
-      ref={refs.overlayRef}
+      ref={refs.veilRef}
       className={classes}
       id="concealment"
       hidden={!isConcealing}

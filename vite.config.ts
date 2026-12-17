@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { injectHtmlFragments } from './src/lib/htmlFragments';
 import { applyAbsoluteSocialUrls, resolveSocialOrigin } from './src/lib/socialMeta';
 
 const ROOT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -17,6 +18,18 @@ function resolveBuildMode(command: 'serve' | 'build'): 'development' | 'preview'
   return 'production';
 }
 
+function htmlFragmentsPlugin(): Plugin {
+  return {
+    name: 'portfolio-html-fragments',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        return injectHtmlFragments(html, ctx.filename);
+      },
+    },
+  };
+}
+
 function socialMetaUrlsPlugin(): Plugin {
   return {
     name: 'portfolio-social-meta-urls',
@@ -28,7 +41,7 @@ function socialMetaUrlsPlugin(): Plugin {
 }
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), socialMetaUrlsPlugin()],
+  plugins: [react(), htmlFragmentsPlugin(), socialMetaUrlsPlugin()],
   build: {
     rollupOptions: {
       input: {

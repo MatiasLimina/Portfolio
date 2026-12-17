@@ -59,11 +59,11 @@ export const en = {
     'Multi-agent workflows (mstack), SDD with OpenSpec, TDD with Vitest and pytest, ADRs and domain glossaries, cross-model review, headless E2E verification, and CI with GitHub Actions.',
   'cap.a2T': 'Backend and data',
   'cap.a2Pre':
-    'Python 3.12+, FastAPI, async SQLModel/SQLAlchemy, Pydantic v2, PostgreSQL 16, and Alembic. Transactional concurrency with ',
+    'Python 3.12+, FastAPI, PostgreSQL 16, and Alembic. Transactional concurrency with ',
   'cap.a2Post': ', database audit triggers, and HttpOnly JWT + RBAC.',
   'cap.a3T': 'Frontend and deployment',
   'cap.a3':
-    'TypeScript, React 19, Vite, and Tailwind CSS v4. Expo / React Native with Kotlin native modules, local-first PWA with Dexie/IndexedDB, Spanish voice input, ZXing WASM, and hand-built SVG charts. Docker, Nginx, Vercel, and Easypanel.',
+    'TypeScript, React 19, and Vite. Expo / React Native with Kotlin native modules, local-first PWA with Dexie/IndexedDB, Spanish voice input, ZXing WASM, and hand-built SVG charts. Docker, Nginx, Vercel, and Easypanel.',
   'edu.title': 'Education',
   'edu.utn': 'UTN, Associate Degree in Programming',
   'edu.utnWhen': 'Expected graduation: July 2027',
@@ -185,7 +185,7 @@ export const en = {
     'Four-tier governance (LOW to CRITICAL) that scales required review with the risk of the domain.',
   'mstack.orig.dogfood.title': 'Built with its own workflow',
   'mstack.orig.dogfood.body':
-    'mstack is designed, tested, reviewed and merged using its own rules end to end.',
+    'mstack is designed, tested with GitHub Actions CI, reviewed and merged using its own rules end to end.',
   'mstack.flow.cap': 'Every change moves through the same five phases.',
   'mstack.flow.verify': 'verify',
   'mstack.flow.aria':
