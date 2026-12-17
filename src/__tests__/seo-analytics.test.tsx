@@ -215,38 +215,47 @@ describe('Static Open Graph & Twitter metadata in ES and EN entrypoints', () => 
 });
 
 describe('Vercel routing and security headers', () => {
-  it('rewrites /?lang=en to /en.html while preserving all security headers', () => {
+  it('routes /?lang=en to /en.html strictly before the filesystem handler while preserving all security headers', () => {
     const raw = readFileSync(resolve(ROOT, 'vercel.json'), 'utf-8');
     const config = JSON.parse(raw) as {
-      rewrites?: Array<{
-        source: string;
+      rewrites?: unknown;
+      headers?: unknown;
+      routes?: Array<{
+        src?: string;
         has?: Array<{ type: string; key: string; value: string }>;
-        destination: string;
-      }>;
-      headers?: Array<{
-        source: string;
-        headers: Array<{ key: string; value: string }>;
+        dest?: string;
+        headers?: Record<string, string>;
+        continue?: boolean;
+        handle?: string;
       }>;
     };
 
-    expect(config.rewrites).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          source: '/',
-          has: [{ type: 'query', key: 'lang', value: 'en' }],
-          destination: '/en.html',
-        }),
-      ]),
-    );
+    // Vercel does not allow mixing `routes` with `rewrites` or `headers`, and `rewrites` runs after filesystem.
+    expect(config.rewrites).toBeUndefined();
+    expect(config.headers).toBeUndefined();
+    const routes = config.routes ?? [];
 
-    const globalHeaders = config.headers?.find((entry) => entry.source === '/(.*)')?.headers ?? [];
-    expect(globalHeaders).toEqual(
-      expect.arrayContaining([
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'X-Frame-Options', value: 'DENY' },
-      ]),
+    const headersIdx = routes.findIndex(
+      (entry) =>
+        entry.src === '/(.*)' &&
+        entry.continue === true &&
+        entry.headers?.['X-Content-Type-Options'] === 'nosniff' &&
+        entry.headers?.['Referrer-Policy'] === 'strict-origin-when-cross-origin' &&
+        entry.headers?.['X-Frame-Options'] === 'DENY',
     );
+    const enRouteIdx = routes.findIndex(
+      (entry) =>
+        entry.src === '^/$' &&
+        entry.dest === '/en.html' &&
+        entry.has?.some((h) => h.type === 'query' && h.key === 'lang' && h.value === 'en'),
+    );
+    const filesystemIdx = routes.findIndex((entry) => entry.handle === 'filesystem');
+
+    expect(headersIdx).toBeGreaterThanOrEqual(0);
+    expect(enRouteIdx).toBeGreaterThanOrEqual(0);
+    expect(filesystemIdx).toBeGreaterThanOrEqual(0);
+    expect(headersIdx).toBeLessThan(enRouteIdx);
+    expect(enRouteIdx).toBeLessThan(filesystemIdx);
   });
 });
 
