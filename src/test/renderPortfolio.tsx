@@ -138,6 +138,8 @@ export function renderPortfolio(options: RenderPortfolioOptions = {}): RenderPor
     value: createMatchMedia(reducedMotion, forcedColors),
   });
 
+  const user = userEvent.setup();
+
   if (clipboard) {
     Object.defineProperty(window, 'isSecureContext', {
       configurable: true,
@@ -163,6 +165,6 @@ export function renderPortfolio(options: RenderPortfolioOptions = {}): RenderPor
   const result = render(ui);
   return {
     ...result,
-    user: userEvent.setup(),
+    user,
   };
 }

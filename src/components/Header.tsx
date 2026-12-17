@@ -15,6 +15,7 @@ interface HeaderProps {
 const NAV_ITEMS: readonly NavItem[] = [
   { href: '#proyectos', labelKey: 'nav.projects' },
   { href: '#capacidades', labelKey: 'nav.skills' },
+  { href: '#contacto', labelKey: 'nav.contact' },
 ];
 
 export function Header({ onReplay }: HeaderProps) {

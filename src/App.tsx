@@ -1,11 +1,14 @@
 import { createContext, useContext } from 'react';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ConcealmentVeil } from './components/ConcealmentVeil';
+import { ContactSection } from './components/ContactSection';
 import { EvernightDefs } from './components/EvernightDefs';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { useConcealment } from './hooks/useConcealment';
+import { useCopyEmail } from './hooks/useCopyEmail';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
 export type BuildMode = 'development' | 'preview' | 'production';
@@ -23,6 +26,7 @@ export function useBuildMode(): BuildMode {
 function PortfolioContent() {
   const { messages } = useLanguage();
   const concealment = useConcealment();
+  const copyEmail = useCopyEmail();
 
   return (
     <>
@@ -42,13 +46,31 @@ function PortfolioContent() {
           {messages['skiplink']}
         </a>
 
+        <div className="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true">
+          {copyEmail.announcement}
+        </div>
+
         <Header onReplay={concealment.replay} />
 
         <main id="main" ref={concealment.refs.mainRef} tabIndex={-1}>
-          <HeroSection heroSealRef={concealment.refs.heroSealRef} />
+          <HeroSection
+            heroSealRef={concealment.refs.heroSealRef}
+            copyFeedback={copyEmail.feedbackSource === 'hero' ? copyEmail.feedbackMessage : ''}
+            onCopyEmail={() => {
+              void copyEmail.copy('hero');
+            }}
+          />
           <ProjectsSection />
           <CapabilitiesSection />
+          <ContactSection
+            copyFeedback={copyEmail.feedbackSource === 'contact' ? copyEmail.feedbackMessage : ''}
+            onCopyEmail={() => {
+              void copyEmail.copy('contact');
+            }}
+          />
         </main>
+
+        <Footer />
       </div>
     </>
   );

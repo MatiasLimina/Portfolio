@@ -10,6 +10,7 @@ export interface Messages {
   readonly 'nav.label': string;
   readonly 'nav.projects': string;
   readonly 'nav.skills': string;
+  readonly 'nav.contact': string;
   readonly 'lang.label': string;
   readonly 'hero.baseLabel': string;
   readonly 'hero.base': string;
@@ -57,4 +58,11 @@ export interface Messages {
   readonly 'edu.exp': string;
   readonly 'edu.langT': string;
   readonly 'edu.lang': string;
+  readonly 'copy.btn': string;
+  readonly 'copy.ok': string;
+  readonly 'copy.fail': string;
+  readonly 'cv.download': string;
+  readonly 'contact.title': string;
+  readonly 'contact.lead': string;
+  readonly 'contact.app': string;
 }

@@ -1,4 +1,5 @@
 import { METRICS } from '../data/metrics';
+import { PORTFOLIO_EMAIL } from '../data/urls';
 import type { Messages } from './types';
 
 export const es = {
@@ -12,6 +13,7 @@ export const es = {
   'nav.label': 'Secciones',
   'nav.projects': 'Proyectos',
   'nav.skills': 'Capacidades',
+  'nav.contact': 'Contacto',
   'lang.label': 'Idioma',
   'hero.baseLabel': 'Base',
   'hero.base': 'Mendoza, Argentina (UTC−3)',
@@ -67,4 +69,12 @@ export const es = {
     'Mantenimiento residencial autónomo (2020–2025), data entry en sector salud (2020–2021) y reparto independiente (2026–presente).',
   'edu.langT': 'Idiomas',
   'edu.lang': 'Español nativo e inglés B2',
+  'copy.btn': 'Copiar email',
+  'copy.ok': 'Email copiado al portapapeles',
+  'copy.fail': `No se pudo copiar. El email es ${PORTFOLIO_EMAIL}`,
+  'cv.download': 'Descargar CV (inglés)',
+  'contact.title': 'Contacto',
+  'contact.lead':
+    'Abierto a posiciones Junior AI Engineer y full-stack, en remoto. El email es la vía más rápida.',
+  'contact.app': 'App Calorías en producción',
 } as const satisfies Messages;

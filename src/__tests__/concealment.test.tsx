@@ -115,7 +115,8 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(screen.getByRole('button', { name: /Saltar/i })).toBeVisible();
 
     const inertRoot = first.container.querySelector('.page-inert-root')!;
-    const liveRegion = screen.getByRole('status');
+    const liveRegion = document.getElementById('replay-note')!;
+    expect(liveRegion).toHaveAttribute('role', 'status');
     expect(inertRoot.contains(liveRegion)).toBe(false);
     expect(liveRegion).toHaveTextContent(/Movimiento reducido activo/i);
 
@@ -144,7 +145,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
     });
     expect(document.documentElement).toHaveClass('is-concealing', 'is-gentle');
     expect(screen.getByRole('button', { name: /Skip/i })).toBeVisible();
-    expect(screen.getByRole('status')).toHaveTextContent(/Reduced motion is on/i);
+    expect(document.getElementById('replay-note')).toHaveTextContent(/Reduced motion is on/i);
   });
 
   it('never shows the veil under forced-colors: active, even on Primera visita or ?intro=1', () => {
@@ -310,7 +311,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
 
     await preview.user.click(previewReplay);
     expect(document.documentElement).toHaveClass('is-concealing', 'is-gentle');
-    expect(screen.getByRole('status')).toHaveTextContent(/Reduced motion is on/i);
+    expect(document.getElementById('replay-note')).toHaveTextContent(/Reduced motion is on/i);
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() => {
       expect(previewReplay).toHaveFocus();

@@ -1,4 +1,5 @@
 import { METRICS } from '../data/metrics';
+import { PORTFOLIO_EMAIL } from '../data/urls';
 import type { Messages } from './types';
 
 export const en = {
@@ -12,6 +13,7 @@ export const en = {
   'nav.label': 'Sections',
   'nav.projects': 'Projects',
   'nav.skills': 'Capabilities',
+  'nav.contact': 'Contact',
   'lang.label': 'Language',
   'hero.baseLabel': 'Based in',
   'hero.base': 'Mendoza, Argentina (UTC−3)',
@@ -67,4 +69,12 @@ export const en = {
     'Independent residential maintenance (2020–2025), healthcare data entry (2020–2021), and independent delivery (2026–present).',
   'edu.langT': 'Languages',
   'edu.lang': 'Native Spanish and English B2',
+  'copy.btn': 'Copy email',
+  'copy.ok': 'Email copied to the clipboard',
+  'copy.fail': `Could not copy. The email is ${PORTFOLIO_EMAIL}`,
+  'cv.download': 'Download CV',
+  'contact.title': 'Contact',
+  'contact.lead':
+    'Open to Junior AI Engineer and full-stack roles, remote. Email is the fastest way to reach me.',
+  'contact.app': 'App Calorías in production',
 } as const satisfies Messages;
