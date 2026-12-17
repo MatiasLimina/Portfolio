@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { METRICS_DATE } from '../data/metrics';
 import { URLS } from '../data/urls';
@@ -33,9 +33,16 @@ describe('Portfolio App (Seam 1)', () => {
     expect(skipLink).toHaveAttribute('href', '#main');
     expect(document.getElementById('main')).toBeInTheDocument();
 
-    const liveLink = screen.getByRole('link', { name: /App Calorías en vivo \(abre en una pestaña nueva\)/i });
-    const githubLink = screen.getByRole('link', { name: /GitHub \(abre en una pestaña nueva\)/i });
-    const linkedInLink = screen.getByRole('link', { name: /LinkedIn \(abre en una pestaña nueva\)/i });
+    const hero = screen.getByRole('region', { name: 'Matías Limina' });
+    const liveLink = within(hero).getByRole('link', {
+      name: /App Calorías en vivo \(abre en una pestaña nueva\)/i,
+    });
+    const githubLink = within(hero).getByRole('link', {
+      name: /GitHub \(abre en una pestaña nueva\)/i,
+    });
+    const linkedInLink = within(hero).getByRole('link', {
+      name: /LinkedIn \(abre en una pestaña nueva\)/i,
+    });
 
     expect(liveLink).toHaveAttribute('href', 'https://app-calorias-personal.vercel.app/');
     expect(githubLink).toHaveAttribute('href', 'https://github.com/MatiasLimina');

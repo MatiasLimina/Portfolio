@@ -5,6 +5,7 @@ export interface Messages {
   readonly 'doc.description': string;
   readonly 'skiplink': string;
   readonly 'nav.label': string;
+  readonly 'nav.contact': string;
   readonly 'lang.label': string;
   readonly 'hero.baseLabel': string;
   readonly 'hero.base': string;
@@ -18,4 +19,11 @@ export interface Messages {
   readonly 'hero.proof': string;
   readonly 'hero.live': string;
   readonly 'a11y.newtab': string;
+  readonly 'copy.btn': string;
+  readonly 'copy.ok': string;
+  readonly 'copy.fail': string;
+  readonly 'cv.download': string;
+  readonly 'contact.title': string;
+  readonly 'contact.lead': string;
+  readonly 'contact.app': string;
 }

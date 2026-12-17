@@ -1,0 +1,163 @@
+/* ---------- Copy email & CV controls ---------- */
+.mailrow {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.copy,
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: rgba(14, 18, 32, 0.72);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--silver);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.copy:hover,
+.cv-btn:hover {
+  color: var(--starink);
+  border-color: var(--silver);
+  background: rgba(14, 18, 32, 0.92);
+}
+
+.copy svg,
+.cv-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.copy-note {
+  font-size: 13.5px;
+  color: var(--vanilla-pale);
+  min-height: 1em;
+}
+
+/* ---------- Contacto ---------- */
+#contacto {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(56px, 6vw, 88px);
+  overflow: hidden;
+}
+
+.contact {
+  row-gap: 24px;
+}
+
+.contact-text {
+  grid-column: 3 / span 8;
+  position: relative;
+}
+
+.contact-text::before {
+  content: "";
+  position: absolute;
+  inset: -40px -60px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 30% 50%, rgba(7, 8, 15, 0.92), rgba(7, 8, 15, 0) 72%);
+  pointer-events: none;
+}
+
+.contact-lead {
+  font-size: 19px;
+  color: var(--silver);
+  max-width: 52ch;
+}
+
+.mail-big {
+  display: inline-block;
+  margin-top: 18px;
+  font: 500 clamp(30px, 6vw, 74px)/1.05 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--starink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--eclipse);
+  padding-bottom: 4px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.mail-big:hover {
+  color: #FFFFFF;
+  border-bottom-color: var(--eclipse-glow);
+}
+
+.contact-tools {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.elsewhere {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  list-style: none;
+}
+
+/* ---------- Colophon footer ---------- */
+.colophon-foot {
+  position: relative;
+  padding-block: 16px 32px;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--silver);
+}
+
+.colophon-foot .folio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.colophon-foot p {
+  max-width: 64ch;
+  font: italic 500 17px/1.4 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--silver);
+}
+
+@media (max-width: 1079px) {
+  .contact-text {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 759px) {
+  .contact-text::before {
+    inset: -30px -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .cv-btn,
+  .mail-big {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .copy,
+  .cv-btn {
+    border: 1px solid ButtonText;
+  }
+}

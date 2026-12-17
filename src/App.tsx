@@ -1,7 +1,10 @@
 import { createContext, useContext } from 'react';
+import { ContactSection } from './components/ContactSection';
 import { EvernightDefs } from './components/EvernightDefs';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { useCopyEmail } from './hooks/useCopyEmail';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
 export type BuildMode = 'development' | 'preview' | 'production';
@@ -18,6 +21,7 @@ export function useBuildMode(): BuildMode {
 
 function PortfolioContent() {
   const { messages } = useLanguage();
+  const copyEmail = useCopyEmail();
 
   return (
     <>
@@ -27,11 +31,28 @@ function PortfolioContent() {
         {messages['skiplink']}
       </a>
 
+      <div className="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true">
+        {copyEmail.announcement}
+      </div>
+
       <Header />
 
       <main id="main" tabIndex={-1}>
-        <HeroSection />
+        <HeroSection
+          copyFeedback={copyEmail.feedbackSource === 'hero' ? copyEmail.feedbackMessage : ''}
+          onCopyEmail={() => {
+            void copyEmail.copy('hero');
+          }}
+        />
+        <ContactSection
+          copyFeedback={copyEmail.feedbackSource === 'contact' ? copyEmail.feedbackMessage : ''}
+          onCopyEmail={() => {
+            void copyEmail.copy('contact');
+          }}
+        />
       </main>
+
+      <Footer />
     </>
   );
 }
