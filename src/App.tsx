@@ -8,6 +8,7 @@ import { EvernightDefs } from './components/EvernightDefs';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { MstackSection } from './components/MstackSection';
 import { NightVanillaDefs } from './components/NightVanillaDefs';
 import { ProjectsSection } from './components/ProjectsSection';
 import { useConcealment } from './hooks/useConcealment';
@@ -65,6 +66,7 @@ function PortfolioContent() {
             }}
           />
           <AppCaloriasSection />
+          <MstackSection />
           <ProjectsSection />
           <CapabilitiesSection />
           <ContactSection

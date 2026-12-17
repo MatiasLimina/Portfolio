@@ -14,6 +14,7 @@ export const es = {
   'c.replay': 'Repetir revelación',
   'c.gentle': 'Movimiento reducido activo: la revelación se reproduce como un fundido breve.',
   'nav.label': 'Secciones',
+  'nav.mstack': 'mstack',
   'nav.projects': 'Proyectos',
   'nav.skills': 'Capacidades',
   'nav.contact': 'Contacto',
@@ -161,4 +162,35 @@ export const es = {
   'layers.l3': 'Datos en Dexie y un restore que recupera el backup sin pisar lo nuevo.',
   'layers.l4T': 'Verificación E2E en Edge headless',
   'layers.l4': 'La PWA recorrida de punta a punta en un navegador real.',
+  'cal.builtWithMstack': 'Construida con mstack',
+  'mstack.meta': 'Open source, MIT',
+  'mstack.lead':
+    'Workflow de ingeniería multi-agente para Claude Code y T3 Code: lleva cada cambio desde la spec hasta los tickets, TDD, verificación y PR.',
+  'mstack.attribution':
+    'La mayoría de las skills son adaptadas de stacks públicos, con crédito a sus autores. Sobre esa base construí piezas propias para controlar calidad y riesgo:',
+  'mstack.metrics.label': 'Cifras de mstack',
+  'mstack.metrics.prs': 'PRs mergeados',
+  'mstack.metrics.issues': 'issues cerrados',
+  'mstack.metrics.skills': 'skills',
+  'mstack.repo': 'Ver repositorio en GitHub',
+  'mstack.orig.title': 'Aportes propios',
+  'mstack.orig.cross.title': 'Revisión cross-model',
+  'mstack.orig.cross.body':
+    'Loop de revisión entre proveedores distintos (Claude + Gemini) hasta llegar a acuerdo sobre el diff.',
+  'mstack.orig.council.title': 'Councils multi-modelo',
+  'mstack.orig.council.body':
+    'Council de tres modelos de proveedores distintos y Security Council dedicado para decisiones y cambios sensibles.',
+  'mstack.orig.gates.title': 'Gates por riesgo',
+  'mstack.orig.gates.body':
+    'Governance de cuatro niveles (LOW a CRITICAL) que escala las revisiones según el impacto del dominio.',
+  'mstack.orig.dogfood.title': 'Construido con su propio workflow',
+  'mstack.orig.dogfood.body':
+    'mstack se diseña, testea, revisa y mergea aplicando sus propias reglas de punta a punta.',
+  'mstack.flow.cap': 'Cada cambio recorre las mismas cinco fases.',
+  'mstack.flow.verify': 'verificación',
+  'mstack.flow.aria':
+    'Órbita de cinco fases, de luna nueva a luna llena: spec, tickets, TDD, verificación y PR',
+  'mstack.gov.label': 'Governance por riesgo',
+  'mstack.gov.aria':
+    'Escala de governance de cuatro niveles de riesgo, de menor a mayor revisión: LOW, MEDIUM, HIGH y CRITICAL',
 } as const satisfies Messages;
