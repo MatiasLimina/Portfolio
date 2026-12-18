@@ -575,6 +575,7 @@ export async function runSmokeE2e(argv = process.argv.slice(2), env = process.en
         origin: baseUrl,
         width: 1440,
         height: 900,
+        lang: 'es',
       });
     },
     async run(resources) {

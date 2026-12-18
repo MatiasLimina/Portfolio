@@ -265,7 +265,7 @@ export function buildBrowserArgs({
     args.push('--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage');
   }
 
-  args.push(`--lang=${browserLang}`, `--window-size=${width},${height}`, 'about:blank');
+  args.push(`--lang=${browserLang}`, `--accept-lang=${browserLang}`, `--window-size=${width},${height}`, 'about:blank');
   return args;
 }
 
@@ -572,9 +572,31 @@ export async function openCdpSession(cdpPort) {
   return { cdp, diagnostics };
 }
 
+export async function applyCdpLanguageOverride(cdp, lang = 'es') {
+  const isEn = lang === 'en';
+  const locale = isEn ? 'en-US' : 'es-AR';
+  const acceptLanguage = isEn ? 'en-US,en;q=0.9' : 'es-AR,es;q=0.9';
+  let userAgent = '';
+  try {
+    const version = await cdp.send('Browser.getVersion');
+    userAgent = version?.userAgent || '';
+  } catch {
+    // Fallback to empty string if Browser.getVersion is unavailable
+  }
+  await cdp.send('Emulation.setUserAgentOverride', {
+    userAgent,
+    acceptLanguage,
+  });
+  try {
+    await cdp.send('Emulation.setLocaleOverride', { locale });
+  } catch {
+    // Ignore if locale override is already set or unsupported
+  }
+}
+
 export async function configureCdpViewportAndPermissions(
   cdp,
-  { origin, width = 1440, height = 900, reducedMotion = false },
+  { origin, width = 1440, height = 900, reducedMotion = false, lang },
 ) {
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width,
@@ -582,6 +604,9 @@ export async function configureCdpViewportAndPermissions(
     deviceScaleFactor: 1,
     mobile: width <= 640,
   });
+  if (lang) {
+    await applyCdpLanguageOverride(cdp, lang);
+  }
   try {
     await cdp.send('Browser.grantPermissions', {
       origin,
@@ -611,6 +636,9 @@ export async function configureCdpViewportAndPermissions(
 export async function withCdp(state, fn) {
   const { cdp, diagnostics } = await openCdpSession(state.cdpPort);
   try {
+    if (state.lang) {
+      await applyCdpLanguageOverride(cdp, state.lang);
+    }
     return await fn(cdp, diagnostics);
   } finally {
     cdp.close();

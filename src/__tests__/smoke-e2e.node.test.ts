@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  applyCdpLanguageOverride,
   buildBrowserArgs,
   filterUnexpectedFailedResponses,
   findBrowserExecutable,
@@ -105,6 +106,8 @@ describe('verify-portfolio browser discovery and flags', () => {
     expect(linuxArgs).toContain('--remote-debugging-port=41234');
     expect(linuxArgs).toContain('--remote-debugging-address=127.0.0.1');
     expect(linuxArgs).toContain('--user-data-dir=/tmp/verify-profile');
+    expect(linuxArgs).toContain('--lang=es-AR');
+    expect(linuxArgs).toContain('--accept-lang=es-AR');
     expect(linuxArgs).toContain('--no-sandbox');
     expect(linuxArgs).toContain('--disable-setuid-sandbox');
     expect(linuxArgs).toContain('--disable-dev-shm-usage');
@@ -121,9 +124,44 @@ describe('verify-portfolio browser discovery and flags', () => {
     });
 
     expect(localWinArgs).toContain('--lang=en-US');
+    expect(localWinArgs).toContain('--accept-lang=en-US');
     expect(localWinArgs).toContain('--window-size=1280,720');
     expect(localWinArgs).not.toContain('--no-sandbox');
     expect(localWinArgs).not.toContain('--disable-dev-shm-usage');
+  });
+
+  it('overrides navigator acceptLanguage and locale via CDP for both ES and EN regardless of host OS locale', async () => {
+    const calls: Array<{ method: string; params?: Record<string, unknown> }> = [];
+    const fakeCdp = {
+      async send(method: string, params?: Record<string, unknown>) {
+        calls.push({ method, params });
+        if (method === 'Browser.getVersion') {
+          return { userAgent: 'HeadlessChrome/134.0.0.0' };
+        }
+        return {};
+      },
+    };
+
+    await applyCdpLanguageOverride(fakeCdp, 'es');
+    expect(calls).toEqual([
+      { method: 'Browser.getVersion', params: undefined },
+      {
+        method: 'Emulation.setUserAgentOverride',
+        params: { userAgent: 'HeadlessChrome/134.0.0.0', acceptLanguage: 'es-AR,es;q=0.9' },
+      },
+      { method: 'Emulation.setLocaleOverride', params: { locale: 'es-AR' } },
+    ]);
+
+    calls.length = 0;
+    await applyCdpLanguageOverride(fakeCdp, 'en');
+    expect(calls).toEqual([
+      { method: 'Browser.getVersion', params: undefined },
+      {
+        method: 'Emulation.setUserAgentOverride',
+        params: { userAgent: 'HeadlessChrome/134.0.0.0', acceptLanguage: 'en-US,en;q=0.9' },
+      },
+      { method: 'Emulation.setLocaleOverride', params: { locale: 'en-US' } },
+    ]);
   });
 
   it('ignores only /_vercel/insights/script.js among HTTP >= 400 responses', () => {

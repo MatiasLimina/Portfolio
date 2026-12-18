@@ -28,8 +28,13 @@ export interface FailedResponseEntry {
   readonly expectedLocalVercelAnalytics: boolean;
 }
 
+export interface CdpCommandClient {
+  send(method: string, params?: Record<string, unknown>): Promise<Record<string, unknown>>;
+}
+
 export function findBrowserExecutable(options?: FindBrowserOptions): string;
 export function buildBrowserArgs(options: BuildBrowserArgsOptions): string[];
+export function applyCdpLanguageOverride(cdp: CdpCommandClient, lang?: 'es' | 'en'): Promise<void>;
 export function isExpectedLocalVercelAnalytics(url: string): boolean;
 export function filterUnexpectedFailedResponses(
   responses: readonly FailedResponseEntry[],
