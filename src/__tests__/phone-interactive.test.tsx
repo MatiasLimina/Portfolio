@@ -1,14 +1,15 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { AppCaloriasSection } from '../components/AppCaloriasSection';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('Tendencia 7d interactiva y Completar el día (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
   it('selects a day from either an SVG point or a day button, keeps both synchronized with readout, and announces "<día>: <valor> kg" in a dedicated polite live region', async () => {
-    const { user } = renderPortfolio({ storage: { 'ml-revealed': '1' } });
+    const { user } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);
@@ -61,7 +62,7 @@ describe('Tendencia 7d interactiva y Completar el día (Seam 1)', () => {
   });
 
   it('moves both selection and DOM focus with ArrowRight, ArrowLeft (wrapping both ends), Home, and End', async () => {
-    const { user } = renderPortfolio({ storage: { 'ml-revealed': '1' } });
+    const { user } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);
@@ -108,7 +109,7 @@ describe('Tendencia 7d interactiva y Completar el día (Seam 1)', () => {
   });
 
   it('explicitly marks the 7-day curve as illustrative inside the Phone and in the external caption in ES and EN', async () => {
-    const { user } = renderPortfolio({ storage: { 'ml-revealed': '1' } });
+    const { user, setLang } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);
@@ -126,7 +127,7 @@ describe('Tendencia 7d interactiva y Completar el día (Seam 1)', () => {
     expect(esFigure).toHaveAccessibleName(/Tendencia 7d es ilustrativa/i);
 
     // Switch to EN
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
     const enFigure = inSection.getByRole('figure');
     expect(enFigure).toHaveAccessibleName(/7-day trend curve is illustrative/i);
     expect(enFigure).toHaveAccessibleName(/in Spanish/i);
@@ -137,7 +138,7 @@ describe('Tendencia 7d interactiva y Completar el día (Seam 1)', () => {
   });
 
   it('opens "Completar el día" from Agregar and external pill, returns via "Volver a Agregar", shows prompt, valid JSON, validated totals, sample-data notice, and reconciles math with Hoy', async () => {
-    const { user } = renderPortfolio({ storage: { 'ml-revealed': '1' } });
+    const { user, setLang } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);
@@ -221,7 +222,7 @@ describe('Tendencia 7d interactiva y Completar el día (Seam 1)', () => {
     expect(within(agregarPanel).getByText('Desayuno pan y mermelada')).toBeVisible();
 
     // Open again via external pill in EN
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
     const enFlowsGroup = inSection.getByRole('group', { name: 'Add flows' });
     const enCompletePill = within(enFlowsGroup).getByRole('button', { name: 'Complete the day' });
     await user.click(enCompletePill);

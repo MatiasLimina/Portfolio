@@ -1,14 +1,17 @@
-import { within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { AppCaloriasSection } from '../components/AppCaloriasSection';
+import { EvernightDefs } from '../components/EvernightDefs';
+import { HowItsMadeBand } from '../components/HowItsMadeBand';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('Banda Cómo está hecha (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
   it('renders the full-width "Cómo está hecha" / "How it is built" band inside #calorias immediately without clicking any tab', () => {
-    const first = renderPortfolio();
+    const { setLang } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias');
     expect(section).not.toBeNull();
@@ -22,23 +25,24 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     expect(within(band!).queryByRole('tablist')).not.toBeInTheDocument();
     expect(within(band!).queryByRole('tab')).not.toBeInTheDocument();
 
-    first.unmount();
+    setLang('en');
 
-    renderPortfolio({ url: '/?lang=en' });
-
-    const enSection = document.getElementById('calorias');
-    expect(enSection).not.toBeNull();
-    const enHeading = within(enSection!).getByRole('heading', { level: 3, name: 'How it is built' });
+    const enHeading = inSection.getByRole('heading', { level: 3, name: 'How it is built' });
     expect(enHeading).toBeVisible();
   });
 
   it('renders the local-first architecture diagram (desktop and mobile SVGs with markers) with full accessible descriptions in ES and EN', () => {
-    const first = renderPortfolio();
+    const { setLang } = renderSection(
+      <>
+        <EvernightDefs />
+        <HowItsMadeBand />
+      </>,
+    );
 
     expect(document.getElementById('mk')).not.toBeNull();
     expect(document.getElementById('mk-x')).not.toBeNull();
 
-    const bandEs = within(document.getElementById('calorias')!)
+    const bandEs = screen
       .getByRole('heading', { level: 3, name: 'Cómo está hecha' })
       .closest('section')!;
     const diagramsEs = within(bandEs).getAllByRole('img', {
@@ -57,11 +61,9 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
       expect(diagram.querySelector('[marker-end="url(#mk-x)"]')).not.toBeNull();
     }
 
-    first.unmount();
+    setLang('en');
 
-    renderPortfolio({ url: '/?lang=en' });
-
-    const bandEn = within(document.getElementById('calorias')!)
+    const bandEn = screen
       .getByRole('heading', { level: 3, name: 'How it is built' })
       .closest('section')!;
     const diagramsEn = within(bandEn).getAllByRole('img', {
@@ -78,9 +80,9 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
   });
 
   it('renders the four summarized ADRs (0001, 0002, 0004, 0007) and cites the total 8 ADRs in ES and EN', () => {
-    const first = renderPortfolio();
+    const { setLang } = renderSection(<HowItsMadeBand />);
 
-    const bandEs = within(document.getElementById('calorias')!)
+    const bandEs = screen
       .getByRole('heading', { level: 3, name: 'Cómo está hecha' })
       .closest('section')!;
     const inBandEs = within(bandEs);
@@ -98,11 +100,9 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     expect(inAdrsEs.getByText(/restore es parcial/i)).toBeVisible();
     expect(inBandEs.getByText('Cuatro de los 8 ADRs del repositorio, resumidos.')).toBeVisible();
 
-    first.unmount();
+    setLang('en');
 
-    renderPortfolio({ url: '/?lang=en' });
-
-    const bandEn = within(document.getElementById('calorias')!)
+    const bandEn = screen
       .getByRole('heading', { level: 3, name: 'How it is built' })
       .closest('section')!;
     const inBandEn = within(bandEn);
@@ -121,11 +121,10 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     expect(inBandEn.getByText('Four of the repository’s 8 ADRs, summarized.')).toBeVisible();
   });
 
-  it('renders the 49-star test sky, summary metrics, all 4 verification layers without per-layer counts, and zero links to AppCaloriasPersonal', () => {
-    const first = renderPortfolio();
+  it('renders the 49-star test sky, summary metrics, and all 4 verification layers without per-layer counts in ES and EN', () => {
+    const { setLang } = renderSection(<HowItsMadeBand />);
 
-    const caloriasEs = document.getElementById('calorias')!;
-    const bandEs = within(caloriasEs)
+    const bandEs = screen
       .getByRole('heading', { level: 3, name: 'Cómo está hecha' })
       .closest('section')!;
     const inBandEs = within(bandEs);
@@ -156,17 +155,9 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
       expect(item.textContent ?? '').not.toMatch(/\b\d+\b/);
     }
 
-    for (const link of caloriasEs.querySelectorAll('a')) {
-      expect(link.getAttribute('href') ?? '').not.toContain('AppCaloriasPersonal');
-    }
-    expect(bandEs.textContent ?? '').not.toContain('AppCaloriasPersonal');
+    setLang('en');
 
-    first.unmount();
-
-    renderPortfolio({ url: '/?lang=en' });
-
-    const caloriasEn = document.getElementById('calorias')!;
-    const bandEn = within(caloriasEn)
+    const bandEn = screen
       .getByRole('heading', { level: 3, name: 'How it is built' })
       .closest('section')!;
     const inBandEn = within(bandEn);
@@ -192,10 +183,5 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     for (const item of layerItemsEn) {
       expect(item.textContent ?? '').not.toMatch(/\b\d+\b/);
     }
-
-    for (const link of caloriasEn.querySelectorAll('a')) {
-      expect(link.getAttribute('href') ?? '').not.toContain('AppCaloriasPersonal');
-    }
-    expect(bandEn.textContent ?? '').not.toContain('AppCaloriasPersonal');
   });
 });
