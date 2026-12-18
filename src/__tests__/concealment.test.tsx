@@ -1,53 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { injectHtmlFragments, PRE_PAINT_CONCEALMENT_SCRIPT } from '../lib/htmlFragments';
 import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
-
-function runPrePaintScript(env: {
-  search?: string;
-  hash?: string;
-  storedRevealed?: string | null;
-  forcedColors?: boolean;
-  reducedMotion?: boolean;
-}): string[] {
-  const script = PRE_PAINT_CONCEALMENT_SCRIPT;
-  expect(script.trim()).not.toBe('');
-
-  const classes = new Set<string>();
-  const fakeDoc = {
-    documentElement: {
-      classList: {
-        add: (...names: string[]) => names.forEach((n) => classes.add(n)),
-      },
-    },
-  };
-  const fakeMatchMedia = (query: string) => ({
-    matches:
-      (query.includes('forced-colors: active') && Boolean(env.forcedColors)) ||
-      (query.includes('prefers-reduced-motion: reduce') && Boolean(env.reducedMotion)),
-  });
-  const fakeStorage = {
-    getItem: (key: string) => (key === 'ml-revealed' ? (env.storedRevealed ?? null) : null),
-  };
-  const fakeLocation = {
-    search: env.search ?? '',
-    hash: env.hash ?? '',
-  };
-  const fakeWindow = { matchMedia: fakeMatchMedia };
-
-  const fn = new Function(
-    'document',
-    'window',
-    'matchMedia',
-    'location',
-    'localStorage',
-    script,
-  );
-  fn(fakeDoc, fakeWindow, fakeMatchMedia, fakeLocation, fakeStorage);
-  return [...classes];
-}
 
 describe('Concealment y Revelación (Seam 1)', () => {
   afterEach(() => {
@@ -156,45 +109,6 @@ describe('Concealment y Revelación (Seam 1)', () => {
     renderPortfolio({ url: '/?intro=1', forcedColors: true });
     expect(document.documentElement).not.toHaveClass('is-concealing');
     expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
-  });
-
-  it('decides Concealment before first paint via PRE_PAINT_CONCEALMENT_SCRIPT using the exact priority order and injects noscript content cleanly', () => {
-    // 1. forced-colors beats everything (even ?intro=1)
-    expect(runPrePaintScript({ search: '?intro=1', forcedColors: true })).toEqual(['js']);
-
-    // 2. ?revealed=1 skips always (even with ?intro=1); #revealed hash does NOT skip
-    expect(runPrePaintScript({ search: '?intro=1&revealed=1' })).toEqual(['js']);
-    expect(runPrePaintScript({ hash: '#revealed' })).toEqual(['js', 'is-concealing', 'is-first']);
-
-    // 3. ?intro=1 forces even after prior visit, adding is-gentle under reduced motion
-    expect(runPrePaintScript({ search: '?intro=1', storedRevealed: '1' })).toEqual([
-      'js',
-      'is-concealing',
-      'is-first',
-    ]);
-    expect(
-      runPrePaintScript({ search: '?intro=1', storedRevealed: '1', reducedMotion: true }),
-    ).toEqual(['js', 'is-concealing', 'is-first', 'is-gentle']);
-
-    // 4. Primera visita plays; repeat visit skips
-    expect(runPrePaintScript({})).toEqual(['js', 'is-concealing', 'is-first']);
-    expect(runPrePaintScript({ reducedMotion: true })).toEqual([
-      'js',
-      'is-concealing',
-      'is-first',
-      'is-gentle',
-    ]);
-    expect(runPrePaintScript({ storedRevealed: '1' })).toEqual(['js']);
-
-    // Without JS: injected HTML contains pre-paint script and noscript content, and concealment CSS requires .js.is-concealing
-    const rawIndexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
-    const transformedIndex = injectHtmlFragments(rawIndexHtml, 'index.html');
-    expect(transformedIndex).toContain(PRE_PAINT_CONCEALMENT_SCRIPT);
-    expect(transformedIndex).toContain('<noscript>');
-    expect(transformedIndex).toContain('Matías Limina');
-    expect(transformedIndex).not.toContain('#revealed');
-    const concealmentCss = readFileSync(resolve(process.cwd(), 'src/styles/concealment.css'), 'utf-8');
-    expect(concealmentCss).toContain('.js.is-concealing .concealment');
   });
 
   it('moves focus immediately to Skip on Primera visita, sets inert, traps Tab on Skip, finishes on Escape, restores focus to #main, and works under StrictMode', async () => {

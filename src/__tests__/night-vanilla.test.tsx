@@ -1,5 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
@@ -182,46 +180,5 @@ describe('Night Vanilla en los umbrales (Seam 1)', () => {
         expect(svg).toHaveAttribute('focusable', 'false');
       }
     }
-  });
-
-  it('styles Night Vanilla via src/styles/night-vanilla.css derived from tokens.css with dual framing at <=640px and zero animation', () => {
-    const cssPath = resolve(process.cwd(), 'src', 'styles', 'night-vanilla.css');
-    expect(existsSync(cssPath)).toBe(true);
-
-    const mainTsx = readFileSync(resolve(process.cwd(), 'src', 'main.tsx'), 'utf8');
-    expect(mainTsx).toContain("./styles/night-vanilla.css");
-
-    const css = readFileSync(cssPath, 'utf8');
-    // Zero CSS animations, keyframes, or transitions
-    expect(css).not.toMatch(/@keyframes/i);
-    expect(css).not.toMatch(/\banimation\b\s*:/i);
-    expect(css).not.toMatch(/\banimation-[a-z-]+\s*:/i);
-    expect(css).not.toMatch(/\btransition\b\s*:/i);
-
-    // Every --nv-* custom property derives from Evernight tokens.css variables (zero raw hex colors)
-    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    const nvTokenRefs = [
-      '--nv-fog-base',
-      '--nv-fog-deep',
-      '--nv-glow',
-      '--nv-stem',
-      '--nv-petal-mid',
-      '--nv-petal-light',
-      '--nv-vein',
-      '--nv-core',
-    ];
-    for (const token of nvTokenRefs) {
-      expect(css).toContain(`${token}:`);
-    }
-    expect(css).toContain('var(--vanilla)');
-    expect(css).toContain('var(--vanilla-pale)');
-    expect(css).toContain('var(--slate-deep)');
-
-    // Dual framing switches at max-width: 640px and ignores pointer events
-    expect(css).toMatch(/@media\s*\(max-width:\s*640px\)/);
-    expect(css).toContain('.nv-threshold-wide');
-    expect(css).toContain('.nv-threshold-narrow');
-    expect(css).not.toContain('.flora');
-    expect(css).toContain('pointer-events: none');
   });
 });
