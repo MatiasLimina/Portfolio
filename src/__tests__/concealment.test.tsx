@@ -55,7 +55,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
   });
 
   it('plays Concealment on Primera visita and skips it on a repeat visit', async () => {
-    const first = renderPortfolio();
+    const first = renderPortfolio({ firstVisit: true });
 
     const skipBtn = screen.getByRole('button', { name: /Saltar/i });
     expect(skipBtn).toBeVisible();
@@ -89,26 +89,26 @@ describe('Concealment y Revelación (Seam 1)', () => {
     expect(document.getElementById('main')).toHaveFocus();
     forced.unmount();
 
-    const skippedQuery = renderPortfolio({ url: '/?revealed=1' });
+    const skippedQuery = renderPortfolio({ url: '/?revealed=1', firstVisit: true });
     expect(document.documentElement).not.toHaveClass('is-concealing');
     expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
     expect(window.localStorage.getItem('ml-revealed')).toBeNull();
     skippedQuery.unmount();
 
     // #revealed hash is NOT a supported bypass per Spec #1 & ADR-0001
-    const hashIgnored = renderPortfolio({ url: '/#revealed' });
+    const hashIgnored = renderPortfolio({ url: '/#revealed', firstVisit: true });
     expect(document.documentElement).toHaveClass('is-concealing');
     expect(screen.getByRole('button', { name: /Saltar/i })).toBeVisible();
     hashIgnored.unmount();
 
     // ?revealed=1 takes precedence over ?intro=1
-    renderPortfolio({ url: '/?intro=1&revealed=1' });
+    renderPortfolio({ url: '/?intro=1&revealed=1', firstVisit: true });
     expect(document.documentElement).not.toHaveClass('is-concealing');
     expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
   });
 
   it('plays a gentle fade and announces outside inert under prefers-reduced-motion on Primera visita and ?intro=1', async () => {
-    const first = renderPortfolio({ reducedMotion: true });
+    const first = renderPortfolio({ reducedMotion: true, firstVisit: true });
 
     expect(document.documentElement).toHaveClass('is-concealing', 'is-gentle');
     expect(screen.getByRole('button', { name: /Saltar/i })).toBeVisible();
@@ -148,7 +148,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
   });
 
   it('never shows the veil under forced-colors: active, even on Primera visita or ?intro=1', () => {
-    const first = renderPortfolio({ forcedColors: true });
+    const first = renderPortfolio({ forcedColors: true, firstVisit: true });
     expect(document.documentElement).not.toHaveClass('is-concealing');
     expect(screen.queryByRole('button', { name: /Saltar/i })).not.toBeInTheDocument();
     first.unmount();
@@ -198,7 +198,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
   });
 
   it('moves focus immediately to Skip on Primera visita, sets inert, traps Tab on Skip, finishes on Escape, restores focus to #main, and works under StrictMode', async () => {
-    const { container } = renderPortfolio({ strictMode: true });
+    const { container } = renderPortfolio({ strictMode: true, firstVisit: true });
 
     const inertRoot = container.querySelector('.page-inert-root')!;
     const veil = document.getElementById('concealment')!;
@@ -228,7 +228,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
 
   it('finishes Revelación via backdrop click, veil animationEnd (ignoring bubbled child events), and safety timer', async () => {
     // 1. Backdrop click
-    const r1 = renderPortfolio();
+    const r1 = renderPortfolio({ firstVisit: true });
     fireEvent.click(document.getElementById('concealment')!);
     await waitFor(() => {
       expect(document.getElementById('concealment')).toHaveAttribute('hidden');
@@ -238,7 +238,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
     r1.unmount();
 
     // 2. animationEnd on .veil-layer (child svg animationEnd must NOT prematurely finish)
-    const r2 = renderPortfolio();
+    const r2 = renderPortfolio({ firstVisit: true });
     const veilLayer = document.querySelector('.veil-layer')!;
     const childSvg = veilLayer.querySelector('svg')!;
     fireEvent.animationEnd(childSvg);
@@ -254,7 +254,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
     // 3. Safety timer fallback (2200ms)
     vi.useFakeTimers();
     try {
-      const r4 = renderPortfolio();
+      const r4 = renderPortfolio({ firstVisit: true });
       expect(document.getElementById('concealment')).not.toHaveAttribute('hidden');
 
       act(() => {
@@ -355,7 +355,7 @@ describe('Concealment y Revelación (Seam 1)', () => {
     });
 
     try {
-      renderPortfolio();
+      renderPortfolio({ firstVisit: true });
       const veil = document.getElementById('concealment')!;
       expect(veil).toHaveClass('run', 'lands');
       // Target center (1030, 290) minus viewport center (640, 400) = (+390px, -110px), scale 300/400 = 0.75
