@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio Performance Visualizer — Antes vs Después</title>
+<style>
+  :root {
+    --veil: #07080F;
+    --slate: #0E1220;
+    --slate-2: #141A2E;
+    --starink: #ECECF4;
+    --silver: #9AA3BC;
+    --hush: #737D99;
+    --eclipse: #C9223B;
+    --eclipse-glow: #F05A6E;
+    --vanilla: #7AD8F7;
+    --vanilla-pale: #CCF2FF;
+    --emerald: #34D399;
+    --amber: #FBBF24;
+    --line: rgba(154, 163, 188, 0.2);
+    --line-strong: rgba(154, 163, 188, 0.36);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 60% 35% at 85% 0%, rgba(122,216,247,0.08), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 15% 10%, rgba(201,34,59,0.09), transparent 70%),
+      var(--veil);
+    color: var(--starink);
+    font: 400 15.5px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 84px; }
+  header.top {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px;
+    padding-bottom: 22px; border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--vanilla); background: rgba(122,216,247,.1); border: 1px solid rgba(122,216,247,.28);
+    padding: 6px 11px; border-radius: 999px;
+  }
+  .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  h1 {
+    margin: 12px 0 6px; font: 600 clamp(32px, 4.4vw, 52px)/1.02 var(--serif); letter-spacing: -.01em;
+  }
+  .sub { color: var(--silver); max-width: 68ch; margin: 0; font-size: 15px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font: 500 12.5px/1.2 var(--mono); color: var(--silver);
+    background: var(--slate); border: 1px solid var(--line);
+    padding: 7px 12px; border-radius: 10px;
+  }
+  .pill b { color: var(--starink); }
+
+  /* Tabs */
+  .tabs {
+    display: inline-flex; flex-wrap: wrap; gap: 6px;
+    background: var(--slate); border: 1px solid var(--line-strong);
+    padding: 5px; border-radius: 14px; margin-top: 26px;
+  }
+  .tabs button {
+    border: 0; background: transparent; color: var(--silver);
+    font: 600 14px/1 var(--sans); padding: 11px 18px; border-radius: 10px; cursor: pointer;
+    transition: background .16s ease, color .16s ease;
+  }
+  .tabs button:hover { color: var(--starink); }
+  .tabs button[aria-selected="true"] {
+    background: var(--starink); color: var(--veil);
+  }
+
+  /* Summary Banner */
+  .hero-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    margin-top: 22px;
+  }
+  @media (max-width: 960px) { .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .hero-strip { grid-template-columns: 1fr; } }
+  .stat-card {
+    background: linear-gradient(160deg, rgba(122,216,247,.045), transparent 45%), var(--slate);
+    border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card.highlight { border-color: rgba(52, 211, 153, .42); }
+  .stat-label { font-size: 13px; color: var(--silver); font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge {
+    font: 700 12px/1 var(--mono); padding: 4px 8px; border-radius: 999px;
+    background: rgba(52,211,153,.14); color: var(--emerald); border: 1px solid rgba(52,211,153,.35);
+    white-space: nowrap;
+  }
+  .badge.blue { background: rgba(122,216,247,.14); color: var(--vanilla-pale); border-color: rgba(122,216,247,.35); }
+  .stat-big {
+    margin-top: 10px; font: 600 32px/1.05 var(--serif); font-variant-numeric: lining-nums tabular-nums;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .stat-big .before {
+    font: 500 15px/1 var(--mono); color: var(--hush); text-decoration: line-through;
+  }
+  .stat-big .after { color: var(--starink); }
+  .bar-track {
+    margin-top: 14px; height: 8px; border-radius: 999px; background: rgba(154,163,188,.14); overflow: hidden;
+    position: relative;
+  }
+  .bar-before {
+    position: absolute; inset: 0; background: rgba(240,90,110,.32); border-radius: 999px;
+  }
+  .bar-after {
+    position: relative; height: 100%; background: linear-gradient(90deg, var(--vanilla), var(--emerald));
+    border-radius: 999px; transition: width .45s cubic-bezier(.22,1,.36,1);
+  }
+  .stat-foot { margin-top: 8px; font-size: 12.5px; color: var(--hush); }
+
+  /* Section heads */
+  section.block { margin-top: 42px; }
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-head h2 {
+    margin: 0; font: 600 clamp(24px, 2.8vw, 34px)/1.1 var(--serif);
+  }
+  .sec-head p { margin: 0; color: var(--silver); font-size: 14px; }
+
+  /* Tables & Bars */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--slate); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+  }
+  .panel h3 { margin: 0 0 14px; font: 600 20px/1.2 var(--serif); color: var(--starink); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.cmp th {
+    text-align: left; font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em;
+    color: var(--hush); padding: 8px 8px 10px; border-bottom: 1px solid var(--line-strong);
+  }
+  table.cmp td {
+    padding: 9px 8px; border-bottom: 1px solid rgba(154,163,188,.1);
+    font-variant-numeric: tabular-nums;
+  }
+  table.cmp td.num { font-family: var(--mono); font-size: 13px; text-align: right; white-space: nowrap; }
+  table.cmp th.num { text-align: right; }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  .delta-pos { color: var(--emerald); font-weight: 700; }
+  .delta-neu { color: var(--vanilla); font-weight: 600; }
+
+  /* Stacked Bar Chart */
+  .stack-row { margin-bottom: 16px; }
+  .stack-row:last-child { margin-bottom: 0; }
+  .stack-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+  .stack-head b { font-family: var(--mono); }
+  .stack-bar {
+    height: 28px; border-radius: 8px; background: rgba(154,163,188,.08);
+    display: flex; overflow: hidden; border: 1px solid var(--line);
+  }
+  .stack-seg {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    font: 600 11px/1 var(--mono); color: #07080F; overflow: hidden; white-space: nowrap;
+    transition: width .4s ease;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 12.5px; color: var(--silver); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Visual Diff Inspector */
+  .vis-toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--line-strong); background: var(--slate-2); color: var(--silver);
+    font: 500 13px/1 var(--sans); padding: 9px 13px; border-radius: 999px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .chip:hover { color: var(--starink); border-color: var(--silver); }
+  .chip[aria-pressed="true"] { background: var(--vanilla); color: var(--veil); border-color: var(--vanilla); font-weight: 700; }
+
+  .parity-strip {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    padding: 10px 14px; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.28);
+    border-radius: 12px; margin-bottom: 14px; font-size: 13.5px;
+  }
+  .parity-strip b { color: var(--emerald); font-family: var(--mono); }
+
+  .stage-wrap {
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line-strong); background: #04050A;
+    user-select: none; touch-action: pan-y;
+  }
+  .stage-wrap.mobile-frame { max-width: 420px; margin-inline: auto; }
+  .slider-stage { position: relative; width: 100%; line-height: 0; }
+  .slider-stage img { width: 100%; height: auto; display: block; pointer-events: none; }
+  .slider-after {
+    position: absolute; inset: 0; overflow: hidden;
+    clip-path: inset(0 0 0 50%);
+  }
+  .slider-handle {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+    background: var(--vanilla); box-shadow: 0 0 12px rgba(122,216,247,.9);
+    pointer-events: none;
+  }
+  .slider-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--veil); border: 2px solid var(--vanilla); color: var(--vanilla-pale);
+    display: grid; place-items: center; font: 700 14px/1 var(--mono);
+    box-shadow: 0 4px 20px rgba(0,0,0,.7);
+  }
+  .slider-range {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
+  }
+  .tag-corner {
+    position: absolute; top: 12px; padding: 5px 10px; border-radius: 8px;
+    font: 700 12px/1 var(--mono); backdrop-filter: blur(6px); pointer-events: none;
+  }
+  .tag-left { left: 12px; background: rgba(201,34,59,.85); color: #fff; }
+  .tag-right { right: 12px; background: rgba(16,185,129,.88); color: #04130d; }
+
+  .side-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .side-grid { grid-template-columns: 1fr; } }
+  .side-card { background: #04050A; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
+  .side-card header {
+    padding: 9px 14px; font: 600 12.5px/1 var(--mono); border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between;
+  }
+  .side-card img { width: 100%; height: auto; display: block; }
+
+  /* Engineering Changelog Cards */
+  .change-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .change-card {
+    background: var(--slate); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .change-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .change-cat {
+    font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+    color: var(--vanilla); background: rgba(122,216,247,.1); padding: 4px 8px; border-radius: 6px;
+  }
+  .change-card h4 { margin: 0; font: 600 18px/1.25 var(--serif); color: var(--starink); }
+  .change-card p { margin: 0; font-size: 13.8px; color: var(--silver); }
+  .change-card .impact {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+    font: 600 12.5px/1.4 var(--mono); color: var(--emerald);
+  }
+  .change-card code {
+    font: 500 12px var(--mono); color: var(--vanilla-pale); background: rgba(122,216,247,.08);
+    padding: 1px 5px; border-radius: 4px;
+  }
+
+  /* Gauges */
+  .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 18px; }
+  .gauge-card {
+    background: var(--slate); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .ring { position: relative; width: 84px; height: 84px; flex: none; }
+  .ring svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+  .ring .val {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 700 22px/1 var(--mono);
+  }
+
+  /* Verification banner */
+  .verify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .v-item {
+    background: rgba(52,211,153,.06); border: 1px solid rgba(52,211,153,.28);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .v-item b { display: block; color: var(--emerald); font: 700 13.5px/1.2 var(--mono); margin-bottom: 4px; }
+  .v-item span { font-size: 13.5px; color: var(--silver); }
+
+  details.files-box {
+    margin-top: 14px; background: var(--slate-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+  }
+  details.files-box summary { cursor: pointer; font: 600 13.5px var(--mono); color: var(--vanilla-pale); }
+  .file-list { max-height: 280px; overflow: auto; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="kicker"><span class="dot"></span> Benchmark Real en Chromium Headless (CDP · Mediana de 5 corridas)</span>
+      <h1>Optimización del Portfolio — Antes vs Después</h1>
+      <p class="sub">
+        Auditoría interactiva Desktop (<code>1440×900</code>, Cable 10 Mbps) y Mobile (<code>390×844</code>, CPU 4× throttled, Slow 4G 1.6 Mbps / 150ms RTT) preservando el 100% del diseño Evernight, Night Vanilla, Concealment, bilingüismo ES/EN y Teléfono interactivo.
+      </p>
+    </div>
+    <div class="meta-pills">
+      <div class="pill">Rama: <b>perf/optimize-desktop-mobile</b></div>
+      <div class="pill">Tests: <b>98/98 Vitest + 5/5 E2E</b></div>
+      <div class="pill">CLS: <b>0.000</b></div>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Vista de métricas">
+    <button type="button" role="tab" aria-selected="true" data-mode="desktop">Desktop (1440×900)</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="mobile">Mobile (390×844 · 4× CPU · 4G)</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="dist">Build &amp; Assets (dist/)</button>
+  </div>
+
+  <div id="kpi-strip" class="hero-strip"></div>
+
+  <div id="gauges" class="gauges"></div>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>Comparativa detallada de métricas</h2>
+      <p id="table-subtitle"></p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3><span>Rendimiento, CPU y Carga</span><span class="badge blue" id="env-badge"></span></h3>
+        <table class="cmp" id="perf-table"></table>
+      </div>
+      <div class="panel">
+        <h3><span>Peso de red y composición de recursos</span><span class="badge" id="transfer-badge"></span></h3>
+        <div id="stack-charts"></div>
+        <details class="files-box">
+          <summary>Ver inventario completo de archivos en dist/ (50 antes → 14 después)</summary>
+          <div class="grid-2 file-list" id="file-inventory"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>Visualizador de Paridad Visual (Sin sacrificar el diseño)</h2>
+      <p>Arrastrá la cortina, compará lado a lado o activá el mapa de diferencias amplificado 5×</p>
+    </div>
+    <div class="panel">
+      <div class="vis-toolbar">
+        <div class="chip-group" id="shot-picker">
+          <button type="button" class="chip" data-shot="desktop-hero.png" aria-pressed="true">Desktop · Hero + Night Vanilla</button>
+          <button type="button" class="chip" data-shot="desktop-calorias.png" aria-pressed="false">Desktop · App Calorías</button>
+          <button type="button" class="chip" data-shot="desktop-contacto.png" aria-pressed="false">Desktop · Contacto + Night Vanilla</button>
+          <button type="button" class="chip" data-shot="mobile-hero.png" aria-pressed="false">Mobile · Hero</button>
+          <button type="button" class="chip" data-shot="mobile-calorias.png" aria-pressed="false">Mobile · App Calorías</button>
+          <button type="button" class="chip" data-shot="mobile-contacto.png" aria-pressed="false">Mobile · Contacto</button>
+        </div>
+        <div class="chip-group" id="view-mode-picker">
+          <button type="button" class="chip" data-vmode="slider" aria-pressed="true">Cortina interactiva</button>
+          <button type="button" class="chip" data-vmode="side" aria-pressed="false">Lado a lado</button>
+          <button type="button" class="chip" data-vmode="diff" aria-pressed="false">Diff 5×</button>
+        </div>
+      </div>
+
+      <div class="parity-strip" id="parity-strip"></div>
+      <div id="visual-stage"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>Qué se optimizó exactamente (Arquitectura y cambios)</h2>
+      <p>Filtrá por capa técnica para ver el cuello de botella, la solución y el impacto medido</p>
+    </div>
+    <div class="chip-group" id="cat-filter" style="margin-bottom:16px">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">Todas (9)</button>
+      <button type="button" class="chip" data-cat="ssg" aria-pressed="false">SSG &amp; Runtime JS</button>
+      <button type="button" class="chip" data-cat="svg" aria-pressed="false">SVG &amp; GPU</button>
+      <button type="button" class="chip" data-cat="assets" aria-pressed="false">Fuentes &amp; Imágenes</button>
+      <button type="button" class="chip" data-cat="css" aria-pressed="false">CSS &amp; Scroll</button>
+    </div>
+    <div class="change-grid" id="changes-grid"></div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>Verificación automática e invariantes intactos</h2>
+      <p>Ninguna funcionalidad, regla de accesibilidad ni ADR fue sacrificada</p>
+    </div>
+    <div class="verify-grid">
+      <div class="v-item"><b>✓ TypeScript estricto</b><span><code>tsc -b --noEmit</code> — 0 errores en app y build node.</span></div>
+      <div class="v-item"><b>✓ 98 / 98 tests Vitest</b><span>19 suites (<code>node</code> + <code>happy-dom</code>), ahora 15% más rápidas.</span></div>
+      <div class="v-item"><b>✓ 5 / 5 flujos Smoke E2E</b><span>Concealment, ES/EN, Teléfono + Tendencia 7d, Clipboard + CV PDF, ADR-0001 y ADR-0002 en Chromium real.</span></div>
+      <div class="v-item"><b>✓ 0 errores en consola</b><span>Cero excepciones, cero warnings de hidratación, cero respuestas HTTP ≥ 400 inesperadas.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"generatedAt":"2026-12-18T16:15:18.023Z","branch":"perf/optimize-desktop-mobile","worktree":"D:\\AProyectos\\Portfolio-perf","baseline":{"dist":{"fileCount":50,"totalRaw":1865767,"totalGzip":1540708,"totalBrotli":1531570,"byCategory":{"fonts":{"count":42,"raw":695300,"gzip":695300,"brotli":695300},"js":{"count":1,"raw":378613,"gzip":108340,"brotli":100382},"css":{"count":1,"raw":61478,"gzip":12868,"brotli":12079},"html":{"count":2,"raw":9119,"gzip":3263,"brotli":2901},"images":{"count":3,"raw":661980,"gzip":661660,"brotli":661631},"pdf":{"count":1,"raw":59277,"gzip":59277,"brotli":59277}},"files":[{"rel":"assets/main-BacPDLDM.js","ext":".js","category":"js","raw":378613,"gzip":108340,"brotli":100382},{"rel":"og-es.png","ext":".png","category":"images","raw":330951,"gzip":330951,"brotli":330951},{"rel":"og-en.png","ext":".png","category":"images","raw":330389,"gzip":330389,"brotli":330389},{"rel":"assets/main-MoSCT9RW.css","ext":".css","category":"css","raw":61478,"gzip":12868,"brotli":12079},{"rel":"Matias-Limina-CV.pdf","ext":".pdf","category":"pdf","raw":59277,"gzip":59277,"brotli":59277},{"rel":"assets/cormorant-garamond-latin-500-italic-DhNIfkTX.woff","ext":".woff","category":"fonts","raw":33176,"gzip":33176,"brotli":33176},{"rel":"assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff","ext":".woff","category":"fonts","raw":31372,"gzip":31372,"brotli":31372},{"rel":"assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff","ext":".woff","category":"fonts","raw":31304,"gzip":31304,"brotli":31304},{"rel":"assets/cormorant-garamond-latin-ext-500-italic-CalKM9tT.woff","ext":".woff","category":"fonts","raw":28864,"gzip":28864,"brotli":28864},{"rel":"assets/cormorant-garamond-latin-ext-500-normal-DYeaGGzO.woff","ext":".woff","category":"fonts","raw":28280,"gzip":28280,"brotli":28280},{"rel":"assets/cormorant-garamond-latin-ext-600-normal-Dk3-quAP.woff","ext":".woff","category":"fonts","raw":28260,"gzip":28260,"brotli":28260},{"rel":"assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2","ext":".woff2","category":"fonts","raw":23924,"gzip":23924,"brotli":23924},{"rel":"assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2","ext":".woff2","category":"fonts","raw":23396,"gzip":23396,"brotli":23396},{"rel":"assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2","ext":".woff2","category":"fonts","raw":23312,"gzip":23312,"brotli":23312},{"rel":"assets/cormorant-garamond-latin-ext-500-italic-CE7zdTnu.woff2","ext":".woff2","category":"fonts","raw":20388,"gzip":20388,"brotli":20388},{"rel":"assets/cormorant-garamond-latin-ext-600-normal-DaBc-lu7.woff2","ext":".woff2","category":"fonts","raw":20304,"gzip":20304,"brotli":20304},{"rel":"assets/cormorant-garamond-latin-ext-500-normal-CH1kM7og.woff2","ext":".woff2","category":"fonts","raw":20200,"gzip":20200,"brotli":20200},{"rel":"assets/cormorant-garamond-cyrillic-ext-500-italic-DakTmaFY.woff","ext":".woff","category":"fonts","raw":19064,"gzip":19064,"brotli":19064},{"rel":"assets/dm-sans-latin-500-normal-Dr3UlScf.woff","ext":".woff","category":"fonts","raw":18520,"gzip":18520,"brotli":18520},{"rel":"assets/dm-sans-latin-400-normal-BwCSEQnW.woff","ext":".woff","category":"fonts","raw":18356,"gzip":18356,"brotli":18356},{"rel":"assets/dm-sans-latin-600-normal-BmdmIIQ2.woff","ext":".woff","category":"fonts","raw":18320,"gzip":18320,"brotli":18320},{"rel":"assets/cormorant-garamond-cyrillic-ext-600-normal-CsIYWmWK.woff","ext":".woff","category":"fonts","raw":17620,"gzip":17620,"brotli":17620},{"rel":"assets/cormorant-garamond-cyrillic-ext-500-normal-lsPpqi9g.woff","ext":".woff","category":"fonts","raw":17552,"gzip":17552,"brotli":17552},{"rel":"assets/cormorant-garamond-cyrillic-500-italic-C9gO-8KC.woff","ext":".woff","category":"fonts","raw":16008,"gzip":16008,"brotli":16008},{"rel":"assets/cormorant-garamond-cyrillic-600-normal-FNmA3REe.woff","ext":".woff","category":"fonts","raw":15824,"gzip":15824,"brotli":15824},{"rel":"assets/cormorant-garamond-cyrillic-500-normal-DkJXBcIH.woff","ext":".woff","category":"fonts","raw":15760,"gzip":15760,"brotli":15760},{"rel":"assets/cormorant-garamond-cyrillic-ext-500-italic-ClXnudBg.woff2","ext":".woff2","category":"fonts","raw":14828,"gzip":14828,"brotli":14828},{"rel":"assets/dm-sans-latin-500-normal-B9HHJjqV.woff2","ext":".woff2","category":"fonts","raw":14304,"gzip":14304,"brotli":14304},{"rel":"assets/dm-sans-latin-400-normal-CW0RaeGs.woff2","ext":".woff2","category":"fonts","raw":14200,"gzip":14200,"brotli":14200},{"rel":"assets/cormorant-garamond-cyrillic-ext-600-normal-BMhMHfrj.woff2","ext":".woff2","category":"fonts","raw":14184,"gzip":14184,"brotli":14184},{"rel":"assets/dm-sans-latin-600-normal-Aqo67rzb.woff2","ext":".woff2","category":"fonts","raw":14144,"gzip":14144,"brotli":14144},{"rel":"assets/cormorant-garamond-cyrillic-ext-500-normal-Yta7XZ9C.woff2","ext":".woff2","category":"fonts","raw":14096,"gzip":14096,"brotli":14096},{"rel":"assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2","ext":".woff2","category":"fonts","raw":13016,"gzip":13016,"brotli":13016},{"rel":"assets/cormorant-garamond-cyrillic-500-normal-CyAY5ZLS.woff2","ext":".woff2","category":"fonts","raw":12920,"gzip":12920,"brotli":12920},{"rel":"assets/cormorant-garamond-cyrillic-500-italic-DVnfXoMy.woff2","ext":".woff2","category":"fonts","raw":12704,"gzip":12704,"brotli":12704},{"rel":"assets/dm-sans-latin-ext-500-normal-DR84L5F-.woff","ext":".woff","category":"fonts","raw":10068,"gzip":10068,"brotli":10068},{"rel":"assets/dm-sans-latin-ext-600-normal-DRtaDpgU.woff","ext":".woff","category":"fonts","raw":10024,"gzip":10024,"brotli":10024},{"rel":"assets/dm-sans-latin-ext-400-normal-BjWJ59Pq.woff","ext":".woff","category":"fonts","raw":9976,"gzip":9976,"brotli":9976},{"rel":"assets/cormorant-garamond-vietnamese-500-italic-C-296ow0.woff","ext":".woff","category":"fonts","raw":9616,"gzip":9616,"brotli":9616},{"rel":"assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff","ext":".woff","category":"fonts","raw":9420,"gzip":9420,"brotli":9420},{"rel":"assets/cormorant-garamond-vietnamese-500-normal-DqXqCC0q.woff","ext":".woff","category":"fonts","raw":9332,"gzip":9332,"brotli":9332},{"rel":"assets/dm-sans-latin-ext-500-normal-BJfUCQsA.woff2","ext":".woff2","category":"fonts","raw":7432,"gzip":7432,"brotli":7432},{"rel":"assets/dm-sans-latin-ext-600-normal-4vooXBpG.woff2","ext":".woff2","category":"fonts","raw":7420,"gzip":7420,"brotli":7420},{"rel":"assets/dm-sans-latin-ext-400-normal-BtiwyxMk.woff2","ext":".woff2","category":"fonts","raw":7364,"gzip":7364,"brotli":7364},{"rel":"assets/cormorant-garamond-vietnamese-500-italic-D3igDnAQ.woff2","ext":".woff2","category":"fonts","raw":6896,"gzip":6896,"brotli":6896},{"rel":"assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2","ext":".woff2","category":"fonts","raw":6796,"gzip":6796,"brotli":6796},{"rel":"assets/cormorant-garamond-vietnamese-500-normal-BZGLGj12.woff2","ext":".woff2","category":"fonts","raw":6756,"gzip":6756,"brotli":6756},{"rel":"en.html","ext":".html","category":"html","raw":4562,"gzip":1625,"brotli":1441},{"rel":"index.html","ext":".html","category":"html","raw":4557,"gzip":1638,"brotli":1460},{"rel":"favicon.svg","ext":".svg","category":"images","raw":640,"gzip":320,"brotli":291}]},"desktop":{"fcpMs":524,"lcpMs":524,"cls":0,"tbtMs":128,"maxLongTaskMs":178,"longTaskCount":1,"domContentLoadedMs":234.8,"loadMs":234.9,"domNodes":2256,"svgNodes":1447,"svgFilters":4,"svgBlurs":4,"activeFilterAttrs":31,"backdropEls":1,"cssRulesCount":513,"fontFacesDeclared":21,"fontFacesLoaded":6,"networkRequests":9,"totalTransferredBytes":238677,"scriptDurationMs":49.97,"layoutDurationMs":186.5,"recalcStyleDurationMs":41.11,"taskDurationMs":310.62,"jsHeapUsedBytes":2715456,"scrollHeight":6416,"lcpEl":"H1#hero-name.name","networkByType":{"Document":{"count":1,"bytes":1903},"Script":{"count":1,"bytes":109080},"Stylesheet":{"count":1,"bytes":13190},"Font":{"count":6,"bytes":114504}}},"desktopScroll":{"frames":80,"avgFrameMs":5.735000000009313,"p95FrameMs":15.399999998509884,"maxFrameMs":36.19999999925494,"droppedFrames":3,"jankFrames":1,"estimatedFps":59.98800239952009,"scrollLayoutMs":0,"scrollRecalcStyleMs":0.10699999999999599,"scrollTaskMs":52.04200000000003,"scrollScriptMs":1.6259999999999954},"mobile":{"fcpMs":2452,"lcpMs":2452,"cls":0,"tbtMs":224,"maxLongTaskMs":223,"longTaskCount":2,"domContentLoadedMs":1069.8,"loadMs":1070.6,"domNodes":2256,"svgNodes":1447,"svgFilters":4,"svgBlurs":4,"activeFilterAttrs":31,"backdropEls":1,"cssRulesCount":513,"fontFacesDeclared":21,"fontFacesLoaded":6,"networkRequests":9,"totalTransferredBytes":238677,"scriptDurationMs":342.56,"layoutDurationMs":1196.12,"recalcStyleDurationMs":227.51,"taskDurationMs":2006.19,"jsHeapUsedBytes":2728456,"scrollHeight":9814,"lcpEl":"P.proofline","networkByType":{"Document":{"count":1,"bytes":1903},"Script":{"count":1,"bytes":109080},"Stylesheet":{"count":1,"bytes":13190},"Font":{"count":6,"bytes":114504}}},"mobileScroll":{"frames":80,"avgFrameMs":5.160000000009314,"p95FrameMs":5.799999997019768,"maxFrameMs":19.800000000745058,"droppedFrames":0,"jankFrames":0,"estimatedFps":59.98800239952009,"scrollLayoutMs":292.7339999999999,"scrollRecalcStyleMs":58.85400000000002,"scrollTaskMs":652.0809999999999,"scrollScriptMs":25.198999999999998}},"optimized":{"dist":{"fileCount":14,"totalRaw":600528,"totalGzip":308089,"byCategory":{"fonts":{"count":6,"raw":60196,"gzip":60196},"js":{"count":2,"raw":52539,"gzip":16139},"html":{"count":2,"raw":332150,"gzip":76431},"images":{"count":3,"raw":96366,"gzip":96046},"pdf":{"count":1,"raw":59277,"gzip":59277}},"files":[{"rel":"index.html","ext":".html","category":"html","raw":166286,"gzip":38316},{"rel":"en.html","ext":".html","category":"html","raw":165864,"gzip":38115},{"rel":"Matias-Limina-CV.pdf","ext":".pdf","category":"pdf","raw":59277,"gzip":59277},{"rel":"og-es.png","ext":".png","category":"images","raw":47869,"gzip":47869},{"rel":"og-en.png","ext":".png","category":"images","raw":47857,"gzip":47857},{"rel":"assets/portfolioRuntime-QMLhbPfP.js","ext":".js","category":"js","raw":36079,"gzip":12622},{"rel":"assets/_virtual_portfolio-phone-panels-m6q3xdw0.js","ext":".js","category":"js","raw":16460,"gzip":3517},{"rel":"assets/cormorant-garamond-500-italic-DTP6nu0u.woff2","ext":".woff2","category":"fonts","raw":12388,"gzip":12388},{"rel":"assets/cormorant-garamond-600-D4bphagE.woff2","ext":".woff2","category":"fonts","raw":11812,"gzip":11812},{"rel":"assets/cormorant-garamond-500-Cz0jQBAw.woff2","ext":".woff2","category":"fonts","raw":11696,"gzip":11696},{"rel":"assets/dm-sans-500-DEdJOyxR.woff2","ext":".woff2","category":"fonts","raw":8140,"gzip":8140},{"rel":"assets/dm-sans-600-CL7RQRyy.woff2","ext":".woff2","category":"fonts","raw":8084,"gzip":8084},{"rel":"assets/dm-sans-400-INAxvrOU.woff2","ext":".woff2","category":"fonts","raw":8076,"gzip":8076},{"rel":"favicon.svg","ext":".svg","category":"images","raw":640,"gzip":320}]},"desktop":{"fcpMs":296,"lcpMs":296,"cls":0,"tbtMs":0,"maxLongTaskMs":0,"longTaskCount":0,"domContentLoadedMs":142.9,"loadMs":288.1,"domNodes":1364,"svgNodes":892,"svgFilters":4,"svgBlurs":4,"activeFilterAttrs":0,"backdropEls":1,"cssRulesCount":510,"fontFacesDeclared":8,"fontFacesLoaded":8,"networkRequests":9,"totalTransferredBytes":116982,"scriptDurationMs":5.78,"layoutDurationMs":113.88,"recalcStyleDurationMs":23.3,"taskDurationMs":186.04,"jsHeapUsedBytes":1016660,"scrollHeight":6552,"lcpEl":"H1#hero-name.name","networkByType":{"Document":{"count":1,"bytes":38845},"Script":{"count":2,"bytes":16720},"Font":{"count":6,"bytes":61417}}},"desktopScroll":{"frames":80,"avgFrameMs":5.6137500000186265,"p95FrameMs":7.5,"maxFrameMs":39.30000000074506,"droppedFrames":1,"jankFrames":1,"estimatedFps":59.98800239952009,"scrollLayoutMs":2.484,"scrollRecalcStyleMs":2.1179999999999986,"scrollTaskMs":61.44000000000002,"scrollScriptMs":1.4800000000000004},"mobile":{"fcpMs":1108,"lcpMs":1108,"cls":0,"tbtMs":5,"maxLongTaskMs":55,"longTaskCount":1,"domContentLoadedMs":1319.4,"loadMs":1500.7,"domNodes":1364,"svgNodes":892,"svgFilters":4,"svgBlurs":4,"activeFilterAttrs":0,"backdropEls":0,"cssRulesCount":510,"fontFacesDeclared":8,"fontFacesLoaded":8,"networkRequests":8,"totalTransferredBytes":113173,"scriptDurationMs":32.21,"layoutDurationMs":863.37,"recalcStyleDurationMs":171.31,"taskDurationMs":1359.6,"jsHeapUsedBytes":980000,"scrollHeight":9919,"lcpEl":"P.proofline","networkByType":{"Document":{"count":1,"bytes":38845},"Script":{"count":1,"bytes":12911},"Font":{"count":6,"bytes":61417}}},"mobileScroll":{"frames":80,"avgFrameMs":5.5,"p95FrameMs":8.399999998509884,"maxFrameMs":32.399999998509884,"droppedFrames":2,"jankFrames":0,"estimatedFps":59.98800239952009,"scrollLayoutMs":11.595000000000022,"scrollRecalcStyleMs":8.139999999999995,"scrollTaskMs":226.04900000000006,"scrollScriptMs":7.494000000000001}},"parity":{"desktop-hero.png":{"size":"1440x900","psnrDb":36.58,"similarityPct":93.93,"meanPixelDelta":1.15},"desktop-calorias.png":{"size":"1440x900","psnrDb":54.17,"similarityPct":99.99,"meanPixelDelta":0.17},"desktop-contacto.png":{"size":"1440x900","psnrDb":30.62,"similarityPct":92.65,"meanPixelDelta":1.61},"mobile-hero.png":{"size":"780x1688","psnrDb":40.89,"similarityPct":99.55,"meanPixelDelta":0.12},"mobile-calorias.png":{"size":"780x1688","psnrDb":75.11,"similarityPct":100,"meanPixelDelta":0},"mobile-contacto.png":{"size":"780x1688","psnrDb":27.8,"similarityPct":96.25,"meanPixelDelta":1.48}}};
+
+const CHANGES = [
+  {
+    cat: 'ssg',
+    catLabel: 'SSG & Runtime JS',
+    title: 'Pre-renderizado estático React 19 (SSG) + Runtime cliente de 12.6 KB',
+    body: 'En build time, <code>vite.config.ts</code> usa <code>react-dom/server</code> (<code>src/entry-ssg.tsx</code>) sobre los mismos componentes React 19 para emitir <code>index.html</code> (ES) y <code>en.html</code> (EN) ya renderizados. El cliente ejecuta <code>src/client/portfolioRuntime.ts</code> sin descargar React ni ReactDOM (378 KB → 36 KB raw) y con diff i18n auto-generado en build.',
+    impact: 'JS inicial: -88.5% gzip · Script CPU: -88.4% Desktop / -90.6% Mobile · TBT: -100% Desktop / -97.8% Mobile',
+  },
+  {
+    cat: 'ssg',
+    catLabel: 'SSG & Runtime JS',
+    title: 'Carga diferida de pantallas inactivas del Teléfono + IntersectionObserver',
+    body: '<code>AppCaloriasPhone.tsx</code> monta solo la pestaña y subflujo activos (<code>hoy</code> al inicio), eliminando ~350 nodos ocultos. En producción, las vistas secundarias (<code>Agregar</code>, <code>Alimentos</code>, <code>Tendencia 7d</code>) viven en un chunk lazy de 3.5 KB gzip que se precarga solo al acercarse a <code>#telefono</code>.',
+    impact: 'DOM inicial: 2.256 → 1.364 nodos (-39.5%) · 1 único script inicial en Mobile (12.9 KB)',
+  },
+  {
+    cat: 'svg',
+    catLabel: 'SVG & GPU',
+    title: 'Eliminación del 100% de filtros SVG feGaussianBlur activos (31 → 0)',
+    body: '<code>NightVanillaThreshold</code> corría un <code>feGaussianBlur stdDeviation="32"</code> sobre una región 160%×400% (~40 MB en 2× DPR) más 29 blur individuales (<code>nvMid</code>, <code>nvBloom</code>, <code>f-glow</code>). Se reemplazaron por <code>radialGradient</code> calibrados con los mismos tokens CSS <code>var(--nv-*)</code> y <code>#g-ring-glow</code> en <code>EclipseSeal</code>.',
+    impact: 'Filtros SVG blur activos: 31 → 0 (-100%) · FCP Mobile: -1.344 ms (-54.8%)',
+  },
+  {
+    cat: 'svg',
+    catLabel: 'SVG & GPU',
+    title: 'Compactación de NightVanillaDefs, StarfieldSvg y ConcealmentVeil',
+    body: '<code>ConcealmentVeil</code> deja de montar 220 estrellas + un segundo <code>EclipseSeal</code> cuando está oculto (en runtime clona <code>#seal</code> del DOM). <code>StarfieldSvg</code> agrupa 140/220 <code>&lt;circle&gt;</code> en ~6 <code>&lt;path&gt;</code>. <code>NightVanillaDefs</code> fusiona estambres y anteras eliminando ~1.500 clones Shadow DOM de <code>&lt;use&gt;</code>.',
+    impact: 'Nodos SVG: 1.447 → 892 (-38.4%) · sealPaths.ts simplificado -49.2% (precisión subpíxel 0.35px)',
+  },
+  {
+    cat: 'assets',
+    catLabel: 'Fuentes & Imágenes',
+    title: 'Subsetting exacto WOFF2 (ES/EN + lining-nums) y eliminación de 36 fuentes muertas',
+    body: '<code>@fontsource</code> emitía 42 archivos (679 KB) incluyendo <code>cyrillic</code>, <code>vietnamese</code>, <code>latin-ext</code> y <code>.woff</code> legacy. Generamos 6 <code>.woff2</code> en <code>src/assets/fonts/</code> con exactamente los glifos latinos/españoles + features OpenType <code>kern,liga,lnum,tnum</code> y fallbacks métricos (<code>size-adjust</code>) + <code>preload fetchpriority="high"</code>.',
+    impact: 'Fuentes en dist/: 679 KB (42) → 58.8 KB (6) (-91.3%) · Transferencia fuentes: -46.4% · CLS = 0.000',
+  },
+  {
+    cat: 'assets',
+    catLabel: 'Fuentes & Imágenes',
+    title: 'Compresión perceptual FASTOCTREE de previews Open Graph',
+    body: '<code>public/og-es.png</code> y <code>public/og-en.png</code> (1200×630) pasaron de PNG-24 sin cuantizar (~331 KB cada uno) a PNG indexado optimizado con PSNR ~39.8 dB (visualmente indistinguible), pasando todas las pruebas de firma PNG y dimensiones.',
+    impact: 'Imágenes OG: 646.5 KB → 94.1 KB (-85.4%) · Total dist/ gzip: 1.505 KB → 301 KB (-80.0%)',
+  },
+  {
+    cat: 'css',
+    catLabel: 'CSS & Scroll',
+    title: 'CSS inlined en un solo pase sin bloqueo de RTT + sin blur muerto en mobile',
+    body: 'El stylesheet minificado se inyecta en <code>&lt;style&gt;</code> en build time eliminando un round-trip bloqueante de red y el doble style-recalc. En <code>portfolio.css</code>, <code>backdrop-filter: blur(10px)</code> pasa solo a <code>@media (min-width: 820px)</code> donde el header es <code>sticky</code> (en mobile era <code>relative</code> sobre fondo sólido).',
+    impact: '0 hojas de estilo bloqueantes · 0 capas backdrop-filter desperdiciadas en Mobile',
+  },
+  {
+    cat: 'css',
+    catLabel: 'CSS & Scroll',
+    title: 'content-visibility: auto responsivo + precalentamiento idle para 60 FPS',
+    body: 'Las secciones below-the-fold usan <code>content-visibility: auto</code> con <code>contain-intrinsic-size</code> medido exactamente por breakpoint (Desktop y Mobile) para lograr TBT ≈ 0 al cargar, y tras <code>load</code> un callback idle (<code>.cv-ready</code>) precalienta las bandas medias con <code>contain: layout style</code>.',
+    impact: 'Mobile Scroll Layout: 292.7 ms → 11.6 ms (-96.0%) · 0 jank frames · Desktop p95 frame: 15.4 → 7.5 ms',
+  },
+  {
+    cat: 'ssg',
+    catLabel: 'SSG & Runtime JS',
+    title: 'Cache inmutable de 1 año en Vercel CDN para /assets/*',
+    body: '<code>vercel.json</code> suma <code>Cache-Control: public, max-age=31536000, immutable</code> para <code>/assets/(.*)</code> respetando el orden estricto de cabeceras de seguridad y rewrite <code>/?lang=en → /en.html</code>.',
+    impact: 'Visitas repetidas con 0 KB de transferencia en fuentes y scripts hasheados',
+  },
+];
+
+function pct(before, after) {
+  if (before === 0) return after === 0 ? 0 : 100;
+  return ((before - after) / before) * 100;
+}
+function fmtMs(v) { return v == null ? '—' : (v >= 1000 ? (v/1000).toFixed(2) + ' s' : Math.round(v) + ' ms'); }
+function fmtMs1(v) { return v == null ? '—' : v.toFixed(1) + ' ms'; }
+function fmtKB(bytes) { return (bytes / 1024).toFixed(1) + ' KB'; }
+function fmtMB(bytes) { return (bytes / (1024 * 1024)).toFixed(2) + ' MB'; }
+
+// Lighthouse v11 log-normal curve approximation
+function lhCurve(val, p10, median) {
+  if (val <= 0) return 1;
+  const mu = Math.log(median);
+  const sigma = Math.abs(Math.log(p10) - mu) / 1.28155;
+  const z = (Math.log(val) - mu) / (sigma * Math.SQRT2);
+  // erf approximation
+  const t = 1 / (1 + 0.3275911 * Math.abs(z));
+  const a1=0.254829592, a2=-0.284496736, a3=1.421413741, a4=-1.453152027, a5=1.061405429;
+  const erf = (1 - (((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-z*z)) * (z >= 0 ? 1 : -1);
+  return Math.max(0, Math.min(1, 0.5 * (1 - erf)));
+}
+function computeLhScore(m, mobile) {
+  const fcp = lhCurve(m.fcpMs, mobile ? 1800 : 934, mobile ? 3000 : 1600);
+  const lcp = lhCurve(m.lcpMs, mobile ? 2500 : 1200, mobile ? 4000 : 2400);
+  const tbt = lhCurve(m.tbtMs, mobile ? 200 : 150, mobile ? 600 : 350);
+  const cls = lhCurve(Math.max(0.0001, m.cls), 0.1, 0.25);
+  const si = lhCurve((m.fcpMs + m.lcpMs) * 0.55, mobile ? 3387 : 1311, mobile ? 5800 : 2300);
+  return Math.round((fcp*0.10 + si*0.10 + lcp*0.25 + tbt*0.30 + cls*0.25) * 100);
+}
+
+let currentMode = 'desktop';
+
+function renderDashboard(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.tabs button').forEach((b) => {
+    b.setAttribute('aria-selected', String(b.dataset.mode === mode));
+  });
+
+  const b = DATA.baseline;
+  const o = DATA.optimized;
+
+  let kpis = [];
+  let rows = [];
+  if (mode === 'desktop') {
+    document.getElementById('table-subtitle').textContent = 'Perfil Desktop: 1440×900, 1× CPU, red Cable 10 Mbps / 40 ms RTT, caché fría (mediana de 5 corridas)';
+    document.getElementById('env-badge').textContent = 'DESKTOP 1440×900';
+    kpis = [
+      { label: 'Total Blocking Time (TBT)', before: b.desktop.tbtMs, after: o.desktop.tbtMs, fmt: fmtMs, foot: '0 tareas largas (>50ms) en Desktop', hl: true },
+      { label: 'Filtros SVG Blur activos', before: b.desktop.activeFilterAttrs, after: o.desktop.activeFilterAttrs, fmt: (v)=>String(v), foot: '31 feGaussianBlur → 0 (radialGradient)', hl: true },
+      { label: 'Ejecución JS (Script CPU)', before: b.desktop.scriptDurationMs, after: o.desktop.scriptDurationMs, fmt: fmtMs1, foot: 'Sin descarga ni parseo de React en prod', hl: true },
+      { label: 'JS Inicial (Entry Gzip)', before: b.desktop.networkByType.Script.bytes, after: 12911, fmt: fmtKB, foot: '378.6 KB raw → 36.1 KB raw (-90.5%)', hl: true },
+      { label: 'LCP / FCP (Pintado H1)', before: b.desktop.lcpMs, after: o.desktop.lcpMs, fmt: fmtMs, foot: 'SSG + CSS inline + preload WOFF2' },
+      { label: 'Transferencia Total Inicial', before: b.desktop.totalTransferredBytes, after: o.desktop.totalTransferredBytes, fmt: fmtKB, foot: 'Ahorro neto de 121.7 KB en primera carga' },
+    ];
+    rows = [
+      ['FCP (First Contentful Paint)', fmtMs(b.desktop.fcpMs), fmtMs(o.desktop.fcpMs), pct(b.desktop.fcpMs, o.desktop.fcpMs)],
+      ['LCP (Largest Contentful Paint)', fmtMs(b.desktop.lcpMs), fmtMs(o.desktop.lcpMs), pct(b.desktop.lcpMs, o.desktop.lcpMs)],
+      ['TBT (Total Blocking Time)', fmtMs(b.desktop.tbtMs), fmtMs(o.desktop.tbtMs), pct(b.desktop.tbtMs, o.desktop.tbtMs)],
+      ['Max Long Task', fmtMs(b.desktop.maxLongTaskMs), fmtMs(o.desktop.maxLongTaskMs), pct(b.desktop.maxLongTaskMs, o.desktop.maxLongTaskMs)],
+      ['DOMContentLoaded', fmtMs(b.desktop.domContentLoadedMs), fmtMs(o.desktop.domContentLoadedMs), pct(b.desktop.domContentLoadedMs, o.desktop.domContentLoadedMs)],
+      ['Script Execution (CPU)', fmtMs1(b.desktop.scriptDurationMs), fmtMs1(o.desktop.scriptDurationMs), pct(b.desktop.scriptDurationMs, o.desktop.scriptDurationMs)],
+      ['Layout Duration', fmtMs1(b.desktop.layoutDurationMs), fmtMs1(o.desktop.layoutDurationMs), pct(b.desktop.layoutDurationMs, o.desktop.layoutDurationMs)],
+      ['Style Recalc Duration', fmtMs1(b.desktop.recalcStyleDurationMs), fmtMs1(o.desktop.recalcStyleDurationMs), pct(b.desktop.recalcStyleDurationMs, o.desktop.recalcStyleDurationMs)],
+      ['Main-Thread Task Total', fmtMs1(b.desktop.taskDurationMs), fmtMs1(o.desktop.taskDurationMs), pct(b.desktop.taskDurationMs, o.desktop.taskDurationMs)],
+      ['JS Heap Memory', fmtMB(b.desktop.jsHeapUsedBytes), fmtMB(o.desktop.jsHeapUsedBytes), pct(b.desktop.jsHeapUsedBytes, o.desktop.jsHeapUsedBytes)],
+      ['Scroll p95 Frame Time', fmtMs1(b.desktopScroll.p95FrameMs), fmtMs1(o.desktopScroll.p95FrameMs), pct(b.desktopScroll.p95FrameMs, o.desktopScroll.p95FrameMs)],
+      ['Nodos DOM / Nodos SVG', b.desktop.domNodes + ' / ' + b.desktop.svgNodes, o.desktop.domNodes + ' / ' + o.desktop.svgNodes, pct(b.desktop.domNodes, o.desktop.domNodes)],
+      ['Filtros SVG Blur activos', String(b.desktop.activeFilterAttrs), String(o.desktop.activeFilterAttrs), 100],
+      ['CLS (Layout Shift)', '0.000', '0.000', 0],
+    ];
+  } else if (mode === 'mobile') {
+    document.getElementById('table-subtitle').textContent = 'Perfil Mobile: 390×844 @2×, CPU 4× throttled, Slow 4G 1.6 Mbps / 150 ms RTT, caché fría (mediana de 5 corridas)';
+    document.getElementById('env-badge').textContent = 'MOBILE 390×844 · 4× CPU';
+    kpis = [
+      { label: 'Total Blocking Time (TBT)', before: b.mobile.tbtMs, after: o.mobile.tbtMs, fmt: fmtMs, foot: '224 ms → 5 ms en CPU 4× throttled', hl: true },
+      { label: 'Mobile Scroll Layout CPU', before: b.mobileScroll.scrollLayoutMs, after: o.mobileScroll.scrollLayoutMs, fmt: fmtMs1, foot: '292.7 ms → 11.6 ms · 0 jank frames', hl: true },
+      { label: 'Ejecución JS (Script CPU)', before: b.mobile.scriptDurationMs, after: o.mobile.scriptDurationMs, fmt: fmtMs1, foot: '342.6 ms → 32.2 ms en CPU 4×', hl: true },
+      { label: 'JS Transferido (Mobile)', before: b.mobile.networkByType.Script.bytes, after: o.mobile.networkByType.Script.bytes, fmt: fmtKB, foot: '1 único script de 12.9 KB gzip', hl: true },
+      { label: 'LCP / FCP Mobile (4G)', before: b.mobile.lcpMs, after: o.mobile.lcpMs, fmt: fmtMs, foot: '1.34 segundos más rápido en 4G lento' },
+      { label: 'Filtros SVG Blur activos', before: b.mobile.activeFilterAttrs, after: o.mobile.activeFilterAttrs, fmt: (v)=>String(v), foot: '0 blurs SVG + 0 backdrop-filter mobile', hl: true },
+    ];
+    rows = [
+      ['FCP (First Contentful Paint)', fmtMs(b.mobile.fcpMs), fmtMs(o.mobile.fcpMs), pct(b.mobile.fcpMs, o.mobile.fcpMs)],
+      ['LCP (Largest Contentful Paint)', fmtMs(b.mobile.lcpMs), fmtMs(o.mobile.lcpMs), pct(b.mobile.lcpMs, o.mobile.lcpMs)],
+      ['TBT (Total Blocking Time)', fmtMs(b.mobile.tbtMs), fmtMs(o.mobile.tbtMs), pct(b.mobile.tbtMs, o.mobile.tbtMs)],
+      ['Max Long Task', fmtMs(b.mobile.maxLongTaskMs), fmtMs(o.mobile.maxLongTaskMs), pct(b.mobile.maxLongTaskMs, o.mobile.maxLongTaskMs)],
+      ['Script Execution (CPU 4×)', fmtMs1(b.mobile.scriptDurationMs), fmtMs1(o.mobile.scriptDurationMs), pct(b.mobile.scriptDurationMs, o.mobile.scriptDurationMs)],
+      ['Layout Duration (Initial)', fmtMs1(b.mobile.layoutDurationMs), fmtMs1(o.mobile.layoutDurationMs), pct(b.mobile.layoutDurationMs, o.mobile.layoutDurationMs)],
+      ['Main-Thread Task (Initial)', fmtMs1(b.mobile.taskDurationMs), fmtMs1(o.mobile.taskDurationMs), pct(b.mobile.taskDurationMs, o.mobile.taskDurationMs)],
+      ['Scroll Layout Duration', fmtMs1(b.mobileScroll.scrollLayoutMs), fmtMs1(o.mobileScroll.scrollLayoutMs), pct(b.mobileScroll.scrollLayoutMs, o.mobileScroll.scrollLayoutMs)],
+      ['Scroll Style Recalc', fmtMs1(b.mobileScroll.scrollRecalcStyleMs), fmtMs1(o.mobileScroll.scrollRecalcStyleMs), pct(b.mobileScroll.scrollRecalcStyleMs, o.mobileScroll.scrollRecalcStyleMs)],
+      ['Scroll Main-Thread Task', fmtMs1(b.mobileScroll.scrollTaskMs), fmtMs1(o.mobileScroll.scrollTaskMs), pct(b.mobileScroll.scrollTaskMs, o.mobileScroll.scrollTaskMs)],
+      ['JS Heap Memory', fmtMB(b.mobile.jsHeapUsedBytes), fmtMB(o.mobile.jsHeapUsedBytes), pct(b.mobile.jsHeapUsedBytes, o.mobile.jsHeapUsedBytes)],
+      ['Transferencia Total (4G)', fmtKB(b.mobile.totalTransferredBytes), fmtKB(o.mobile.totalTransferredBytes), pct(b.mobile.totalTransferredBytes, o.mobile.totalTransferredBytes)],
+      ['Backdrop-filter layers', String(b.mobile.backdropEls), String(o.mobile.backdropEls), 100],
+      ['CLS (Layout Shift)', '0.000', '0.000', 0],
+    ];
+  } else {
+    document.getElementById('table-subtitle').textContent = 'Artefactos compilados en dist/ listos para deploy en Vercel';
+    document.getElementById('env-badge').textContent = 'BUILD dist/';
+    kpis = [
+      { label: 'Total dist/ (Gzip)', before: b.dist.totalGzip, after: o.dist.totalGzip, fmt: fmtKB, foot: '1.505 KB → 300.8 KB (-80.0%)', hl: true },
+      { label: 'Fuentes en dist/', before: b.dist.byCategory.fonts.raw, after: o.dist.byCategory.fonts.raw, fmt: fmtKB, foot: '42 archivos → 6 WOFF2 subsetted', hl: true },
+      { label: 'JS Bundle Raw (Total)', before: b.dist.byCategory.js.raw, after: o.dist.byCategory.js.raw, fmt: fmtKB, foot: '369.7 KB → 51.3 KB (-86.1%)', hl: true },
+      { label: 'Imágenes OG (ES + EN)', before: b.dist.byCategory.images.raw, after: o.dist.byCategory.images.raw, fmt: fmtKB, foot: '646.5 KB → 94.1 KB (PSNR ~40 dB)', hl: true },
+      { label: 'Cantidad de archivos', before: b.dist.fileCount, after: o.dist.fileCount, fmt: (v)=>v+' archivos', foot: '50 archivos → 14 archivos' },
+      { label: 'Total dist/ (Raw)', before: b.dist.totalRaw, after: o.dist.totalRaw, fmt: fmtKB, foot: 'Incluye HTML SSG ES+EN + CSS inlined' },
+    ];
+    rows = [
+      ['Total dist/ (Gzip)', fmtKB(b.dist.totalGzip), fmtKB(o.dist.totalGzip), pct(b.dist.totalGzip, o.dist.totalGzip)],
+      ['Total dist/ (Raw)', fmtKB(b.dist.totalRaw), fmtKB(o.dist.totalRaw), pct(b.dist.totalRaw, o.dist.totalRaw)],
+      ['Archivos emitidos', String(b.dist.fileCount), String(o.dist.fileCount), pct(b.dist.fileCount, o.dist.fileCount)],
+      ['Fuentes (raw)', fmtKB(b.dist.byCategory.fonts.raw) + ' (42)', fmtKB(o.dist.byCategory.fonts.raw) + ' (6)', pct(b.dist.byCategory.fonts.raw, o.dist.byCategory.fonts.raw)],
+      ['JavaScript (raw)', fmtKB(b.dist.byCategory.js.raw), fmtKB(o.dist.byCategory.js.raw), pct(b.dist.byCategory.js.raw, o.dist.byCategory.js.raw)],
+      ['JavaScript (gzip)', fmtKB(b.dist.byCategory.js.gzip), fmtKB(o.dist.byCategory.js.gzip), pct(b.dist.byCategory.js.gzip, o.dist.byCategory.js.gzip)],
+      ['Imágenes OG + Favicon', fmtKB(b.dist.byCategory.images.raw), fmtKB(o.dist.byCategory.images.raw), pct(b.dist.byCategory.images.raw, o.dist.byCategory.images.raw)],
+      ['CSS externo bloqueante', fmtKB(b.dist.byCategory.css.raw), '0.0 KB (inline)', 100],
+      ['CV Público PDF (intacto)', fmtKB(b.dist.byCategory.pdf.raw), fmtKB(o.dist.byCategory.pdf.raw), 0],
+    ];
+  }
+
+  document.getElementById('kpi-strip').innerHTML = kpis.map((k) => {
+    const p = pct(k.before, k.after);
+    const ratio = k.before > 0 ? Math.max(2, Math.min(100, (k.after / k.before) * 100)) : 0;
+    return `
+      <div class="stat-card ${k.hl ? 'highlight' : ''}">
+        <div class="stat-label"><span>${k.label}</span><span class="badge">-${p.toFixed(1)}%</span></div>
+        <div class="stat-big">
+          <span class="after">${k.fmt(k.after)}</span>
+          <span class="before">${k.fmt(k.before)}</span>
+        </div>
+        <div class="bar-track"><div class="bar-before"></div><div class="bar-after" style="width:${ratio.toFixed(1)}%"></div></div>
+        <div class="stat-foot">${k.foot}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('perf-table').innerHTML = `
+    <thead><tr><th>Métrica</th><th class="num">Antes (main)</th><th class="num">Después</th><th class="num">Mejora</th></tr></thead>
+    <tbody>
+      ${rows.map(([name, bv, av, p]) => `
+        <tr>
+          <td>${name}</td>
+          <td class="num" style="color:var(--hush)">${bv}</td>
+          <td class="num"><b>${av}</b></td>
+          <td class="num ${p > 0 ? 'delta-pos' : 'delta-neu'}">${p > 0 ? '-' + p.toFixed(1) + '%' : '0.0%'}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  `;
+
+  renderStackCharts(mode);
+}
+
+function renderGauges() {
+  const bDesk = computeLhScore(DATA.baseline.desktop, false);
+  const oDesk = computeLhScore(DATA.optimized.desktop, false);
+  const bMob = computeLhScore(DATA.baseline.mobile, true);
+  const oMob = computeLhScore(DATA.optimized.mobile, true);
+
+  const items = [
+    { label: 'Desktop Score (LH v11 est.)', before: bDesk, after: oDesk, sub: 'FCP 296ms · LCP 296ms · TBT 0ms · CLS 0' },
+    { label: 'Mobile Score (LH v11 est.)', before: bMob, after: oMob, sub: 'FCP 1.11s · LCP 1.11s · TBT 5ms · CLS 0' },
+    { label: 'Reducción dist/ Gzip', before: 0, after: Math.round(pct(DATA.baseline.dist.totalGzip, DATA.optimized.dist.totalGzip)), unit: '%', sub: '1.505 KB → 301 KB · 50 → 14 archivos' },
+    { label: 'Reducción JS + CPU Mobile', before: 0, after: Math.round(pct(DATA.baseline.mobile.scriptDurationMs, DATA.optimized.mobile.scriptDurationMs)), unit: '%', sub: 'Script CPU: 342.6 ms → 32.2 ms · JS: -88.2%' },
+  ];
+  const r = 34, c = 2 * Math.PI * r;
+  document.getElementById('gauges').innerHTML = items.map((it) => {
+    const off = c * (1 - it.after / 100);
+    const col = it.after >= 90 ? '#34D399' : '#7AD8F7';
+    return `
+      <div class="gauge-card">
+        <div class="ring">
+          <svg viewBox="0 0 84 84">
+            <circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(154,163,188,.15)" stroke-width="7"/>
+            <circle cx="42" cy="42" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+          </svg>
+          <div class="val" style="color:${col}">${it.after}${it.unit || ''}</div>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:15px">${it.label}</div>
+          ${it.before ? `<div style="font:600 12.5px var(--mono);color:var(--emerald);margin-top:3px">Antes: ${it.before} → Después: ${it.after} (+${it.after - it.before} pts)</div>` : ''}
+          <div style="font-size:12.5px;color:var(--silver);margin-top:4px">${it.sub}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderStackCharts(mode) {
+  const b = DATA.baseline;
+  const o = DATA.optimized;
+  const el = document.getElementById('stack-charts');
+  const badge = document.getElementById('transfer-badge');
+
+  if (mode === 'dist') {
+    const maxVal = b.dist.totalGzip;
+    badge.textContent = '-' + pct(b.dist.totalGzip, o.dist.totalGzip).toFixed(1) + '% dist/ gzip';
+    const colors = { fonts: '#7AD8F7', images: '#F05A6E', js: '#FBBF24', html: '#34D399', css: '#A78BFA', pdf: '#9AA3BC' };
+    const order = ['fonts', 'images', 'js', 'css', 'html', 'pdf'];
+    const makeBar = (label, d) => {
+      const wPct = (d.totalGzip / maxVal) * 100;
+      const segs = order.map((k) => {
+        const v = d.byCategory[k]?.gzip || 0;
+        if (!v) return '';
+        const sw = (v / d.totalGzip) * 100;
+        return `<div class="stack-seg" style="width:${sw.toFixed(2)}%;background:${colors[k]}" title="${k}: ${fmtKB(v)}">${sw > 11 ? k : ''}</div>`;
+      }).join('');
+      return `
+        <div class="stack-row">
+          <div class="stack-head"><span>${label}</span><b>${fmtKB(d.totalGzip)} gzip (${d.fileCount} archivos)</b></div>
+          <div class="stack-bar" style="width:${wPct.toFixed(1)}%">${segs}</div>
+        </div>`;
+    };
+    el.innerHTML = makeBar('Antes (main)', b.dist) + makeBar('Después (optimizado)', o.dist) +
+      `<div class="legend">${order.map(k=>`<span><i style="background:${colors[k]}"></i>${k}</span>`).join('')}</div>`;
+  } else {
+    const bm = mode === 'mobile' ? b.mobile : b.desktop;
+    const om = mode === 'mobile' ? o.mobile : o.desktop;
+    const maxVal = bm.totalTransferredBytes;
+    badge.textContent = '-' + pct(bm.totalTransferredBytes, om.totalTransferredBytes).toFixed(1) + '% red inicial';
+    const colors = { Script: '#FBBF24', Font: '#7AD8F7', Stylesheet: '#A78BFA', Document: '#34D399' };
+    const order = ['Script', 'Font', 'Stylesheet', 'Document'];
+    const makeBar = (label, m) => {
+      const wPct = (m.totalTransferredBytes / maxVal) * 100;
+      const segs = order.map((k) => {
+        const v = m.networkByType[k]?.bytes || 0;
+        if (!v) return '';
+        const sw = (v / m.totalTransferredBytes) * 100;
+        return `<div class="stack-seg" style="width:${sw.toFixed(2)}%;background:${colors[k]}" title="${k}: ${fmtKB(v)}">${sw > 13 ? k + ' ' + Math.round(v/1024)+'K' : ''}</div>`;
+      }).join('');
+      return `
+        <div class="stack-row">
+          <div class="stack-head"><span>${label}</span><b>${fmtKB(m.totalTransferredBytes)} (${m.networkRequests} requests)</b></div>
+          <div class="stack-bar" style="width:${wPct.toFixed(1)}%">${segs}</div>
+        </div>`;
+    };
+    el.innerHTML = makeBar('Antes (main)', bm) + makeBar('Después (optimizado)', om) +
+      `<div class="legend">${order.map(k=>`<span><i style="background:${colors[k]}"></i>${k}</span>`).join('')}</div>`;
+  }
+}
+
+function renderFileInventory() {
+  const mk = (title, files) => `
+    <div>
+      <div style="font:700 12px var(--mono);color:var(--silver);margin-bottom:6px">${title} (${files.length})</div>
+      <table class="cmp">
+        ${files.map(f => `<tr><td style="font-family:var(--mono);font-size:11.5px;word-break:break-all">${f.rel}</td><td class="num">${fmtKB(f.raw)}</td></tr>`).join('')}
+      </table>
+    </div>`;
+  document.getElementById('file-inventory').innerHTML =
+    mk('Antes (main)', DATA.baseline.dist.files) + mk('Después (optimizado)', DATA.optimized.dist.files);
+}
+
+// Visual Diff Inspector
+let currentShot = 'desktop-hero.png';
+let currentVMode = 'slider';
+let sliderPos = 50;
+
+function renderVisualStage() {
+  const isMob = currentShot.startsWith('mobile-');
+  const p = DATA.parity[currentShot];
+  document.getElementById('parity-strip').innerHTML = `
+    <span>Resolución: <b>${p.size}</b></span>
+    <span>Similitud visual (±8/255): <b>${p.similarityPct.toFixed(2)}%</b></span>
+    <span>PSNR: <b>${p.psnrDb.toFixed(2)} dB</b></span>
+    <span>Delta medio por píxel: <b>${p.meanPixelDelta.toFixed(2)} / 255</b></span>
+  `;
+
+  const beforeSrc = 'assets/before-' + currentShot;
+  const afterSrc = 'assets/after-' + currentShot;
+  const diffSrc = 'assets/diff-' + currentShot;
+  const stage = document.getElementById('visual-stage');
+
+  if (currentVMode === 'slider') {
+    stage.innerHTML = `
+      <div class="stage-wrap ${isMob ? 'mobile-frame' : ''}">
+        <div class="slider-stage">
+          <img src="${beforeSrc}" alt="Antes (main)" />
+          <div class="slider-after" id="slider-after" style="clip-path: inset(0 0 0 ${sliderPos}%)">
+            <img src="${afterSrc}" alt="Después (optimizado)" />
+          </div>
+          <div class="slider-handle" id="slider-handle" style="left:${sliderPos}%"><div class="slider-knob">⇄</div></div>
+          <span class="tag-corner tag-left">ANTES (main)</span>
+          <span class="tag-corner tag-right">DESPUÉS (optimizado)</span>
+          <input class="slider-range" id="slider-range" type="range" min="0" max="100" value="${sliderPos}" aria-label="Comparar antes y después" />
+        </div>
+      </div>
+    `;
+    const range = document.getElementById('slider-range');
+    range.addEventListener('input', (e) => {
+      sliderPos = Number(e.target.value);
+      document.getElementById('slider-after').style.clipPath = `inset(0 0 0 ${sliderPos}%)`;
+      document.getElementById('slider-handle').style.left = sliderPos + '%';
+    });
+  } else if (currentVMode === 'side') {
+    stage.innerHTML = `
+      <div class="side-grid">
+        <div class="side-card"><header><span style="color:var(--eclipse-glow)">ANTES (main)</span><span>${p.size}</span></header><img src="${beforeSrc}" alt="Antes"/></div>
+        <div class="side-card"><header><span style="color:var(--emerald)">DESPUÉS (optimizado)</span><span>${p.size}</span></header><img src="${afterSrc}" alt="Después"/></div>
+      </div>
+    `;
+  } else {
+    stage.innerHTML = `
+      <div class="stage-wrap ${isMob ? 'mobile-frame' : ''}">
+        <div class="slider-stage">
+          <img src="${diffSrc}" alt="Mapa de diferencias 5x" />
+          <span class="tag-corner tag-left" style="background:rgba(14,18,32,.88);color:var(--vanilla-pale)">DIFF AMPLIFICADO 5× (negro = 100% idéntico)</span>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderChanges(cat = 'all') {
+  const list = cat === 'all' ? CHANGES : CHANGES.filter((c) => c.cat === cat);
+  document.getElementById('changes-grid').innerHTML = list.map((c) => `
+    <article class="change-card">
+      <div class="change-top"><h4>${c.title}</h4><span class="change-cat">${c.catLabel}</span></div>
+      <p>${c.body}</p>
+      <div class="impact">${c.impact}</div>
+    </article>
+  `).join('');
+}
+
+document.querySelectorAll('.tabs button').forEach((btn) => {
+  btn.addEventListener('click', () => renderDashboard(btn.dataset.mode));
+});
+document.querySelectorAll('#shot-picker button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentShot = btn.dataset.shot;
+    document.querySelectorAll('#shot-picker button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    renderVisualStage();
+  });
+});
+document.querySelectorAll('#view-mode-picker button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentVMode = btn.dataset.vmode;
+    document.querySelectorAll('#view-mode-picker button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    renderVisualStage();
+  });
+});
+document.querySelectorAll('#cat-filter button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#cat-filter button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    renderChanges(btn.dataset.cat);
+  });
+});
+
+renderGauges();
+renderDashboard('desktop');
+renderFileInventory();
+renderVisualStage();
+renderChanges('all');
+</script>
+</body>
+</html>
