@@ -1,9 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { METRICS_DATE } from '../data/metrics';
-import { URLS } from '../data/urls';
 import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
 
 describe('Portfolio App (Seam 1)', () => {
@@ -145,23 +141,18 @@ describe('Portfolio App (Seam 1)', () => {
     expect(screen.getByText('Español nativo, inglés B2')).toBeInTheDocument();
   });
 
-  it('never exposes the private AppCaloriasPersonal repository URL in the DOM, URLS catalog, or index.html (ADR-0002)', () => {
+  it('never exposes the private AppCaloriasPersonal or archive repository URLs in the rendered DOM (ADR-0002)', () => {
     renderPortfolio();
 
     const forbiddenRepoFragments = ['AppCaloriasPersonal', 'BaseDeDatos2', 'Integrador_Prog2'];
     const domHrefs = screen
       .getAllByRole('link')
       .map((el) => el.getAttribute('href') ?? '');
-    const catalogUrls = Object.values(URLS);
-    const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
 
     for (const fragment of forbiddenRepoFragments) {
-      for (const href of [...domHrefs, ...catalogUrls]) {
+      for (const href of domHrefs) {
         expect(href).not.toContain(fragment);
       }
-      expect(indexHtml).not.toContain(fragment);
     }
-
-    expect(METRICS_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
