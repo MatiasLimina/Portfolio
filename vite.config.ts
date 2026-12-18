@@ -54,8 +54,27 @@ export default defineConfig(({ command }) => ({
     __BUILD_MODE__: JSON.stringify(resolveBuildMode(command)),
   },
   test: {
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
     globals: false,
+    projects: [
+      {
+        test: {
+          name: 'node',
+          environment: 'node',
+          pool: 'threads',
+          include: ['src/__tests__/**/*.node.test.ts', 'src/__tests__/i18n.test.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'happy-dom',
+          environment: 'happy-dom',
+          pool: 'threads',
+          setupFiles: ['./src/test/setup.ts'],
+          include: ['src/__tests__/**/*.test.{ts,tsx}'],
+          exclude: ['src/__tests__/**/*.node.test.ts', 'src/__tests__/i18n.test.ts'],
+        },
+      },
+    ],
   },
 }));
