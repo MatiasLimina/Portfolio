@@ -7,6 +7,7 @@ import { injectHtmlFragments } from './src/lib/htmlFragments';
 import { applyAbsoluteSocialUrls, resolveSocialOrigin } from './src/lib/socialMeta';
 
 const ROOT_DIR = dirname(fileURLToPath(import.meta.url));
+const CRITICAL_FONT_PREFIXES = ['cormorant-garamond-500-', 'dm-sans-400-'] as const;
 
 function resolveBuildMode(command: 'serve' | 'build'): 'development' | 'preview' | 'production' {
   if (command === 'serve') {
@@ -40,8 +41,31 @@ function socialMetaUrlsPlugin(): Plugin {
   };
 }
 
+// Preloads the two above-the-fold font files so they don't wait for the CSS to be parsed.
+function criticalFontPreloadPlugin(): Plugin {
+  return {
+    name: 'portfolio-critical-font-preload',
+    apply: 'build',
+    transformIndexHtml(_html, ctx) {
+      const fontFiles = Object.keys(ctx.bundle ?? {}).filter((file) => file.endsWith('.woff2'));
+      return CRITICAL_FONT_PREFIXES.flatMap((prefix) => {
+        const file = fontFiles.find((f) => f.split('/').pop()?.startsWith(prefix));
+        return file
+          ? [
+              {
+                tag: 'link',
+                attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `/${file}` },
+                injectTo: 'head' as const,
+              },
+            ]
+          : [];
+      });
+    },
+  };
+}
+
 export default defineConfig(({ command }) => ({
-  plugins: [react(), htmlFragmentsPlugin(), socialMetaUrlsPlugin()],
+  plugins: [react(), htmlFragmentsPlugin(), socialMetaUrlsPlugin(), criticalFontPreloadPlugin()],
   build: {
     rollupOptions: {
       input: {

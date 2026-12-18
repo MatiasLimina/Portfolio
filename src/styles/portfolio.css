@@ -3,15 +3,16 @@
   position: relative;
   z-index: 30;
   border-bottom: 1px solid var(--hairline);
-  background: rgba(7, 8, 15, 0.84);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--veil);
 }
 
 @media (min-width: 820px) {
   .running-head {
     position: sticky;
     top: 0;
+    background: rgba(7, 8, 15, 0.84);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
 }
 
@@ -132,6 +133,7 @@
   width: 32%;
   height: 100%;
   pointer-events: none;
+  contain: layout style paint;
   -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 38%);
   mask-image: linear-gradient(90deg, transparent 10%, #000 38%);
 }
@@ -289,6 +291,73 @@
 .chapter {
   position: relative;
   padding-block: clamp(42px, 4.6vw, 62px);
+}
+
+.how-band,
+#mstack,
+#proyectos,
+#capacidades,
+#contacto,
+.colophon-foot {
+  content-visibility: auto;
+}
+
+.cv-ready .how-band,
+.cv-ready #mstack,
+.cv-ready #proyectos,
+.cv-ready #capacidades {
+  content-visibility: visible;
+  contain: layout style;
+}
+
+.how-band {
+  contain-intrinsic-size: auto 1411px;
+}
+
+#mstack {
+  contain-intrinsic-size: auto 765px;
+}
+
+#proyectos {
+  contain-intrinsic-size: auto 747px;
+}
+
+#capacidades {
+  contain-intrinsic-size: auto 697px;
+}
+
+#contacto {
+  contain-intrinsic-size: auto 773px;
+}
+
+.colophon-foot {
+  contain-intrinsic-size: auto 73px;
+}
+
+@media (max-width: 759px) {
+  .how-band {
+    contain-intrinsic-size: auto 2046px;
+  }
+
+  #mstack {
+    contain-intrinsic-size: auto 1488px;
+  }
+
+  #proyectos {
+    contain-intrinsic-size: auto 1101px;
+  }
+
+  #capacidades {
+    contain-intrinsic-size: auto 1181px;
+  }
+
+  #contacto {
+    contain-intrinsic-size: auto 721px;
+  }
+
+  .colophon-foot {
+    contain-intrinsic-size: auto 97px;
+  }
 }
 
 @media (min-width: 820px) {
