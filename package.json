@@ -8,6 +8,7 @@
     "build": "tsc -b && vitest run src/__tests__/i18n.test.ts && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "node .cursor/skills/verify-portfolio/scripts/smoke-e2e.mjs",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
