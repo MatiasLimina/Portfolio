@@ -1,14 +1,23 @@
 import { screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { ContactSection } from '../components/ContactSection';
+import { HeroSection } from '../components/HeroSection';
+import { NightVanillaDefs } from '../components/NightVanillaDefs';
+import { NightVanillaThreshold } from '../components/NightVanillaThreshold';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('Night Vanilla en los umbrales (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
   it('renders static Night Vanilla thresholds below Hero content and before Contact content with dual framing and 3 depth planes', () => {
-    renderPortfolio({ navigatorLanguage: 'es-AR' });
+    renderSection(
+      <>
+        <HeroSection />
+        <ContactSection />
+      </>,
+    );
 
     const hero = screen.getByRole('region', { name: 'Matías Limina' });
     const contact = screen.getByRole('region', { name: 'Contacto' });
@@ -56,7 +65,13 @@ describe('Night Vanilla en los umbrales (Seam 1)', () => {
   });
 
   it('mounts shared botanical <defs> for all 4 species (9 variants) using CSS visual tokens and zero hardcoded v1 hex colors', () => {
-    const { container } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+    const { container } = renderSection(
+      <>
+        <NightVanillaDefs />
+        <NightVanillaThreshold variant="hero" />
+        <NightVanillaThreshold variant="contact" />
+      </>,
+    );
 
     const defsSvg = container.querySelector<SVGSVGElement>('svg[data-night-vanilla-defs]');
     expect(defsSvg).not.toBeNull();
@@ -154,9 +169,14 @@ describe('Night Vanilla en los umbrales (Seam 1)', () => {
   });
 
   it('keeps Night Vanilla strictly decorative, hidden from screen readers, and free of canvas elements', () => {
-    const { container } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+    const { container } = renderSection(
+      <>
+        <NightVanillaDefs />
+        <NightVanillaThreshold variant="hero" />
+        <NightVanillaThreshold variant="contact" />
+      </>,
+    );
 
-    // Zero <canvas> elements anywhere in the portfolio
     expect(container.querySelectorAll('canvas')).toHaveLength(0);
 
     const defsSvg = container.querySelector<SVGSVGElement>('svg[data-night-vanilla-defs]')!;

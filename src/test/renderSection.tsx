@@ -1,7 +1,7 @@
 import { StrictMode, type ReactElement, type ReactNode } from 'react';
-import { render, type RenderOptions, type RenderResult } from '@testing-library/react';
+import { act, render, type RenderOptions, type RenderResult } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
-import { LanguageProvider } from '../i18n/LanguageContext';
+import { LanguageProvider, useLanguage } from '../i18n/LanguageContext';
 import type { Lang } from '../i18n/types';
 import {
   applyBrowserEnvironment,
@@ -24,10 +24,23 @@ export interface RenderSectionOptions {
 
 export interface RenderSectionResult extends RenderResult {
   readonly user: UserEvent;
+  readonly setLang: (next: Lang) => void;
 }
 
 export function resetSectionEnvironment(): void {
   resetTestEnvironment();
+}
+
+function LanguageBridge({
+  onBind,
+  children,
+}: {
+  readonly onBind: (setLang: (next: Lang) => void) => void;
+  readonly children: ReactNode;
+}) {
+  const { setLang } = useLanguage();
+  onBind(setLang);
+  return <>{children}</>;
 }
 
 export function renderSection(
@@ -53,11 +66,31 @@ export function renderSection(
     clipboard,
   });
 
+  let boundSetLang: ((next: Lang) => void) | null = null;
+  const handleBind = (nextSetLang: (next: Lang) => void) => {
+    boundSetLang = nextSetLang;
+  };
+
   function Wrapper({ children }: { readonly children: ReactNode }) {
-    const content = <LanguageProvider>{children}</LanguageProvider>;
+    const content = (
+      <LanguageProvider>
+        <LanguageBridge onBind={handleBind}>{children}</LanguageBridge>
+      </LanguageProvider>
+    );
     return strictMode ? <StrictMode>{content}</StrictMode> : content;
   }
 
   const renderOptions: Omit<RenderOptions, 'queries'> = { wrapper: Wrapper };
-  return attachLazyUser(render(ui, renderOptions), clipboard);
+  const result = attachLazyUser(render(ui, renderOptions), clipboard);
+
+  return Object.assign(result, {
+    setLang(next: Lang): void {
+      if (!boundSetLang) {
+        throw new Error('LanguageProvider is not mounted');
+      }
+      act(() => {
+        boundSetLang?.(next);
+      });
+    },
+  });
 }

@@ -121,6 +121,12 @@ describe('renderSection helper', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(window.localStorage.getItem('ml-lang')).toBe('en');
     expect(screen.getByRole('region', { name: 'Projects' })).toBeInTheDocument();
+
+    result.setLang('es');
+
+    expect(document.documentElement.lang).toBe('es');
+    expect(window.localStorage.getItem('ml-lang')).toBe('es');
+    expect(screen.getByRole('region', { name: 'Proyectos' })).toBeInTheDocument();
   });
 
   it('instantiates userEvent lazily, memoizes it, and preserves clipboard stubs for isolated section interactions', async () => {

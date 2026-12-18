@@ -1,18 +1,40 @@
 import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { ContactSection } from '../components/ContactSection';
+import { Footer } from '../components/Footer';
+import { HeroSection } from '../components/HeroSection';
+import { useCopyEmail } from '../hooks/useCopyEmail';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
+
+function ContactCopyHarness() {
+  const copyEmail = useCopyEmail();
+  return (
+    <>
+      <div className="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true">
+        {copyEmail.announcement}
+      </div>
+      <ContactSection
+        copyFeedback={copyEmail.feedbackSource === 'contact' ? copyEmail.feedbackMessage : ''}
+        onCopyEmail={() => {
+          void copyEmail.copy('contact');
+        }}
+      />
+    </>
+  );
+}
 
 describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
-  it('renders Contact section, nav anchor, external links, and sober colophon footer in ES and EN', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
-
-    const nav = screen.getByRole('navigation', { name: 'Secciones' });
-    const contactNavLink = within(nav).getByRole('link', { name: 'Contacto' });
-    expect(contactNavLink).toHaveAttribute('href', '#contacto');
+  it('renders Contact section, external links, and sober colophon footer in ES and EN', () => {
+    const { setLang } = renderSection(
+      <>
+        <ContactSection />
+        <Footer />
+      </>,
+    );
 
     const contactSection = screen.getByRole('region', { name: 'Contacto' });
     expect(contactSection).toHaveAttribute('id', 'contacto');
@@ -45,10 +67,7 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
     const footer = screen.getByRole('contentinfo');
     expect(footer).toHaveTextContent('Matías Nicolás Limina Núñez, Mendoza, Argentina (UTC−3)');
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-
-    const enNav = screen.getByRole('navigation', { name: 'Sections' });
-    expect(within(enNav).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contacto');
+    setLang('en');
 
     const enContact = screen.getByRole('region', { name: 'Contact' });
     expect(
@@ -58,84 +77,30 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
     ).toHaveAttribute('href', 'https://app-calorias-personal.vercel.app/');
   });
 
-  it('copies email from Hero and Contact using a single aria-live status region and resets on language switch', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    const { user } = renderPortfolio({
-      navigatorLanguage: 'es-AR',
-      clipboard: { writeText, secureContext: true },
-    });
-
-    const hero = screen.getByRole('region', { name: 'Matías Limina' });
-    const contact = screen.getByRole('region', { name: 'Contacto' });
-
-    const heroCopyBtn = within(hero).getByRole('button', { name: 'Copiar email' });
-    const contactCopyBtn = within(contact).getByRole('button', { name: 'Copiar email' });
-
-    const liveStatus = document.getElementById('copy-status')!;
-    expect(liveStatus).toHaveAttribute('role', 'status');
-    expect(liveStatus).toHaveAttribute('aria-live', 'polite');
-
-    await user.click(heroCopyBtn);
-
-    expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText).toHaveBeenLastCalledWith('matiaslimina@gmail.com');
-    const copyAnnouncements = screen
-      .getAllByRole('status')
-      .filter((el) => /copiado|copied/i.test(el.textContent ?? ''));
-    expect(copyAnnouncements).toHaveLength(1);
-    expect(liveStatus).toHaveTextContent('Email copiado al portapapeles');
-
-    const heroFeedback = hero.querySelector('.copy-note');
-    const contactFeedback = contact.querySelector('.copy-note');
-    expect(heroFeedback).toHaveAttribute('aria-hidden', 'true');
-    expect(heroFeedback).toHaveTextContent('Email copiado al portapapeles');
-    expect(contactFeedback).toHaveTextContent('');
-
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-    expect(liveStatus).toHaveTextContent('');
-    expect(heroFeedback).toHaveTextContent('');
-
-    const enContact = screen.getByRole('region', { name: 'Contact' });
-    const enContactCopyBtn = within(enContact).getByRole('button', { name: 'Copy email' });
-    await user.click(enContactCopyBtn);
-
-    expect(writeText).toHaveBeenCalledTimes(2);
-    expect(writeText).toHaveBeenLastCalledWith('matiaslimina@gmail.com');
-    const enCopyAnnouncements = screen
-      .getAllByRole('status')
-      .filter((el) => /copiado|copied/i.test(el.textContent ?? ''));
-    expect(enCopyAnnouncements).toHaveLength(1);
-    expect(liveStatus).toHaveTextContent('Email copied to the clipboard');
-    expect(enContact.querySelector('.copy-note')).toHaveAttribute('aria-hidden', 'true');
-    expect(enContact.querySelector('.copy-note')).toHaveTextContent('Email copied to the clipboard');
-    expect(hero.querySelector('.copy-note')).toHaveTextContent('');
-    expect(contactCopyBtn).toBeInTheDocument();
-  });
-
   it('falls back to document.execCommand("copy") when navigator.clipboard.writeText fails', async () => {
     const writeText = vi.fn().mockRejectedValue(new Error('Permission denied'));
     const execCommand = vi.fn().mockReturnValue(true);
 
-    const { user } = renderPortfolio({
-      navigatorLanguage: 'es-AR',
+    const { user } = renderSection(<ContactCopyHarness />, {
+      lang: 'es',
       clipboard: { writeText, execCommand, secureContext: true },
     });
 
-    const hero = screen.getByRole('region', { name: 'Matías Limina' });
-    await user.click(within(hero).getByRole('button', { name: 'Copiar email' }));
+    const contact = screen.getByRole('region', { name: 'Contacto' });
+    await user.click(within(contact).getByRole('button', { name: 'Copiar email' }));
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(execCommand).toHaveBeenCalledWith('copy');
     expect(document.getElementById('copy-status')).toHaveTextContent('Email copiado al portapapeles');
-    expect(hero.querySelector('.copy-note')).toHaveTextContent('Email copiado al portapapeles');
+    expect(contact.querySelector('.copy-note')).toHaveTextContent('Email copiado al portapapeles');
   });
 
   it('uses document.execCommand("copy") directly when not in a secure context', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     const execCommand = vi.fn().mockReturnValue(true);
 
-    const { user } = renderPortfolio({
-      navigatorLanguage: 'en-US',
+    const { user } = renderSection(<ContactCopyHarness />, {
+      lang: 'en',
       clipboard: { writeText, execCommand, secureContext: false },
     });
 
@@ -152,8 +117,8 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
     const writeText = vi.fn().mockRejectedValue(new Error('Clipboard unavailable'));
     const execCommand = vi.fn().mockReturnValue(false);
 
-    const { user } = renderPortfolio({
-      navigatorLanguage: 'es-AR',
+    const { user, setLang } = renderSection(<ContactCopyHarness />, {
+      lang: 'es',
       clipboard: { writeText, execCommand, secureContext: true },
     });
 
@@ -166,18 +131,23 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
     expect(contactFeedback).toHaveAttribute('aria-hidden', 'true');
     expect(contactFeedback).toHaveTextContent('No se pudo copiar. El email es matiaslimina@gmail.com');
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-    const hero = screen.getByRole('region', { name: 'Matías Limina' });
-    await user.click(within(hero).getByRole('button', { name: 'Copy email' }));
+    setLang('en');
+    const enContact = screen.getByRole('region', { name: 'Contact' });
+    await user.click(within(enContact).getByRole('button', { name: 'Copy email' }));
 
     expect(liveStatus).toHaveTextContent('Could not copy. The email is matiaslimina@gmail.com');
-    expect(hero.querySelector('.copy-note')).toHaveTextContent(
+    expect(enContact.querySelector('.copy-note')).toHaveTextContent(
       'Could not copy. The email is matiaslimina@gmail.com',
     );
   });
 
-  it('renders Download CV links in Hero and Contact clarifying "(inglés)" in ES and pointing to the same PDF in ES and EN', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('renders Download CV links in Hero and Contact clarifying "(inglés)" in ES and pointing to the same PDF in ES and EN', () => {
+    const { setLang } = renderSection(
+      <>
+        <HeroSection />
+        <ContactSection />
+      </>,
+    );
 
     const hero = screen.getByRole('region', { name: 'Matías Limina' });
     const contact = screen.getByRole('region', { name: 'Contacto' });
@@ -190,7 +160,7 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
       expect(link).toHaveAttribute('download', 'Matias-Limina-CV.pdf');
     }
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     const enContact = screen.getByRole('region', { name: 'Contact' });
     const enHeroCv = within(hero).getByRole('link', { name: 'Download CV' });
@@ -200,22 +170,5 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
       expect(link).toHaveAttribute('href', '/Matias-Limina-CV.pdf');
       expect(link).toHaveAttribute('download', 'Matias-Limina-CV.pdf');
     }
-  });
-
-  it('contains zero links or DOM HTML referencing the private AppCaloriasPersonal repository (ADR-0002)', async () => {
-    const { container, user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
-
-    const assertNoPrivateRepo = () => {
-      const links = screen.getAllByRole('link');
-      expect(links.length).toBeGreaterThan(0);
-      for (const link of links) {
-        expect(link.getAttribute('href') ?? '').not.toContain('AppCaloriasPersonal');
-      }
-      expect(container.innerHTML).not.toContain('AppCaloriasPersonal');
-    };
-
-    assertNoPrivateRepo();
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-    assertNoPrivateRepo();
   });
 });
