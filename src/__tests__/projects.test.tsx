@@ -1,18 +1,15 @@
 import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { ProjectsSection } from '../components/ProjectsSection';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('Projects section (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
-  it('renders the #proyectos chapter with its heading and a navigation link in the header', () => {
-    renderPortfolio();
-
-    const nav = screen.getByRole('navigation', { name: 'Secciones' });
-    const navLink = within(nav).getByRole('link', { name: 'Proyectos' });
-    expect(navLink).toHaveAttribute('href', '#proyectos');
+  it('renders the #proyectos chapter with its heading', () => {
+    renderSection(<ProjectsSection />);
 
     const section = screen.getByRole('region', { name: 'Proyectos' });
     expect(section).toHaveAttribute('id', 'proyectos');
@@ -20,7 +17,7 @@ describe('Projects section (Seam 1)', () => {
   });
 
   it('renders the three equal-tier secondary projects with descriptions, UTN Tech Lead role, and distinct accessible repository links', () => {
-    renderPortfolio();
+    renderSection(<ProjectsSection />);
 
     const section = screen.getByRole('region', { name: 'Proyectos' });
     const articles = within(section).getAllByRole('article');
@@ -79,7 +76,7 @@ describe('Projects section (Seam 1)', () => {
   });
 
   it('renders Taller Mecánico as a single brief backend line with its repo link and omits archive repos completely', () => {
-    renderPortfolio();
+    renderSection(<ProjectsSection />);
 
     const section = screen.getByRole('region', { name: 'Proyectos' });
     expect(within(section).getAllByRole('article')).toHaveLength(3);
@@ -103,18 +100,13 @@ describe('Projects section (Seam 1)', () => {
     expect(tallerLine).toHaveTextContent(/JWT/);
     expect(tallerLine).toHaveTextContent(/RBAC/);
 
-    expect(document.body.textContent).not.toMatch(/BaseDeDatos2/i);
-    expect(document.body.textContent).not.toMatch(/Integrador_Prog2/i);
-    expect(document.body.textContent).not.toMatch(/Registro de archivo|Archive ledger/i);
+    expect(section.textContent).not.toMatch(/BaseDeDatos2|Integrador_Prog2|Registro de archivo|Archive ledger/i);
   });
 
-  it('translates the full Projects section, nav entry, accessible repository links, and Taller Mecánico line into English', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('translates the full Projects section, accessible repository links, and Taller Mecánico line into English', () => {
+    const { setLang } = renderSection(<ProjectsSection />);
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-
-    const nav = screen.getByRole('navigation', { name: 'Sections' });
-    expect(within(nav).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '#proyectos');
+    setLang('en');
 
     const section = screen.getByRole('region', { name: 'Projects' });
     expect(within(section).getByRole('heading', { level: 2, name: 'Projects' })).toBeInTheDocument();

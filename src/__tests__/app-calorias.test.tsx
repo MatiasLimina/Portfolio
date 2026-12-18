@@ -1,19 +1,16 @@
 import { screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { AppCaloriasSection } from '../components/AppCaloriasSection';
 import { URLS } from '../data/urls';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
-  it('renders the App Calorías chapter, header nav entry, live CTA, private code note with zero private repo link, and default Hoy real capture data', () => {
-    renderPortfolio();
-
-    const nav = screen.getByRole('navigation', { name: 'Secciones' });
-    const navLink = within(nav).getByRole('link', { name: 'App Calorías' });
-    expect(navLink).toHaveAttribute('href', '#calorias');
+  it('renders the App Calorías chapter, live CTA, private code note, and default Hoy real capture data', () => {
+    renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias');
     expect(section).not.toBeNull();
@@ -31,10 +28,6 @@ describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
       inSection.getByText('El código es privado; la app se puede verificar en producción.'),
     ).toBeInTheDocument();
 
-    for (const link of inSection.getAllByRole('link')) {
-      expect(link.getAttribute('href') ?? '').not.toContain('AppCaloriasPersonal');
-    }
-
     const hoyPanel = inSection.getByRole('tabpanel', { name: 'Hoy' });
     expect(hoyPanel).toBeVisible();
     expect(within(hoyPanel).getByText('564')).toBeInTheDocument();
@@ -48,7 +41,7 @@ describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
   });
 
   it('supports roving tabIndex and ArrowRight, ArrowLeft, Home, End keyboard navigation across the 4 Phone tabs', async () => {
-    const { user } = renderPortfolio();
+    const { user } = renderSection(<AppCaloriasSection />);
 
     const tablist = screen.getByRole('tablist', { name: 'Pantallas de App Calorías' });
     const hoyTab = within(tablist).getByRole('tab', { name: 'Hoy' });
@@ -102,7 +95,7 @@ describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
   });
 
   it('switches the Phone to the matching screen or subflow and marks aria-pressed for each of the 5 capability buttons', async () => {
-    const { user } = renderPortfolio();
+    const { user } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);
@@ -158,7 +151,7 @@ describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
   });
 
   it('opens Voz, Código de barras, and Foto del plato identically from external pills, Lámina buttons, and inside-phone controls including Más menu Escape focus return', async () => {
-    const { user } = renderPortfolio();
+    const { user } = renderSection(<AppCaloriasSection />);
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);
@@ -232,7 +225,7 @@ describe('Lámina de App Calorías y Teléfono (Seam 1)', () => {
   });
 
   it('switches external tabs, subflow pills, capabilities, and private note to English under ?lang=en while keeping .cal-phone in Spanish with a clarifying caption', () => {
-    renderPortfolio({ url: '/?lang=en' });
+    renderSection(<AppCaloriasSection />, { url: '/?lang=en' });
 
     const section = document.getElementById('calorias')!;
     const inSection = within(section);

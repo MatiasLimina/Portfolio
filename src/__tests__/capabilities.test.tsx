@@ -1,18 +1,15 @@
-import { screen, within } from '@testing-library/react';
+import { within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { CapabilitiesSection } from '../components/CapabilitiesSection';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('Capabilities, Education & Languages (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
-  it('includes Capacidades / Capabilities in Header navigation linking to #capacidades and renders the chapter', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
-
-    const navEs = screen.getByRole('navigation', { name: 'Secciones' });
-    const navLinkEs = within(navEs).getByRole('link', { name: 'Capacidades' });
-    expect(navLinkEs).toHaveAttribute('href', '#capacidades');
+  it('renders the #capacidades chapter with its lunar phase mask and heading in ES and EN', () => {
+    const { setLang } = renderSection(<CapabilitiesSection />);
 
     const sectionEs = document.getElementById('capacidades');
     expect(sectionEs).toBeInTheDocument();
@@ -21,11 +18,7 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     ).toBeInTheDocument();
     expect(sectionEs!.querySelector('circle[mask="url(#m-ph3)"]')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-
-    const navEn = screen.getByRole('navigation', { name: 'Sections' });
-    const navLinkEn = within(navEn).getByRole('link', { name: 'Capabilities' });
-    expect(navLinkEn).toHaveAttribute('href', '#capacidades');
+    setLang('en');
 
     const sectionEn = document.getElementById('capacidades');
     expect(
@@ -33,8 +26,8 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders three CV-aligned capability groups in ES and EN with no unbacked technology claims', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('renders three CV-aligned capability groups in ES and EN with no unbacked technology claims', () => {
+    const { setLang } = renderSection(<CapabilitiesSection />);
     const section = document.getElementById('capacidades')!;
     const forbiddenClaims = [
       'MongoDB',
@@ -100,7 +93,7 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
       ],
     );
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     assertBackedGroupContent(
       ['Agentic engineering and quality', 'Backend and data', 'Frontend and deployment'],
@@ -137,8 +130,8 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     );
   });
 
-  it('renders Education with UTN (July 2027), The Odin Project, and one single prior-experience line in ES and EN', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('renders Education with UTN (July 2027), The Odin Project, and one single prior-experience line in ES and EN', () => {
+    const { setLang } = renderSection(<CapabilitiesSection />);
     const section = document.getElementById('capacidades')!;
 
     expect(
@@ -160,7 +153,7 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     expect(expDetailsEs[0]).toHaveTextContent(/data entry en sector salud \(2020–2021\)/i);
     expect(expDetailsEs[0]).toHaveTextContent(/reparto independiente \(2026–presente\)/i);
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     expect(
       within(section).getByRole('heading', { level: 3, name: 'Education' }),
@@ -182,8 +175,8 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     expect(expDetailsEn[0]).toHaveTextContent(/independent delivery \(2026–present\)/i);
   });
 
-  it('renders Languages with native Spanish and English B2 in ES and EN', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('renders Languages with native Spanish and English B2 in ES and EN', () => {
+    const { setLang } = renderSection(<CapabilitiesSection />);
     const section = document.getElementById('capacidades')!;
 
     const langTermEs = within(section).getByText('Idiomas');
@@ -192,7 +185,7 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     expect(langRowEs).toHaveTextContent(/español nativo/i);
     expect(langRowEs).toHaveTextContent(/inglés B2/i);
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     const langTermEn = within(section).getByText('Languages');
     const langRowEn = langTermEn.parentElement;

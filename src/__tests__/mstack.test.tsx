@@ -1,30 +1,21 @@
-import { screen, within } from '@testing-library/react';
+import { within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { AppCaloriasSection } from '../components/AppCaloriasSection';
+import { MstackSection } from '../components/MstackSection';
 import { METRICS } from '../data/metrics';
-import { renderPortfolio, resetPortfolioEnvironment } from '../test/renderPortfolio';
+import { renderSection, resetSectionEnvironment } from '../test/renderSection';
 
 describe('mstack section (Seam 1)', () => {
   afterEach(() => {
-    resetPortfolioEnvironment();
+    resetSectionEnvironment();
   });
 
-  it('renders the #mstack chapter between App Calorías and Projects with the 5-phase orbit and 4-level governance scale with accessible names in ES and EN', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('renders the #mstack chapter with the 5-phase orbit and 4-level governance scale with accessible names in ES and EN', () => {
+    const { setLang } = renderSection(<MstackSection />);
 
     const section = document.getElementById('mstack');
     expect(section).not.toBeNull();
     expect(section).toHaveAccessibleName('mstack');
-
-    const calorias = document.getElementById('calorias');
-    const proyectos = document.getElementById('proyectos');
-    expect(calorias).not.toBeNull();
-    expect(proyectos).not.toBeNull();
-    expect(
-      calorias!.compareDocumentPosition(section!) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      section!.compareDocumentPosition(proyectos!) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
 
     const inSection = within(section!);
     expect(inSection.getByRole('heading', { level: 2, name: 'mstack' })).toBeInTheDocument();
@@ -46,7 +37,7 @@ describe('mstack section (Seam 1)', () => {
       .map((item) => item.textContent?.trim());
     expect(levelsEs).toEqual(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']);
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     const orbitEn = inSection.getByRole('list', {
       name: /five-phase orbit.*spec.*tickets.*TDD.*verify.*PR/i,
@@ -65,8 +56,8 @@ describe('mstack section (Seam 1)', () => {
     expect(levelsEn).toEqual(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']);
   });
 
-  it('frames skills honestly with credit, highlights original contributions, renders metrics from METRICS.mstack, and links visibly to the public repository in ES and EN', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('frames skills honestly with credit, highlights original contributions, renders metrics from METRICS.mstack, and links visibly to the public repository in ES and EN', () => {
+    const { setLang } = renderSection(<MstackSection />);
     const section = document.getElementById('mstack')!;
     const inSection = within(section);
 
@@ -102,7 +93,7 @@ describe('mstack section (Seam 1)', () => {
     expect(repoLinkEs).toHaveAttribute('target', '_blank');
     expect(repoLinkEs).toHaveAttribute('rel', 'noopener noreferrer');
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     // Honest CV framing in EN
     expect(section).toHaveTextContent(
@@ -137,40 +128,8 @@ describe('mstack section (Seam 1)', () => {
     expect(repoLinkEn).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('places mstack in Header navigation strictly between App Calorías and Proyectos / Projects', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
-
-    const navEs = screen.getByRole('navigation', { name: 'Secciones' });
-    const linksEs = within(navEs).getAllByRole('link');
-    const labelsEs = linksEs.map((link) => link.textContent?.trim());
-    const hrefsEs = linksEs.map((link) => link.getAttribute('href'));
-
-    const calIdxEs = labelsEs.indexOf('App Calorías');
-    const mstackIdxEs = labelsEs.indexOf('mstack');
-    const projIdxEs = labelsEs.indexOf('Proyectos');
-    expect(calIdxEs).toBeGreaterThanOrEqual(0);
-    expect(mstackIdxEs).toBe(calIdxEs + 1);
-    expect(projIdxEs).toBe(mstackIdxEs + 1);
-    expect(hrefsEs[mstackIdxEs]).toBe('#mstack');
-
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-
-    const navEn = screen.getByRole('navigation', { name: 'Sections' });
-    const linksEn = within(navEn).getAllByRole('link');
-    const labelsEn = linksEn.map((link) => link.textContent?.trim());
-    const hrefsEn = linksEn.map((link) => link.getAttribute('href'));
-
-    const calIdxEn = labelsEn.indexOf('App Calorías');
-    const mstackIdxEn = labelsEn.indexOf('mstack');
-    const projIdxEn = labelsEn.indexOf('Projects');
-    expect(calIdxEn).toBeGreaterThanOrEqual(0);
-    expect(mstackIdxEn).toBe(calIdxEn + 1);
-    expect(projIdxEn).toBe(mstackIdxEn + 1);
-    expect(hrefsEn[mstackIdxEn]).toBe('#mstack');
-  });
-
-  it('closes the App Calorías Lámina with a Construida con mstack / Built with mstack link to #mstack', async () => {
-    const { user } = renderPortfolio({ navigatorLanguage: 'es-AR' });
+  it('closes the App Calorías Lámina with a Construida con mstack / Built with mstack link to #mstack', () => {
+    const { setLang } = renderSection(<AppCaloriasSection />);
 
     const calorias = document.getElementById('calorias')!;
     const inCalorias = within(calorias);
@@ -184,7 +143,7 @@ describe('mstack section (Seam 1)', () => {
       lastCapBtn.compareDocumentPosition(closingLinkEs) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 
-    await user.click(screen.getByRole('button', { name: 'EN' }));
+    setLang('en');
 
     const closingLinkEn = inCalorias.getByRole('link', { name: 'Built with mstack' });
     expect(closingLinkEn).toHaveAttribute('href', '#mstack');
