@@ -1037,7 +1037,7 @@ export async function inspectDomState(cdp, origin) {
             /github\\.com\\/.*(?:calor|AppCaloriasPersonal|BaseDeDatos2|Integrador_Prog2)/i.test(h || ''),
           ),
           telLinks: allHrefs.filter((h) => /^tel:/i.test(h || '')),
-          hasPhoneNumberPattern: /(?:\\+54\\s*9?\\s*261|\\b261[-\\s]?\\d{3}[-\\s]?\\d{4}\\b)/.test(bodyText),
+          hasPhoneNumberPattern: /(?:\\+54\\b|\\b261[-\\s]?\\d{3})/.test(bodyText),
         },
       };
     })()`,

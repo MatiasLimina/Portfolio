@@ -7,19 +7,14 @@ import {
   applyBrowserEnvironment,
   attachLazyUser,
   resetTestEnvironment,
+  type BrowserEnvironmentOptions,
   type ClipboardStub,
 } from './testEnvironment';
 
 export type { ClipboardStub };
 
-export interface RenderPortfolioOptions {
-  readonly url?: string;
-  readonly storage?: Record<string, string>;
+export interface RenderPortfolioOptions extends BrowserEnvironmentOptions {
   readonly firstVisit?: boolean;
-  readonly navigatorLanguage?: string;
-  readonly reducedMotion?: boolean;
-  readonly forcedColors?: boolean;
-  readonly clipboard?: ClipboardStub;
   readonly buildMode?: BuildMode;
   readonly strictMode?: boolean;
 }

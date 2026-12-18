@@ -35,7 +35,7 @@ Each feature file starts with an H1 title and one paragraph describing user-visi
 
 ## Features
 
-- [Concealment and Revelación](./concealment.md) covers Primera visita, Skip button and `Escape`, natural reveal persistence (`ml-revealed=1`), `?intro=1` / `?revealed=1` overrides, reduced motion, and ADR-0001 production vs dev behavior for `Repetir revelación`.
+- [Concealment and Revelación](./concealment.md) covers Primera visita, Skip button and `Escape`, natural Revelación persistence (`ml-revealed=1`), `?intro=1` / `?revealed=1` overrides, reduced motion, and ADR-0001 production vs dev behavior for `Repetir revelación`.
 - [Bilingual switcher and metadata](./language-switcher.md) covers `ES`/`EN` toggling, `ml-lang` persistence across reloads, `?lang=en` query precedence, live OG/Twitter meta sync, static `/en.html`, and keeping the interactive Teléfono UI in Spanish.
 - [Interactive App Calorías Teléfono](./app-calorias-phone.md) covers the 4 tabs with keyboard roving, the 4 Agregar sub-flows from both external pills and in-phone controls, capability button synchronization, and the interactive 7-day weight trend.
 - [Contact, clipboard, and CV público](./contact-and-cv.md) covers copying `matiaslimina@gmail.com` from Hero and Contact with live announcements, downloading valid `/Matias-Limina-CV.pdf`, and verifying outbound links.

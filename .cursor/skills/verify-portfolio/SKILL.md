@@ -1,6 +1,6 @@
 ---
 name: verify-portfolio
-description: "Drive and prove user-facing behavior of Matías Limina's bilingual Evernight portfolio web UI (React 19 + Vite 6 static site) in headless Edge/Chrome via CDP, capturing ARIA snapshots, screenshots, and side-effect checks. Reach for this skill before opening a PR or claiming any UI, i18n, Concealment, interactive Teléfono, contact/CV, or ADR-0001/0002 behavior works."
+description: "Drive and prove user-facing behavior of Matías Limina's bilingual Evernight portfolio web UI (React 19 + Vite 6 static site) in headless Edge/Chrome via CDP, capturing ARIA snapshots, screenshots, and side-effect checks. Reach for this skill before opening a PR or claiming any UI, i18n, Concealment, interactive Teléfono, contact/CV público, or ADR-0001/0002 behavior works."
 ---
 
 # Verify Portfolio (`matias-limina-portfolio`)
@@ -13,7 +13,7 @@ Read [features/README.md](./features/README.md) before driving a feature, then f
 
 - **Primary surface:** Web UI (`index.html` for Spanish, `en.html` for English static social tags, static assets under `public/` including `/Matias-Limina-CV.pdf`, `/og-es.png`, `/og-en.png`).
 - **Build modes:**
-  - `preview` (default): runs `npm run build` (`tsc -b && vitest run src/__tests__/i18n.test.ts && vite build`) and serves `dist/` with `vite preview` (`__BUILD_MODE__ === 'production'`). Use this for production-parity verification, including ADR-0001 (absence of `Repetir revelación`) and compiled `dist/en.html`.
+  - `preview` (default): runs `npm run build` (`tsc -b && vitest run --project node src/__tests__/i18n.test.ts && vite build`) and serves `dist/` with `vite preview` (`__BUILD_MODE__ === 'production'`). Use this for production-parity verification, including ADR-0001 (absence of `Repetir revelación`) and compiled `dist/en.html`.
   - `dev`: serves Vite dev server (`__BUILD_MODE__ === 'development'`), which mounts the development-only `Repetir revelación` / `Replay reveal` button in the header.
 - **Isolation:** Multiple runs can execute side by side without interfering. Each `launch` picks free ephemeral ports on `127.0.0.1` (unless `--port` / `--cdp-port` are passed), creates a unique run ID, uses a disposable `--user-data-dir` under `<os.tmpdir()>/verify-portfolio-runs/<runId>/profile`, and stores proof artifacts separately under `<os.tmpdir()>/verify-portfolio-evidence/<runId>/`. Never drive a server or browser not started by this verification run.
 
