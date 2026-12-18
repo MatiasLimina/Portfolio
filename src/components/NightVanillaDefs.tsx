@@ -1,3 +1,72 @@
+function dotArcs(points: readonly (readonly [number, number])[], r: number): string {
+  const d2 = +(r * 2).toFixed(2);
+  return points
+    .map(([cx, cy]) => `M${+(cx - r).toFixed(2)} ${cy}a${r} ${r} 0 1 0 ${d2} 0a${r} ${r} 0 1 0 -${d2} 0`)
+    .join('');
+}
+
+const NV_A1_ANTHERS = dotArcs(
+  [
+    [2.7, -12.8],
+    [11.8, -6.7],
+    [9.9, 6.7],
+    [-2.2, 10.6],
+    [-10, 3.7],
+    [-10.2, -4.6],
+  ],
+  1.1,
+);
+
+const NV_A2_ANTHERS = dotArcs(
+  [
+    [0.6, -10.2],
+    [11.4, -6.9],
+    [9.6, 6.4],
+    [-1.3, 13.6],
+    [-9.4, 4.2],
+    [-9.6, -4.6],
+  ],
+  1.1,
+);
+
+const NV_A3_ANTHERS = dotArcs(
+  [
+    [1.3, -10.3],
+    [7.5, -5.7],
+    [8.5, 5.6],
+    [0.1, 12.4],
+    [-9.6, 3.4],
+    [-7.2, -6.3],
+  ],
+  1.1,
+);
+
+const NV_D1_ANTHERS = dotArcs(
+  [
+    [-11.4, -6.5],
+    [-8.5, -9.9],
+    [-4.7, -14.4],
+    [0.2, -15],
+    [5.6, -13],
+    [8.3, -8.9],
+    [12.9, -8.2],
+  ],
+  1,
+);
+
+const NV_D2_ANTHERS = dotArcs(
+  [
+    [-15.1, -9.2],
+    [-8.8, -9.3],
+    [-6.4, -14.7],
+    [-0.8, -14.7],
+    [6.4, -13.1],
+    [11.2, -12.4],
+    [12.4, -7.5],
+  ],
+  1,
+);
+
 export function NightVanillaDefs() {
   return (
     <svg
@@ -25,14 +94,49 @@ export function NightVanillaDefs() {
           <stop offset=".35" stopColor="var(--nv-petal-mid)" stopOpacity=".5" />
           <stop offset="1" stopColor="var(--nv-petal-mid)" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="nvFogBase">
+          <stop offset="0" stopColor="var(--nv-fog-base)" stopOpacity="1" />
+          <stop offset=".52" stopColor="var(--nv-fog-base)" stopOpacity=".74" />
+          <stop offset=".8" stopColor="var(--nv-fog-base)" stopOpacity=".24" />
+          <stop offset="1" stopColor="var(--nv-fog-base)" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="nvFogDeep">
+          <stop offset="0" stopColor="var(--nv-fog-deep)" stopOpacity="1" />
+          <stop offset=".48" stopColor="var(--nv-fog-deep)" stopOpacity=".72" />
+          <stop offset=".78" stopColor="var(--nv-fog-deep)" stopOpacity=".22" />
+          <stop offset="1" stopColor="var(--nv-fog-deep)" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="nvFogGlow">
+          <stop offset="0" stopColor="var(--nv-glow)" stopOpacity="1" />
+          <stop offset=".42" stopColor="var(--nv-glow)" stopOpacity=".62" />
+          <stop offset=".75" stopColor="var(--nv-glow)" stopOpacity=".16" />
+          <stop offset="1" stopColor="var(--nv-glow)" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="nvBloomHalo">
+          <stop offset="0" stopColor="var(--nv-glow)" stopOpacity=".58" />
+          <stop offset=".42" stopColor="var(--nv-glow)" stopOpacity=".28" />
+          <stop offset=".76" stopColor="var(--nv-glow)" stopOpacity=".07" />
+          <stop offset="1" stopColor="var(--nv-glow)" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="nvPetalSoft" cx=".5" cy="1" r="1.12" fx=".5" fy=".98">
+          <stop offset="0" stopColor="var(--nv-core)" stopOpacity=".72" />
+          <stop offset=".45" stopColor="var(--nv-petal-light)" stopOpacity=".54" />
+          <stop offset=".78" stopColor="var(--nv-petal-mid)" stopOpacity=".24" />
+          <stop offset="1" stopColor="var(--nv-stem)" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="nvBellSoft" cx=".5" cy=".95" r="1.05">
+          <stop offset="0" stopColor="var(--nv-core)" stopOpacity=".7" />
+          <stop offset=".52" stopColor="var(--nv-petal-mid)" stopOpacity=".38" />
+          <stop offset="1" stopColor="var(--nv-stem)" stopOpacity="0" />
+        </radialGradient>
 
-        <filter id="nvFog" x="-30%" y="-150%" width="160%" height="400%">
-          <feGaussianBlur stdDeviation="32" />
+        <filter id="nvFog" x="-15%" y="-60%" width="130%" height="220%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation="24" />
         </filter>
-        <filter id="nvMid" x="-10%" y="-30%" width="120%" height="160%">
+        <filter id="nvMid" x="-5%" y="-15%" width="110%" height="130%" colorInterpolationFilters="sRGB">
           <feGaussianBlur stdDeviation="5" />
         </filter>
-        <filter id="nvBloom" x="-60%" y="-60%" width="220%" height="220%">
+        <filter id="nvBloom" x="-12%" y="-18%" width="124%" height="136%" colorInterpolationFilters="sRGB">
           <feGaussianBlur stdDeviation="6" />
         </filter>
 
@@ -54,18 +158,14 @@ export function NightVanillaDefs() {
         <g id="nvA1c" transform="matrix(1 0 0.22 .6 0 0)">
           <circle r="6.5" fill="var(--nv-petal-light)" opacity=".55" />
           <circle r="3.4" fill="var(--nv-core)" />
-          <path d="M0 0Q-0.4 -6.4 2.7 -12.8" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="2.7" cy="-12.8" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q5.5 -3.4 11.8 -6.7" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="11.8" cy="-6.7" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q5.6 3.3 9.9 6.7" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="9.9" cy="6.7" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-1.5 5.3 -2.2 10.6" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-2.2" cy="10.6" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-5.4 1.9 -10 3.7" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-10" cy="3.7" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-4.9 -2.3 -10.2 -4.6" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-10.2" cy="-4.6" r="1.1" fill="var(--nv-core)" />
+          <path
+            d="M0 0Q-0.4 -6.4 2.7 -12.8M0 0Q5.5 -3.4 11.8 -6.7M0 0Q5.6 3.3 9.9 6.7M0 0Q-1.5 5.3 -2.2 10.6M0 0Q-5.4 1.9 -10 3.7M0 0Q-4.9 -2.3 -10.2 -4.6"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".7"
+            strokeWidth=".6"
+            fill="none"
+          />
+          <path d={NV_A1_ANTHERS} fill="var(--nv-core)" />
         </g>
 
         <g id="nvA2" transform="matrix(1 0 -0.18 .6 0 0)">
@@ -87,18 +187,14 @@ export function NightVanillaDefs() {
         <g id="nvA2c" transform="matrix(1 0 -0.18 .6 0 0)">
           <circle r="6.5" fill="var(--nv-petal-light)" opacity=".55" />
           <circle r="3.4" fill="var(--nv-core)" />
-          <path d="M0 0Q1.9 -5.1 0.6 -10.2" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="0.6" cy="-10.2" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q5.1 -3.4 11.4 -6.9" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="11.4" cy="-6.9" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q3.9 3.2 9.6 6.4" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="9.6" cy="6.4" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-0.9 6.8 -1.3 13.6" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-1.3" cy="13.6" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-3.4 2.1 -9.4 4.2" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-9.4" cy="4.2" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-4.3 -2.3 -9.6 -4.6" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-9.6" cy="-4.6" r="1.1" fill="var(--nv-core)" />
+          <path
+            d="M0 0Q1.9 -5.1 0.6 -10.2M0 0Q5.1 -3.4 11.4 -6.9M0 0Q3.9 3.2 9.6 6.4M0 0Q-0.9 6.8 -1.3 13.6M0 0Q-3.4 2.1 -9.4 4.2M0 0Q-4.3 -2.3 -9.6 -4.6"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".7"
+            strokeWidth=".6"
+            fill="none"
+          />
+          <path d={NV_A2_ANTHERS} fill="var(--nv-core)" />
         </g>
 
         <g id="nvA3" transform="matrix(1 0 -0.05 .6 0 0)">
@@ -118,18 +214,14 @@ export function NightVanillaDefs() {
         <g id="nvA3c" transform="matrix(1 0 -0.05 .6 0 0)">
           <circle r="6.5" fill="var(--nv-petal-light)" opacity=".55" />
           <circle r="3.4" fill="var(--nv-core)" />
-          <path d="M0 0Q-1.4 -5.1 1.3 -10.3" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="1.3" cy="-10.3" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q1 -2.8 7.5 -5.7" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="7.5" cy="-5.7" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q4.4 2.8 8.5 5.6" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="8.5" cy="5.6" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-1 6.2 0.1 12.4" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="0.1" cy="12.4" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-4.3 1.7 -9.6 3.4" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-9.6" cy="3.4" r="1.1" fill="var(--nv-core)" />
-          <path d="M0 0Q-2.9 -3.1 -7.2 -6.3" stroke="var(--nv-vein)" strokeOpacity=".7" strokeWidth=".6" fill="none" />
-          <circle cx="-7.2" cy="-6.3" r="1.1" fill="var(--nv-core)" />
+          <path
+            d="M0 0Q-1.4 -5.1 1.3 -10.3M0 0Q1 -2.8 7.5 -5.7M0 0Q4.4 2.8 8.5 5.6M0 0Q-1 6.2 0.1 12.4M0 0Q-4.3 1.7 -9.6 3.4M0 0Q-2.9 -3.1 -7.2 -6.3"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".7"
+            strokeWidth=".6"
+            fill="none"
+          />
+          <path d={NV_A3_ANTHERS} fill="var(--nv-core)" />
         </g>
 
         <g id="nvB1">
@@ -149,11 +241,15 @@ export function NightVanillaDefs() {
         </g>
         <g id="nvB1c">
           <ellipse cy="-11" rx="7" ry="3.2" fill="var(--nv-core)" opacity=".85" />
-          <path d="M0 -11Q-1.7 -27.6 -8.7 -46.1" stroke="var(--nv-vein)" strokeOpacity=".65" strokeWidth=".6" fill="none" />
+          <path
+            d="M0 -11Q-1.7 -27.6 -8.7 -46.1M0 -11Q0.5 -27.9 2.5 -46.5M0 -11Q2.4 -26.7 12.2 -44.6"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".65"
+            strokeWidth=".6"
+            fill="none"
+          />
           <ellipse cx="-8.7" cy="-46.1" rx="2.2" ry="1" transform="rotate(-14 -8.7 -46.1)" fill="var(--nv-core)" />
-          <path d="M0 -11Q0.5 -27.9 2.5 -46.5" stroke="var(--nv-vein)" strokeOpacity=".65" strokeWidth=".6" fill="none" />
           <ellipse cx="2.5" cy="-46.5" rx="2.2" ry="1" transform="rotate(4 2.5 -46.5)" fill="var(--nv-core)" />
-          <path d="M0 -11Q2.4 -26.7 12.2 -44.6" stroke="var(--nv-vein)" strokeOpacity=".65" strokeWidth=".6" fill="none" />
           <ellipse cx="12.2" cy="-44.6" rx="2.2" ry="1" transform="rotate(20 12.2 -44.6)" fill="var(--nv-core)" />
         </g>
 
@@ -174,11 +270,15 @@ export function NightVanillaDefs() {
         </g>
         <g id="nvB2c">
           <ellipse cy="-11" rx="7" ry="3.2" fill="var(--nv-core)" opacity=".85" />
-          <path d="M0 -11Q1.7 -27.5 8.7 -45.8" stroke="var(--nv-vein)" strokeOpacity=".65" strokeWidth=".6" fill="none" />
+          <path
+            d="M0 -11Q1.7 -27.5 8.7 -45.8M0 -11Q-0.5 -28.8 -2.6 -48M0 -11Q-2.3 -25.3 -11.4 -42.2"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".65"
+            strokeWidth=".6"
+            fill="none"
+          />
           <ellipse cx="8.7" cy="-45.8" rx="2.2" ry="1" transform="rotate(14 8.7 -45.8)" fill="var(--nv-core)" />
-          <path d="M0 -11Q-0.5 -28.8 -2.6 -48" stroke="var(--nv-vein)" strokeOpacity=".65" strokeWidth=".6" fill="none" />
           <ellipse cx="-2.6" cy="-48" rx="2.2" ry="1" transform="rotate(-4 -2.6 -48)" fill="var(--nv-core)" />
-          <path d="M0 -11Q-2.3 -25.3 -11.4 -42.2" stroke="var(--nv-vein)" strokeOpacity=".65" strokeWidth=".6" fill="none" />
           <ellipse cx="-11.4" cy="-42.2" rx="2.2" ry="1" transform="rotate(-20 -11.4 -42.2)" fill="var(--nv-core)" />
         </g>
 
@@ -186,9 +286,7 @@ export function NightVanillaDefs() {
           <path d="M0 -24C13 -21 19 -6 22 12C17 9 13 15 8 12C4 18 -3 18 -7 12C-12 16 -18 10 -21 13C-19 -6 -12 -21 0 -24Z" />
         </g>
         <g id="nvC1v" fill="none" stroke="var(--nv-vein)" strokeOpacity=".4" strokeWidth=".6">
-          <path d="M0 -22Q4 -6 8 11" />
-          <path d="M0 -22Q-5 -6 -7 11" />
-          <path d="M0 -22Q13 -6 20 11" />
+          <path d="M0 -22Q4 -6 8 11M0 -22Q-5 -6 -7 11M0 -22Q13 -6 20 11" />
         </g>
         <g id="nvC1c">
           <ellipse cy="12" rx="15" ry="3.4" fill="var(--nv-core)" opacity=".55" />
@@ -201,9 +299,7 @@ export function NightVanillaDefs() {
           <path d="M0 -24C-13 -21 -19 -6 -22 12C-17 9 -13 15 -8 12C-4 18 3 18 7 12C12 16 18 10 21 13C19 -6 12 -21 0 -24Z" />
         </g>
         <g id="nvC2v" fill="none" stroke="var(--nv-vein)" strokeOpacity=".4" strokeWidth=".6">
-          <path d="M0 -22Q-4 -6 -8 11" />
-          <path d="M0 -22Q5 -6 7 11" />
-          <path d="M0 -22Q-13 -6 -20 11" />
+          <path d="M0 -22Q-4 -6 -8 11M0 -22Q5 -6 7 11M0 -22Q-13 -6 -20 11" />
         </g>
         <g id="nvC2c">
           <ellipse cy="12" rx="15" ry="3.4" fill="var(--nv-core)" opacity=".55" />
@@ -231,20 +327,13 @@ export function NightVanillaDefs() {
         <g id="nvD1c" transform="matrix(1 0 -.12 .58 0 0)">
           <circle r="8" fill="var(--nv-petal-light)" opacity=".5" />
           <circle r="4" fill="var(--nv-core)" />
-          <path d="M0 0L-11.4 -6.5" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-11.4" cy="-6.5" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L-8.5 -9.9" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-8.5" cy="-9.9" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L-4.7 -14.4" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-4.7" cy="-14.4" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L0.2 -15" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="0.2" cy="-15" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L5.6 -13" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="5.6" cy="-13" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L8.3 -8.9" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="8.3" cy="-8.9" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L12.9 -8.2" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="12.9" cy="-8.2" r="1" fill="var(--nv-core)" />
+          <path
+            d="M0 0L-11.4 -6.5M0 0L-8.5 -9.9M0 0L-4.7 -14.4M0 0L0.2 -15M0 0L5.6 -13M0 0L8.3 -8.9M0 0L12.9 -8.2"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".6"
+            strokeWidth=".55"
+          />
+          <path d={NV_D1_ANTHERS} fill="var(--nv-core)" />
         </g>
 
         <g id="nvD2" transform="matrix(1 0 -.12 .58 0 0)">
@@ -266,20 +355,13 @@ export function NightVanillaDefs() {
         <g id="nvD2c" transform="matrix(1 0 -.12 .58 0 0)">
           <circle r="8" fill="var(--nv-petal-light)" opacity=".5" />
           <circle r="4" fill="var(--nv-core)" />
-          <path d="M0 0L-15.1 -9.2" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-15.1" cy="-9.2" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L-8.8 -9.3" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-8.8" cy="-9.3" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L-6.4 -14.7" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-6.4" cy="-14.7" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L-0.8 -14.7" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="-0.8" cy="-14.7" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L6.4 -13.1" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="6.4" cy="-13.1" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L11.2 -12.4" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="11.2" cy="-12.4" r="1" fill="var(--nv-core)" />
-          <path d="M0 0L12.4 -7.5" stroke="var(--nv-vein)" strokeOpacity=".6" strokeWidth=".55" />
-          <circle cx="12.4" cy="-7.5" r="1" fill="var(--nv-core)" />
+          <path
+            d="M0 0L-15.1 -9.2M0 0L-8.8 -9.3M0 0L-6.4 -14.7M0 0L-0.8 -14.7M0 0L6.4 -13.1M0 0L11.2 -12.4M0 0L12.4 -7.5"
+            stroke="var(--nv-vein)"
+            strokeOpacity=".6"
+            strokeWidth=".55"
+          />
+          <path d={NV_D2_ANTHERS} fill="var(--nv-core)" />
         </g>
       </defs>
     </svg>

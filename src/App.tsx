@@ -14,11 +14,13 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { useConcealment } from './hooks/useConcealment';
 import { useCopyEmail } from './hooks/useCopyEmail';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import type { Lang } from './i18n/types';
 
 export type BuildMode = 'development' | 'preview' | 'production';
 
 export interface AppProps {
   readonly buildMode?: BuildMode;
+  readonly initialLang?: Lang;
 }
 
 const BuildModeContext = createContext<BuildMode>('production');
@@ -83,10 +85,10 @@ function PortfolioContent() {
   );
 }
 
-export function App({ buildMode = __BUILD_MODE__ }: AppProps) {
+export function App({ buildMode = __BUILD_MODE__, initialLang }: AppProps) {
   return (
     <BuildModeContext.Provider value={buildMode}>
-      <LanguageProvider>
+      <LanguageProvider initialLang={initialLang}>
         <PortfolioContent />
       </LanguageProvider>
       {buildMode === 'production' && <Analytics mode="production" />}

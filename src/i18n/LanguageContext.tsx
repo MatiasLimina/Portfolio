@@ -5,8 +5,8 @@ import type { Lang, Messages } from './types';
 
 const STORAGE_KEY = 'ml-lang';
 
-function resolveInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'es';
+export function resolveInitialLang(initialLang?: Lang): Lang {
+  if (typeof window === 'undefined') return initialLang ?? 'es';
 
   // 1. Saved manual choice always wins
   try {
@@ -64,8 +64,14 @@ function setSocialImageContent(selector: string, imagePath: string): void {
   el.setAttribute('content', imagePath);
 }
 
-export function LanguageProvider({ children }: { readonly children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(resolveInitialLang);
+export function LanguageProvider({
+  children,
+  initialLang,
+}: {
+  readonly children: ReactNode;
+  readonly initialLang?: Lang;
+}) {
+  const [lang, setLangState] = useState<Lang>(() => resolveInitialLang(initialLang));
   const [langVersion, setLangVersion] = useState(0);
 
   const messages: Messages = lang === 'en' ? en : es;

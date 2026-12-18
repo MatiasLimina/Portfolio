@@ -24,6 +24,7 @@
   width: 100%;
   overflow: hidden;
   isolation: isolate;
+  contain: layout style paint;
   pointer-events: none;
   user-select: none;
 }

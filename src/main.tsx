@@ -1,9 +1,4 @@
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/dm-sans/400.css';
-import '@fontsource/dm-sans/500.css';
-import '@fontsource/dm-sans/600.css';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/portfolio.css';
@@ -17,12 +12,29 @@ import './styles/capabilities.css';
 import './styles/contact.css';
 import './styles/night-vanilla.css';
 
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { StrictMode, startTransition } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
+import { resolveInitialLang } from './i18n/LanguageContext';
+import { resolveConcealmentPolicy } from './lib/concealmentPolicy';
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!;
+const appTree = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+const ssrLang = rootEl.getAttribute('data-ssr-lang');
+const canHydrate =
+  rootEl.hasChildNodes() &&
+  ssrLang === resolveInitialLang() &&
+  !resolveConcealmentPolicy().shouldConceal;
+
+if (canHydrate) {
+  startTransition(() => {
+    hydrateRoot(rootEl, appTree);
+  });
+} else {
+  createRoot(rootEl).render(appTree);
+}

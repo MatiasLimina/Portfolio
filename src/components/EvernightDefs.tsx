@@ -26,7 +26,13 @@ export function EvernightDefs() {
           <stop offset=".76" stopColor="#C9223B" stopOpacity=".12" />
           <stop offset="1" stopColor="#C9223B" stopOpacity="0" />
         </radialGradient>
-        <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <radialGradient id="g-ring-glow" r="50%">
+          <stop offset=".74" stopColor="#C9223B" stopOpacity="0" />
+          <stop offset=".85" stopColor="#C9223B" stopOpacity=".58" />
+          <stop offset=".91" stopColor="#C9223B" stopOpacity=".3" />
+          <stop offset="1" stopColor="#C9223B" stopOpacity="0" />
+        </radialGradient>
+        <filter id="f-glow" x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
           <feGaussianBlur stdDeviation="4" />
         </filter>
         <linearGradient id="g-trend" x1="0" y1="0" x2="0" y2="1">

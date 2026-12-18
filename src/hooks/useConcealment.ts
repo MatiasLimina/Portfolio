@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   markConcealmentRevealed,
@@ -116,7 +118,7 @@ export function useConcealment(): ConcealmentState {
   }, []);
 
   // Syncs <html> classes, aims the seal before .run, and manages focus across inert transitions.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const rootEl = document.documentElement;
     if (isConcealing) {
       if (getForcedMQ()?.matches) {

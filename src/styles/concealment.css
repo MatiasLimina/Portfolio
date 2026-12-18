@@ -16,6 +16,10 @@
   display: block;
 }
 
+.js.is-concealing .concealment:not(.run) {
+  background: var(--veil);
+}
+
 .veil-layer {
   position: absolute;
   inset: 0;
