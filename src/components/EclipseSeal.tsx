@@ -31,7 +31,7 @@ export function EclipseSeal({ id, svgRef }: EclipseSealProps) {
         <path d={LEAF_PATH} fill="url(#g-thorn-shade)" fillOpacity=".9" />
         <path d={THORN_PATH} fill="url(#g-thorn)" />
       </g>
-      <circle className="glow" r="86" fill="none" stroke="#C9223B" strokeWidth="6" strokeOpacity=".7" filter="url(#f-glow)" />
+      <circle className="glow" r="100" fill="url(#g-ring-glow)" />
       <g className="disc">
         <circle r="80" fill="url(#g-disc)" />
         <circle className="crescent" r="80" fill="url(#g-crescent)" mask="url(#m-crescent)" />

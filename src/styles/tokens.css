@@ -13,8 +13,8 @@
   --hairline: rgba(154, 163, 188, 0.22);
   --hairline-strong: rgba(154, 163, 188, 0.42);
 
-  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", "Cormorant Fallback", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "DM Sans", "DM Sans Fallback", "Segoe UI", system-ui, sans-serif;
   --code: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   --folio: 1200px;

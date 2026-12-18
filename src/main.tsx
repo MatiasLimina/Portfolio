@@ -1,9 +1,4 @@
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/dm-sans/400.css';
-import '@fontsource/dm-sans/500.css';
-import '@fontsource/dm-sans/600.css';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/portfolio.css';
@@ -26,3 +21,19 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// After load, lift content-visibility on mid-page sections during idle time so scrolling into them never pays a first render.
+function warmScrollSections(): void {
+  const run = () => document.documentElement.classList.add('cv-ready');
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(run, { timeout: 1200 });
+  } else {
+    window.setTimeout(run, 300);
+  }
+}
+
+if (document.readyState === 'complete') {
+  warmScrollSections();
+} else {
+  window.addEventListener('load', warmScrollSections, { once: true });
+}

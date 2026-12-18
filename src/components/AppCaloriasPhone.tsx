@@ -189,6 +189,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
             tabIndex={0}
             hidden={activeTab !== 'hoy'}
           >
+            {activeTab === 'hoy' ? (
+              <>
             <div className="cal-top" aria-hidden="true">
               <span className="cal-chev">‹</span>
               <b>Hoy</b>
@@ -279,6 +281,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 </div>
               ))}
             </div>
+              </>
+            ) : null}
           </section>
 
           {/* Agregar */}
@@ -290,7 +294,11 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
             tabIndex={0}
             hidden={activeTab !== 'agregar'}
           >
+            {activeTab === 'agregar' ? (
+              <>
             <div className="cal-view" data-view="main" hidden={activeAgregarView !== 'main'}>
+              {activeAgregarView === 'main' ? (
+                <>
               <div className="cal-titlebar">
                 <b className="cal-h">Agregar</b>
                 <span className="cal-kpill">
@@ -412,10 +420,14 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                   </div>
                 ))}
               </div>
+                </>
+              ) : null}
             </div>
 
             {/* Subflujo Voz */}
             <div className="cal-view" data-view="voz" hidden={activeAgregarView !== 'voz'}>
+              {activeAgregarView === 'voz' ? (
+                <>
               <div className="cal-sub">
                 <button
                   ref={(el) => {
@@ -460,10 +472,14 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 ))}
               </div>
               <span className="cal-cta">Agregar 2 alimentos</span>
+                </>
+              ) : null}
             </div>
 
             {/* Subflujo Código de barras */}
             <div className="cal-view" data-view="codigo" hidden={activeAgregarView !== 'codigo'}>
+              {activeAgregarView === 'codigo' ? (
+                <>
               <div className="cal-sub">
                 <button
                   ref={(el) => {
@@ -512,10 +528,14 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 <span className="cal-src">Valores cada 100 g · Open Food Facts</span>
               </div>
               <span className="cal-cta">Agregar porción</span>
+                </>
+              ) : null}
             </div>
 
             {/* Subflujo Foto del plato */}
             <div className="cal-view" data-view="foto" hidden={activeAgregarView !== 'foto'}>
+              {activeAgregarView === 'foto' ? (
+                <>
               <div className="cal-sub">
                 <button
                   ref={(el) => {
@@ -561,10 +581,14 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
               </div>
               <span className="cal-ok">Formato verificado: 3 alimentos</span>
               <span className="cal-cta">Revisar y agregar</span>
+                </>
+              ) : null}
             </div>
 
             {/* Subflujo Completar el día */}
             <div className="cal-view" data-view="completar" hidden={activeAgregarView !== 'completar'}>
+              {activeAgregarView === 'completar' ? (
+                <>
               <div className="cal-sub">
                 <button
                   ref={(el) => {
@@ -601,7 +625,11 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 </p>
                 <p className="cal-cp-macros">{COMPLETE_DAY_SAMPLE.updatedMacros}</p>
               </div>
+                </>
+              ) : null}
             </div>
+              </>
+            ) : null}
           </section>
 
           {/* Alimentos */}
@@ -613,6 +641,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
             tabIndex={0}
             hidden={activeTab !== 'alimentos'}
           >
+            {activeTab === 'alimentos' ? (
+              <>
             <div className="cal-titlebar">
               <b className="cal-h">Alimentos</b>
               <span className="cal-new">+ Nuevo</span>
@@ -662,6 +692,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 </div>
               </div>
             ))}
+              </>
+            ) : null}
           </section>
 
           {/* Progreso / Tendencia 7d */}
@@ -673,6 +705,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
             tabIndex={0}
             hidden={activeTab !== 'progreso'}
           >
+            {activeTab === 'progreso' ? (
+              <>
             <div className="cal-titlebar">
               <b className="cal-h">Progreso</b>
             </div>
@@ -693,6 +727,8 @@ export function AppCaloriasPhone({ activeTab, activeFlow, onSelect, figureRef }:
                 <span>Importar JSON</span>
               </div>
             </div>
+              </>
+            ) : null}
           </section>
         </div>
 
