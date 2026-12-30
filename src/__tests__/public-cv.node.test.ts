@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import { METRICS } from '../data/metrics';
 
 function decodeUtf16Hex(hex: string): string {
   let result = '';
@@ -108,10 +109,16 @@ describe('Public CV PDF audit (ADR-0002)', () => {
 
     const normalizedText = contentText.replace(/\s+/g, ' ');
     expect(normalizedText).toContain('Matias Limina');
-    expect(normalizedText).toContain('Junior AI Engineer');
+    expect(normalizedText).toContain('Full-Stack Developer');
     expect(normalizedText).toContain('matiaslimina@gmail.com');
     expect(normalizedText).toContain('Mendoza, Argentina');
     expect(normalizedText).toContain('mstack');
+    expect(normalizedText).toContain('Personal Calorie Tracker PWA');
+    expect(normalizedText).toContain('Open to freelance projects');
+    // The CV and the site must quote the same App Calorías figures
+    expect(normalizedText).toContain(
+      `${METRICS.appCalorias.adrs} ADRs, ${METRICS.appCalorias.testFiles} test files`,
+    );
     expect(normalizedText).toContain('UTN');
     expect(normalizedText).toContain('The Odin Project');
 

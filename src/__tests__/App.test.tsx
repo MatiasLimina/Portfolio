@@ -10,11 +10,11 @@ describe('Portfolio App (Seam 1)', () => {
     resetPortfolioEnvironment();
   });
 
-  it('renders the Spanish hero with Junior AI Engineer, marginalia, proof line, skip link, and accessible external links', () => {
+  it('renders the Spanish hero with Full-Stack Developer, marginalia, proof line, skip link, and accessible external links', () => {
     renderPortfolio();
 
     expect(screen.getByRole('heading', { level: 1, name: 'Matías Limina' })).toBeInTheDocument();
-    expect(screen.getByText('Junior AI Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Full-Stack Developer')).toBeInTheDocument();
     expect(screen.getByText('Mendoza, Argentina (UTC−3)')).toBeInTheDocument();
     expect(screen.getByText('Remoto')).toBeInTheDocument();
     expect(screen.getByText('Español nativo, inglés B2')).toBeInTheDocument();
@@ -60,11 +60,11 @@ describe('Portfolio App (Seam 1)', () => {
     renderPortfolio({ navigatorLanguage: 'en-US' });
 
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Matías Limina, Junior AI Engineer');
+    expect(document.title).toBe('Matías Limina, Full-Stack Developer');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'App Calorías in production',
     );
-    expect(screen.getByText('Junior AI Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Full-Stack Developer')).toBeInTheDocument();
     expect(screen.getByText('Remote')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
     expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true');
@@ -142,7 +142,7 @@ describe('Portfolio App (Seam 1)', () => {
     await user.click(screen.getByRole('button', { name: 'EN' }));
 
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Matías Limina, Junior AI Engineer');
+    expect(document.title).toBe('Matías Limina, Full-Stack Developer');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'App Calorías in production',
     );

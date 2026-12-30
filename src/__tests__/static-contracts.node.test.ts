@@ -143,7 +143,7 @@ describe('Static Open Graph & Twitter metadata in ES and EN entrypoints', () => 
     const raw = readRepoFile('index.html');
 
     expect(getHtmlLang(raw)).toBe('es');
-    expect(getTitleText(raw)).toBe('Matías Limina, Junior AI Engineer');
+    expect(getTitleText(raw)).toBe('Matías Limina, Full-Stack Developer');
 
     const desc = getMetaContent(raw, 'name', 'description');
     expect(desc).toContain('App Calorías en producción');
@@ -152,16 +152,16 @@ describe('Static Open Graph & Twitter metadata in ES and EN entrypoints', () => 
     expect(getMetaContent(raw, 'property', 'og:type')).toBe('website');
     expect(getMetaContent(raw, 'property', 'og:locale')).toBe('es_AR');
     expect(getMetaContent(raw, 'property', 'og:locale:alternate')).toBe('en_US');
-    expect(getMetaContent(raw, 'property', 'og:title')).toBe('Matías Limina, Junior AI Engineer');
+    expect(getMetaContent(raw, 'property', 'og:title')).toBe('Matías Limina, Full-Stack Developer');
     expect(getMetaContent(raw, 'property', 'og:description')).toBe(desc);
     expect(getMetaContent(raw, 'property', 'og:image')).toBe('/og-es.png');
     expect(getMetaContent(raw, 'property', 'og:image:width')).toBe('1200');
     expect(getMetaContent(raw, 'property', 'og:image:height')).toBe('630');
     expect(getMetaContent(raw, 'property', 'og:image:alt')).toContain('Matías Limina');
-    expect(getMetaContent(raw, 'property', 'og:image:alt')).toContain('Junior AI Engineer');
+    expect(getMetaContent(raw, 'property', 'og:image:alt')).toContain('Full-Stack Developer');
 
     expect(getMetaContent(raw, 'name', 'twitter:card')).toBe('summary_large_image');
-    expect(getMetaContent(raw, 'name', 'twitter:title')).toBe('Matías Limina, Junior AI Engineer');
+    expect(getMetaContent(raw, 'name', 'twitter:title')).toBe('Matías Limina, Full-Stack Developer');
     expect(getMetaContent(raw, 'name', 'twitter:description')).toBe(desc);
     expect(getMetaContent(raw, 'name', 'twitter:image')).toBe('/og-es.png');
 
@@ -179,7 +179,7 @@ describe('Static Open Graph & Twitter metadata in ES and EN entrypoints', () => 
     const raw = readRepoFile('en.html');
 
     expect(getHtmlLang(raw)).toBe('en');
-    expect(getTitleText(raw)).toBe('Matías Limina, Junior AI Engineer');
+    expect(getTitleText(raw)).toBe('Matías Limina, Full-Stack Developer');
 
     const desc = getMetaContent(raw, 'name', 'description');
     expect(desc).toContain('App Calorías in production');
@@ -188,16 +188,16 @@ describe('Static Open Graph & Twitter metadata in ES and EN entrypoints', () => 
     expect(getMetaContent(raw, 'property', 'og:type')).toBe('website');
     expect(getMetaContent(raw, 'property', 'og:locale')).toBe('en_US');
     expect(getMetaContent(raw, 'property', 'og:locale:alternate')).toBe('es_AR');
-    expect(getMetaContent(raw, 'property', 'og:title')).toBe('Matías Limina, Junior AI Engineer');
+    expect(getMetaContent(raw, 'property', 'og:title')).toBe('Matías Limina, Full-Stack Developer');
     expect(getMetaContent(raw, 'property', 'og:description')).toBe(desc);
     expect(getMetaContent(raw, 'property', 'og:image')).toBe('/og-en.png');
     expect(getMetaContent(raw, 'property', 'og:image:width')).toBe('1200');
     expect(getMetaContent(raw, 'property', 'og:image:height')).toBe('630');
     expect(getMetaContent(raw, 'property', 'og:image:alt')).toContain('Matías Limina');
-    expect(getMetaContent(raw, 'property', 'og:image:alt')).toContain('Junior AI Engineer');
+    expect(getMetaContent(raw, 'property', 'og:image:alt')).toContain('Full-Stack Developer');
 
     expect(getMetaContent(raw, 'name', 'twitter:card')).toBe('summary_large_image');
-    expect(getMetaContent(raw, 'name', 'twitter:title')).toBe('Matías Limina, Junior AI Engineer');
+    expect(getMetaContent(raw, 'name', 'twitter:title')).toBe('Matías Limina, Full-Stack Developer');
     expect(getMetaContent(raw, 'name', 'twitter:description')).toBe(desc);
     expect(getMetaContent(raw, 'name', 'twitter:image')).toBe('/og-en.png');
 

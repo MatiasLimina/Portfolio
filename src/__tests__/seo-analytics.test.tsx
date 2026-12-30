@@ -9,11 +9,11 @@ function getMetaContent(doc: Document, selector: string): string | null {
 function mountSocialMetaTags(imageBase = ''): () => void {
   const tags: Array<{ attr: 'property' | 'name'; key: string; content: string }> = [
     { attr: 'property', key: 'og:locale', content: 'es_AR' },
-    { attr: 'property', key: 'og:title', content: 'Matías Limina, Junior AI Engineer' },
+    { attr: 'property', key: 'og:title', content: 'Matías Limina, Full-Stack Developer' },
     { attr: 'property', key: 'og:description', content: '' },
     { attr: 'property', key: 'og:image', content: `${imageBase}/og-es.png` },
     { attr: 'property', key: 'og:image:alt', content: '' },
-    { attr: 'name', key: 'twitter:title', content: 'Matías Limina, Junior AI Engineer' },
+    { attr: 'name', key: 'twitter:title', content: 'Matías Limina, Full-Stack Developer' },
     { attr: 'name', key: 'twitter:description', content: '' },
     { attr: 'name', key: 'twitter:image', content: `${imageBase}/og-es.png` },
   ];
@@ -48,7 +48,7 @@ describe('Client-side Open Graph & Twitter metadata synchronization', () => {
 
     expect(getMetaContent(document, 'meta[property="og:locale"]')).toBe('es_AR');
     expect(getMetaContent(document, 'meta[property="og:title"]')).toBe(
-      'Matías Limina, Junior AI Engineer',
+      'Matías Limina, Full-Stack Developer',
     );
     expect(getMetaContent(document, 'meta[property="og:description"]')).toContain(
       'App Calorías en producción',
@@ -60,7 +60,7 @@ describe('Client-side Open Graph & Twitter metadata synchronization', () => {
       'App Calorías en producción',
     );
     expect(getMetaContent(document, 'meta[name="twitter:title"]')).toBe(
-      'Matías Limina, Junior AI Engineer',
+      'Matías Limina, Full-Stack Developer',
     );
     expect(getMetaContent(document, 'meta[name="twitter:description"]')).toContain(
       'App Calorías en producción',

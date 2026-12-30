@@ -151,7 +151,7 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     expect(expDetailsEs).toHaveLength(1);
     expect(expDetailsEs[0]).toHaveTextContent(/mantenimiento residencial autónomo \(2020–2025\)/i);
     expect(expDetailsEs[0]).toHaveTextContent(/data entry en sector salud \(2020–2021\)/i);
-    expect(expDetailsEs[0]).toHaveTextContent(/reparto independiente \(2026–presente\)/i);
+    expect(expDetailsEs[0]).toHaveTextContent(/reparto independiente \(2026\)/i);
 
     setLang('en');
 
@@ -172,7 +172,7 @@ describe('Capabilities, Education & Languages (Seam 1)', () => {
     expect(expDetailsEn).toHaveLength(1);
     expect(expDetailsEn[0]).toHaveTextContent(/independent residential maintenance \(2020–2025\)/i);
     expect(expDetailsEn[0]).toHaveTextContent(/healthcare data entry \(2020–2021\)/i);
-    expect(expDetailsEn[0]).toHaveTextContent(/independent delivery \(2026–present\)/i);
+    expect(expDetailsEn[0]).toHaveTextContent(/independent delivery \(2026\)/i);
   });
 
   it('renders Languages with native Spanish and English B2 in ES and EN', () => {
