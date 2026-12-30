@@ -6,7 +6,7 @@ The page exposes keyboard-accessible skiplink and header navigation across all f
 
 - `nav-skiplink` provides a `Saltar al contenido` / `Skip to content` anchor targeting `#main`.
 - `nav-header-anchors` links in exact order to `#calorias`, `#mstack`, `#proyectos`, `#capacidades`, and `#contacto`.
-- `content-how-its-made` renders the "Cómo está hecha" band (local-first SVG architecture diagram, ADRs 0001/0002/0004/0007, 45-star TestSky, and 4 verification layers) immediately without toggling tabs.
+- `content-how-its-made` renders the "Cómo está hecha" band (local-first SVG architecture diagram, ADRs 0001/0002/0004/0007, 49-star TestSky, and 4 verification layers) immediately without toggling tabs.
 - `content-mstack-and-projects` renders `mstack` (with 5-phase orbit, 4-tier governance scale, and public repo link), `Proyectos` (StickerCreator, Dental Appointment System, Full-Stack Web Bookstore, and brief Taller Mecánico line), and `Capacidades` + `Formación`.
 - `content-adr-0002` guarantees zero links to any private App Calorías GitHub repo and zero phone numbers rendered on the page.
 
