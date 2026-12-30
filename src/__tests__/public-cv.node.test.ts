@@ -108,10 +108,11 @@ describe('Public CV PDF audit (ADR-0002)', () => {
 
     const normalizedText = contentText.replace(/\s+/g, ' ');
     expect(normalizedText).toContain('Matias Limina');
-    expect(normalizedText).toContain('Junior AI Engineer');
+    expect(normalizedText).toContain('Full-Stack Developer');
     expect(normalizedText).toContain('matiaslimina@gmail.com');
     expect(normalizedText).toContain('Mendoza, Argentina');
     expect(normalizedText).toContain('mstack');
+    expect(normalizedText).toContain('Personal Calorie Tracker PWA');
     expect(normalizedText).toContain('UTN');
     expect(normalizedText).toContain('The Odin Project');
 

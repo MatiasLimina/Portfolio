@@ -3,12 +3,12 @@ import { PORTFOLIO_EMAIL } from '../data/urls';
 import type { Messages } from './types';
 
 export const es = {
-  'doc.title': 'Matías Limina, Junior AI Engineer',
+  'doc.title': 'Matías Limina, Full-Stack Developer',
   'doc.description':
-    'Portfolio de Matías Limina, Junior AI Engineer. App Calorías en producción y mstack, workflow multi-agente. Mendoza, Argentina, remoto.',
+    'Portfolio de Matías Limina, Full-Stack Developer. App Calorías en producción y mstack, workflow multi-agente. Mendoza, Argentina, remoto.',
   'og.locale': 'es_AR',
   'og.imageAlt':
-    'Matías Limina, Junior AI Engineer. App Calorías en producción y mstack, sobre fondo índigo Evernight con sello eclipse carmesí.',
+    'Matías Limina, Full-Stack Developer. App Calorías en producción y mstack, sobre fondo índigo Evernight con sello eclipse carmesí.',
   'skiplink': 'Saltar al contenido',
   'c.skip': 'Saltar',
   'c.replay': 'Repetir revelación',
@@ -26,7 +26,7 @@ export const es = {
   'hero.langLabel': 'Idiomas',
   'hero.langs': 'Español nativo, inglés B2',
   'hero.fullLabel': 'Nombre completo',
-  'hero.role': 'Junior AI Engineer',
+  'hero.role': 'Full-Stack Developer',
   'hero.stack': 'Python/FastAPI, PostgreSQL, TypeScript/React y workflows multi-agente.',
   'hero.proof': `Hoy en producción: App Calorías (${METRICS.appCalorias.testFiles} archivos de tests y ${METRICS.appCalorias.adrs} ADRs), construida con mstack (${METRICS.mstack.mergedPrs} PRs mergeados de ${METRICS.mstack.closedIssues} issues y ${METRICS.mstack.skills} skills).`,
   'hero.live': 'App Calorías en vivo',
@@ -70,7 +70,7 @@ export const es = {
   'edu.odin': 'The Odin Project, Full Stack',
   'edu.expT': 'Experiencia previa',
   'edu.exp':
-    'Mantenimiento residencial autónomo (2020–2025), data entry en sector salud (2020–2021) y reparto independiente (2026–presente).',
+    'Mantenimiento residencial autónomo (2020–2025), data entry en sector salud (2020–2021) y reparto independiente (2026).',
   'edu.langT': 'Idiomas',
   'edu.lang': 'Español nativo e inglés B2',
   'copy.btn': 'Copiar email',
@@ -79,7 +79,7 @@ export const es = {
   'cv.download': 'Descargar CV (inglés)',
   'contact.title': 'Contacto',
   'contact.lead':
-    'Abierto a posiciones Junior AI Engineer y full-stack, en remoto. El email es la vía más rápida.',
+    'Abierto a proyectos freelance y posiciones full-stack, en remoto. El email es la vía más rápida.',
   'contact.app': 'App Calorías en producción',
   'nav.calorias': 'App Calorías',
   'cal.status': 'En producción en Vercel',

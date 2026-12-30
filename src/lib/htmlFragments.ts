@@ -32,7 +32,7 @@ export function renderNoscriptHtml(lang: 'es' | 'en'): string {
     return `<noscript>
       <main style="max-width:720px;margin:48px auto;padding:0 24px;color:#ECECF4;font-family:system-ui,sans-serif;line-height:1.6;">
         <h1 style="margin:0 0 8px;font-size:2.2rem;">Matías Limina</h1>
-        <p style="margin:0 0 8px;font-weight:600;">Junior AI Engineer</p>
+        <p style="margin:0 0 8px;font-weight:600;">Full-Stack Developer</p>
         <p style="margin:0 0 16px;color:#9AA3BC;">Python/FastAPI, PostgreSQL, TypeScript/React and multi-agent workflows. Mendoza, Argentina (UTC−3), remote. Native Spanish, English B2.</p>
         <p style="margin:0 0 16px;">
           <a href="${URLS.appCaloriasLive}" style="color:#CCF2FF;">App Calorías, live</a> |
@@ -55,7 +55,7 @@ export function renderNoscriptHtml(lang: 'es' | 'en'): string {
   return `<noscript>
       <main style="max-width:720px;margin:48px auto;padding:0 24px;color:#ECECF4;font-family:system-ui,sans-serif;line-height:1.6;">
         <h1 style="margin:0 0 8px;font-size:2.2rem;">Matías Limina</h1>
-        <p style="margin:0 0 8px;font-weight:600;">Junior AI Engineer</p>
+        <p style="margin:0 0 8px;font-weight:600;">Full-Stack Developer</p>
         <p style="margin:0 0 16px;color:#9AA3BC;">Python/FastAPI, PostgreSQL, TypeScript/React y workflows multi-agente. Mendoza, Argentina (UTC−3), remoto. Español nativo, inglés B2.</p>
         <p style="margin:0 0 16px;">
           <a href="${URLS.appCaloriasLive}" style="color:#CCF2FF;">App Calorías en vivo</a> |

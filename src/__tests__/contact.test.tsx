@@ -171,4 +171,16 @@ describe('Contact section, Copy email, and Public CV (Seam 1)', () => {
       expect(link).toHaveAttribute('download', 'Matias-Limina-CV.pdf');
     }
   });
+
+  it('invites freelance projects and full-stack roles in ES and EN', () => {
+    const { setLang } = renderSection(<ContactSection />, { lang: 'es' });
+    expect(screen.getByRole('region', { name: 'Contacto' })).toHaveTextContent(
+      'Abierto a proyectos freelance y posiciones full-stack, en remoto.',
+    );
+
+    setLang('en');
+    expect(screen.getByRole('region', { name: 'Contact' })).toHaveTextContent(
+      'Open to freelance projects and full-stack roles, remote.',
+    );
+  });
 });
