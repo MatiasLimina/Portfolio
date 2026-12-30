@@ -7,7 +7,7 @@ export const METRICS = {
     skills: 20,
   },
   appCalorias: {
-    testFiles: 49,
-    adrs: 8,
+    testFiles: 45,
+    adrs: 7,
   },
 } as const;

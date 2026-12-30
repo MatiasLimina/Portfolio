@@ -270,7 +270,7 @@ describe('Deterministic PRNG and sky generators (src/lib/rng.ts)', () => {
     expect(skyA.constellations[0].points).toBe(HERO_CONSTELLATIONS[0]);
   });
 
-  it('generates deterministic test-sky constellations for edge counts and the 49-file App Calorías sky', () => {
+  it('generates deterministic test-sky constellations for edge counts and the 45-file App Calorías sky', () => {
     expect(generateTestSky(0)).toEqual({ rows: [], stars: [] });
     expect(generateTestSky(-4)).toEqual({ rows: [], stars: [] });
 
@@ -278,17 +278,17 @@ describe('Deterministic PRNG and sky generators (src/lib/rng.ts)', () => {
     expect(single.rows).toEqual([]);
     expect(single.stars).toHaveLength(1);
 
-    const sky49A = generateTestSky(49);
-    const sky49B = generateTestSky(49);
-    expect(sky49A).toEqual(sky49B);
-    expect(sky49A.stars).toHaveLength(49);
-    expect(sky49A.rows).toHaveLength(4);
+    const sky45A = generateTestSky(45);
+    const sky45B = generateTestSky(45);
+    expect(sky45A).toEqual(sky45B);
+    expect(sky45A.stars).toHaveLength(45);
+    expect(sky45A.rows).toHaveLength(4);
 
-    for (const rowPath of sky49A.rows) {
+    for (const rowPath of sky45A.rows) {
       expect(rowPath).toMatch(/^M[\d.]+ [\d.]+(?:L[\d.]+ [\d.]+)+$/);
     }
 
-    sky49A.stars.forEach((star, index) => {
+    sky45A.stars.forEach((star, index) => {
       expect(star.transform).toMatch(/^translate\([\d.]+ [\d.]+\) scale\([\d.]+\)$/);
       expect(star.fill).toBe(index % 7 === 3 ? '#CCF2FF' : '#ECECF4');
       const opacity = Number(star.opacity);

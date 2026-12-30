@@ -21,8 +21,8 @@ describe('Portfolio App (Seam 1)', () => {
     expect(screen.getByText('Matías Nicolás Limina Núñez')).toBeInTheDocument();
 
     const proof = screen.getByText(/App Calorías/i, { selector: 'p' });
-    expect(proof).toHaveTextContent(/49/);
-    expect(proof).toHaveTextContent(/8 ADRs/);
+    expect(proof).toHaveTextContent(/45/);
+    expect(proof).toHaveTextContent(/7 ADRs/);
     expect(proof).toHaveTextContent(/mstack/i);
     expect(proof).toHaveTextContent(/54/);
     expect(proof).toHaveTextContent(/74/);

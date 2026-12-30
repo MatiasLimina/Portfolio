@@ -79,7 +79,7 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     }
   });
 
-  it('renders the four summarized ADRs (0001, 0002, 0004, 0007) and cites the total 8 ADRs in ES and EN', () => {
+  it('renders the four summarized ADRs (0001, 0002, 0004, 0007) and cites the total 7 ADRs in ES and EN', () => {
     const { setLang } = renderSection(<HowItsMadeBand />);
 
     const bandEs = screen
@@ -98,7 +98,7 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     expect(inAdrsEs.getByText(/chat del propio usuario/i)).toBeVisible();
     expect(inAdrsEs.getByText(/reglas de sombra/i)).toBeVisible();
     expect(inAdrsEs.getByText(/restore es parcial/i)).toBeVisible();
-    expect(inBandEs.getByText('Cuatro de los 8 ADRs del repositorio, resumidos.')).toBeVisible();
+    expect(inBandEs.getByText('Cuatro de los 7 ADRs del repositorio, resumidos.')).toBeVisible();
 
     setLang('en');
 
@@ -118,10 +118,10 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
     expect(inAdrsEn.getByText(/user’s own chat/i)).toBeVisible();
     expect(inAdrsEn.getByText(/shadowing rules/i)).toBeVisible();
     expect(inAdrsEn.getByText(/Restore is partial/i)).toBeVisible();
-    expect(inBandEn.getByText('Four of the repository’s 8 ADRs, summarized.')).toBeVisible();
+    expect(inBandEn.getByText('Four of the repository’s 7 ADRs, summarized.')).toBeVisible();
   });
 
-  it('renders the 49-star test sky, summary metrics, and all 4 verification layers without per-layer counts in ES and EN', () => {
+  it('renders the 45-star test sky, summary metrics, and all 4 verification layers without per-layer counts in ES and EN', () => {
     const { setLang } = renderSection(<HowItsMadeBand />);
 
     const bandEs = screen
@@ -131,12 +131,12 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
 
     const skySvg = bandEs.querySelector('svg.test-sky');
     expect(skySvg).not.toBeNull();
-    expect(skySvg!.querySelectorAll('use[href="#star4"]')).toHaveLength(49);
+    expect(skySvg!.querySelectorAll('use[href="#star4"]')).toHaveLength(45);
     expect(skySvg!.querySelectorAll('path').length).toBeGreaterThanOrEqual(4);
     expect(inBandEs.getByText('Una estrella por archivo de tests.')).toBeVisible();
 
-    expect(inBandEs.getByText(/archivos de tests con Vitest/i)).toHaveTextContent(/49\s+archivos de tests con Vitest/i);
-    expect(inBandEs.getByText('ADRs')).toHaveTextContent(/8\s+ADRs/i);
+    expect(inBandEs.getByText(/archivos de tests con Vitest/i)).toHaveTextContent(/45\s+archivos de tests con Vitest/i);
+    expect(inBandEs.getByText('ADRs')).toHaveTextContent(/7\s+ADRs/i);
     expect(inBandEs.getByText('GLOSSARY.md')).toBeVisible();
 
     const layersHeadingEs = inBandEs.getByRole('heading', {
@@ -162,10 +162,10 @@ describe('Banda Cómo está hecha (Seam 1)', () => {
       .closest('section')!;
     const inBandEn = within(bandEn);
 
-    expect(bandEn.querySelectorAll('svg.test-sky use[href="#star4"]')).toHaveLength(49);
+    expect(bandEn.querySelectorAll('svg.test-sky use[href="#star4"]')).toHaveLength(45);
     expect(inBandEn.getByText('One star per test file.')).toBeVisible();
-    expect(inBandEn.getByText(/Vitest test files/i)).toHaveTextContent(/49\s+Vitest test files/i);
-    expect(inBandEn.getByText('ADRs')).toHaveTextContent(/8\s+ADRs/i);
+    expect(inBandEn.getByText(/Vitest test files/i)).toHaveTextContent(/45\s+Vitest test files/i);
+    expect(inBandEn.getByText('ADRs')).toHaveTextContent(/7\s+ADRs/i);
     expect(inBandEn.getByText('GLOSSARY.md')).toBeVisible();
 
     const layersHeadingEn = inBandEn.getByRole('heading', {
